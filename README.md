@@ -837,6 +837,21 @@ The provider can return `WebhookCredentials` directly or a Promise. Construction
 
 When configured, the provider replaces both static credentials. Both fields must be strings; two empty strings retain credential-free legacy behavior. Throws, Promise rejections, and malformed results fail before handlers, without static fallback or exposing provider error details. Direct `invoke` rejects with a sanitized error; adapters return HTTP 403. Keep providers thread safe and prompt; read a local cache and enforce any external I/O timeout/cancellation inside the provider. Remove the provider option to roll back to static configuration without reverting the token validation fix.
 
+## WebSocket authentication with a tenant access token
+
+If your app already obtains a `tenant_access_token`, supply `appId` and omit `appSecret`. Replace `getCurrentTenantAccessToken` with your own function returning a string or `Promise<string>` without the `Bearer ` prefix.
+
+```typescript
+const client = new Lark.WSClient({
+  appId: process.env.APP_ID!,
+  tenantAccessTokenProvider: {
+    retrieveToken: () => getCurrentTenantAccessToken(),
+  },
+});
+```
+
+The SDK calls `retrieveToken()` on the initial connection and every reconnect. It sends `Authorization: Bearer <token>` only to `/callback/ws/v2/endpoint`. This option cannot be combined with `clientAssertionProvider`.
+
 ## WebSocket connection host and handshake headers
 
 `domain` controls HTTP endpoint discovery. The optional connection host replaces only the WebSocket URL `host[:port]`, preserving scheme, path and query. Default DNS and TLS/SNI follow the resulting hostname; existing custom transport settings still apply. Domains below are placeholders.

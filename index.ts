@@ -26,6 +26,7 @@ export { LoggerProxy } from './logger/logger-proxy';
 export { defaultLogger } from './logger/default-logger';
 export { DefaultCache, internalCache } from './utils/default-cache';
 export type {
+    TenantAccessTokenProvider,
     WSConfigOverrides,
     WSConnectionState,
     WSConnectionStatus,

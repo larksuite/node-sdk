@@ -1,12 +1,14 @@
 import { Domain } from '@node-sdk/typings';
 import WebSocket from 'ws';
 import { ClientAssertionProvider } from '@node-sdk/client/client-assertion';
+import type { TenantAccessTokenProvider } from './types';
 
 interface IClientConfig {
   appId: string;
   appSecret: string;
   domain: string | Domain;
   clientAssertionProvider?: ClientAssertionProvider;
+  tenantAccessTokenProvider?: TenantAccessTokenProvider;
 }
 
 interface IWSConfig {
@@ -72,7 +74,11 @@ export class WSConfig {
   }
 
   get wsConfigUrl() {
-    return `${this.getClient("domain")}/callback/ws/endpoint`;
+    const { domain, tenantAccessTokenProvider } = this.getClient();
+    if (tenantAccessTokenProvider) {
+      return `${domain}/callback/ws/v2/endpoint`;
+    }
+    return `${domain}/callback/ws/endpoint`;
   }
 
   setWSInstance(wsInstance: WebSocket | null) {

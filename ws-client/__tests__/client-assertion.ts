@@ -86,6 +86,75 @@ function lastRequestPayload(http: ReturnType<typeof createControlledHttp>) {
 }
 
 describe('WS credential branch', () => {
+    test.each(['', 'cli_short'])('TAT rejects invalid appId %p before retrieving a token', async (appId) => {
+        const http = createControlledHttp();
+        const retrieveToken = jest.fn().mockReturnValue('unused');
+        const client = new WSClient({
+            appId,
+            tenantAccessTokenProvider: { retrieveToken },
+            httpInstance: http as any,
+        });
+        try {
+            await client.start({ eventDispatcher: new EventDispatcher({} as any) });
+            expect(retrieveToken).not.toHaveBeenCalled();
+            expect(http.request).not.toHaveBeenCalled();
+        } finally {
+            client.close();
+        }
+    });
+
+    test('tenant access token takes precedence over app credentials', async () => {
+        const http = createControlledHttp();
+        const client = new WSClient({
+            appId: APP_ID,
+            appSecret: 'unused',
+            tenantAccessTokenProvider: { retrieveToken: () => 'current' },
+            httpInstance: http as any,
+        });
+        try {
+            await client.start({ eventDispatcher: new EventDispatcher({} as any) });
+            await flushPromises();
+            const payload = lastRequestPayload(http);
+            expect(payload.data).toEqual({});
+            expect(payload.headers.Authorization).toBe('Bearer current');
+            http.resolveNext(OK_RESP);
+        } finally {
+            client.close();
+        }
+    });
+
+    test('rejects simultaneous tenant token and assertion providers', () => {
+        expect(() => new WSClient({
+            appId: APP_ID,
+            clientAssertionProvider: { retrieveToken: () => ({ value: FAKE_ASSERTION }) },
+            tenantAccessTokenProvider: { retrieveToken: () => 'unused' },
+        })).toThrow('cannot be combined');
+    });
+
+    test.each([
+        ['empty', () => '', 'tenant access token is empty'],
+        ['failed', async () => { throw new Error('unavailable'); }, 'autoReconnect is disabled'],
+    ] as const)('%s tenant access token does not fall back to AppSecret', async (_, retrieveToken, message) => {
+        const http = createControlledHttp();
+        const onError = jest.fn();
+        const client = new WSClient({
+            appId: APP_ID,
+            appSecret: 'unused',
+            tenantAccessTokenProvider: { retrieveToken },
+            httpInstance: http as any,
+            autoReconnect: false,
+            onError,
+        });
+        try {
+            await client.start({ eventDispatcher: new EventDispatcher({} as any) });
+            await flushPromises();
+            expect(http.request).not.toHaveBeenCalled();
+            expect(onError).toHaveBeenCalledWith(expect.objectContaining({ message: expect.stringContaining(message) }));
+        } finally {
+            client.close();
+        }
+    });
+
     test('provider mode: body AppSecret empty + ClientAssertion set; provider aud = OpenAPI host', async () => {
         const provider = {
             retrieveToken: jest.fn().mockResolvedValue({ value: FAKE_ASSERTION }),

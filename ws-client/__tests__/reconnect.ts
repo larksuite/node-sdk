@@ -55,7 +55,7 @@ jest.mock('ws', () => {
     terminate = jest.fn(() => {
       setImmediate(() => this.emit('error', new Error('WebSocket was closed before the connection was established')));
     });
-    constructor() {
+    constructor(_url: string, readonly options: { headers?: Record<string, string> }) {
       MockWebSocket.instances.push(this);
     }
     on(event: string, fn: Function) {
@@ -141,6 +141,57 @@ function createMockHttpInstance() {
 // returns — making any `instances[n]` index unreliable.
 beforeEach(() => {
   jest.requireMock('ws').default.instances.length = 0;
+});
+
+test('tenant access token is refreshed on reconnect and stays out of both handshakes', async () => {
+  const http = createMockHttpInstance();
+  const ready = createDeferred();
+  const reconnected = createDeferred();
+  const refreshing = createDeferred();
+  const retrieveToken = jest.fn().mockReturnValueOnce('first').mockImplementationOnce(async () => {
+    refreshing.resolve();
+    return 'second';
+  });
+  const client = new WSClient({
+    appId: 'cli_0000000000000001',
+    domain: 'https://bootstrap.test',
+    tenantAccessTokenProvider: { retrieveToken },
+    httpInstance: http as any,
+    connectionHeaders: { 'X-Route': 'ws-only' },
+    onReady: ready.resolve,
+    onReconnected: reconnected.resolve,
+  });
+  const sockets = jest.requireMock('ws').default.instances;
+  try {
+    await client.start({ eventDispatcher: new EventDispatcher({} as any) });
+    await flushPromises();
+    http.resolveNext();
+    await flushPromises();
+    sockets[0].readyState = 1;
+    sockets[0].emit('open');
+    await ready.promise;
+    sockets[0].emit('close');
+    await refreshing.promise;
+    await flushPromises();
+    http.resolveNext();
+    await flushPromises();
+    sockets[1].readyState = 1;
+    sockets[1].emit('open');
+    await reconnected.promise;
+
+    expect(retrieveToken).toHaveBeenCalledTimes(2);
+    expect(http.request).toHaveBeenCalledTimes(2);
+    for (const [index, token] of ['first', 'second'].entries()) {
+      const request = http.request.mock.calls[index][0];
+      expect(request.url).toBe('https://bootstrap.test/callback/ws/v2/endpoint');
+      expect(request.data).toEqual({});
+      expect(request.headers.Authorization).toBe(`Bearer ${token}`);
+      expect(request.headers['X-Route']).toBeUndefined();
+      expect(sockets[index].options.headers).toEqual({ 'X-Route': 'ws-only' });
+    }
+  } finally {
+    client.close();
+  }
 });
 
 describe('WSClient reconnect timer leak (#177)', () => {
