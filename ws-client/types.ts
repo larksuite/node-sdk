@@ -19,18 +19,23 @@ export interface WSConfigOverrides {
   pingTimeout?: number;
 }
 
+export interface TenantAccessTokenProvider {
+  /** Return the current tenant access token without the Bearer prefix. */
+  retrieveToken(): string | Promise<string>;
+}
+
 export interface IConstructorParams {
+  /** May be empty when using tenantAccessTokenProvider. */
   appId: string;
-  /**
-   * App secret. Optional: provide either `appSecret` or
-   * `clientAssertionProvider` (at least one).
-   */
+  /** Required when no credential provider is configured. */
   appSecret?: string;
   /**
    * Keyless (ClientAssertion) credential provider. When set, endpoint
    * discovery sends `ClientAssertion` instead of `AppSecret`.
    */
   clientAssertionProvider?: ClientAssertionProvider;
+  /** Called for each connection attempt. Mutually exclusive with clientAssertionProvider. */
+  tenantAccessTokenProvider?: TenantAccessTokenProvider;
   domain?: string | Domain;
   logger?: Logger;
   loggerLevel?: LoggerLevel;

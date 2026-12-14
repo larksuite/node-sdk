@@ -904,6 +904,21 @@ Provider 可以同步返回 `WebhookCredentials`，也可以返回 Promise。构
 
 启用 Provider 后，两个静态凭证都由其返回值替代；`encryptKey` 和 `verificationToken` 必须是字符串，两个空字符串保留无凭证的历史行为。异常、Promise 拒绝或返回值格式错误会在 handler 执行前失败，不回退静态凭证，也不暴露 Provider 的错误详情。直接 `invoke` 返回经过脱敏的拒绝错误；adapter 返回 HTTP 403。Provider 应及时返回并安全支持并发，优先读取本地缓存，外部 I/O 的超时和取消由 Provider 自行控制。移除 Provider 配置即可回退静态配置，无需回滚 token 校验修复。
 
+## 使用租户访问令牌建立 WebSocket 长连接
+
+如果应用已有获取 `tenant_access_token` 的方式，可将 `appId` 留空并省略 `appSecret`。将示例中的 `getCurrentTenantAccessToken` 替换为自己的取票函数，返回不带 `Bearer ` 前缀的字符串或 `Promise<string>`。
+
+```typescript
+const client = new Lark.WSClient({
+  appId: '',
+  tenantAccessTokenProvider: {
+    retrieveToken: () => getCurrentTenantAccessToken(),
+  },
+});
+```
+
+首次建连和每次重连时，SDK 都会调用 `retrieveToken()`，仅在请求 `/callback/ws/v2/endpoint` 时通过 `Authorization: Bearer <token>` 传递令牌。请勿同时配置 `clientAssertionProvider`。
+
 ## WebSocket 连接 Host 与握手 Header
 
 `domain` 用于 HTTP 获取连接地址。新增的连接 Host 只改写 WebSocket URL 的 `host[:port]`，保留协议、路径和查询参数；默认 DNS、TLS/SNI 跟随最终域名，已有自定义传输配置仍然生效。以下域名仅为占位示例。

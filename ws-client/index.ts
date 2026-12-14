@@ -23,7 +23,7 @@ import { pbbp2 } from './proto-buf/pbbp2';
 import { buildConnectionUrl, ConnectionConfigError, snapshotConnectionHeaders, validateConnectionHost } from './connection-config';
 import { IConstructorParams, ConnectResult, WSConnectionStatus, WSConnectionState } from './types';
 
-export type { WSConfigOverrides, WSConnectionStatus, WSConnectionState } from './types';
+export type { TenantAccessTokenProvider, WSConfigOverrides, WSConnectionStatus, WSConnectionState } from './types';
 
 // Render a thrown value for an error log: prefer the Error message, fall back
 // to String(err) for non-Error throws and Errors with an empty message.
@@ -108,6 +108,7 @@ export class WSClient {
       appId,
       appSecret,
       clientAssertionProvider,
+      tenantAccessTokenProvider,
       agent,
       domain = Domain.Feishu,
       httpInstance = defaultHttpInstance,
@@ -132,10 +133,11 @@ export class WSClient {
 
     this.logger = new LoggerProxy(loggerLevel, logger);
 
-    assert(!appId, () => this.logger.error('appId is needed'));
-    // appSecret and clientAssertionProvider are mutually exclusive-or: at
-    // least one is required.
-    if (!appSecret && !clientAssertionProvider) {
+    if (tenantAccessTokenProvider && clientAssertionProvider) {
+      throw new ConnectionConfigError('tenantAccessTokenProvider and clientAssertionProvider cannot be combined');
+    }
+    assert(!tenantAccessTokenProvider && !appId, () => this.logger.error('appId is needed'));
+    if (!tenantAccessTokenProvider && !appSecret && !clientAssertionProvider) {
       throw new ClientAssertionError(
         ERR_CODE_APP_SECRET_AND_CLIENT_ASSERTION_EMPTY,
         'appSecret or clientAssertionProvider is required'
@@ -149,6 +151,7 @@ export class WSClient {
       appId,
       appSecret: appSecret || '',
       clientAssertionProvider,
+      tenantAccessTokenProvider,
       domain: formatDomain(domain),
     });
 
@@ -270,6 +273,7 @@ export class WSClient {
       appId,
       appSecret,
       clientAssertionProvider,
+      tenantAccessTokenProvider,
       domain,
     } = this.wsConfig.getClient();
 
@@ -282,10 +286,16 @@ export class WSClient {
       "locale": "zh",
       "User-Agent": this.userAgent,
     };
-    const body: Record<string, any> = { AppID: appId };
+    const body: Record<string, string> = tenantAccessTokenProvider ? {} : { AppID: appId };
 
     try {
-      if (clientAssertionProvider) {
+      if (tenantAccessTokenProvider) {
+        const token = await tenantAccessTokenProvider.retrieveToken();
+        if (!token) {
+          throw new ConnectionConfigError('tenant access token is empty');
+        }
+        headers.Authorization = `Bearer ${token}`;
+      } else if (clientAssertionProvider) {
         // WS endpoint discovery binds the assertion to the OpenAPI domain host.
         const aud = extractAudFromUrl(domain as string);
         const assertion = await clientAssertionProvider.retrieveToken(aud);
@@ -819,8 +829,8 @@ export class WSClient {
   }
 
   async start(params: { eventDispatcher: EventDispatcher }) {
-    const { appId } = this.wsConfig.getClient();
-    if (!/^cli_[0-9a-fA-F]{16}$/.test(appId)) {
+    const { appId, tenantAccessTokenProvider } = this.wsConfig.getClient();
+    if (!tenantAccessTokenProvider && !/^cli_[0-9a-fA-F]{16}$/.test(appId)) {
       this.logger.error('[ws]', `invalid appId: ${appId}`);
       return;
     }
