@@ -86,6 +86,23 @@ function lastRequestPayload(http: ReturnType<typeof createControlledHttp>) {
 }
 
 describe('WS credential branch', () => {
+    test.each(['', 'cli_short'])('TAT rejects invalid appId %p before retrieving a token', async (appId) => {
+        const http = createControlledHttp();
+        const retrieveToken = jest.fn().mockReturnValue('unused');
+        const client = new WSClient({
+            appId,
+            tenantAccessTokenProvider: { retrieveToken },
+            httpInstance: http as any,
+        });
+        try {
+            await client.start({ eventDispatcher: new EventDispatcher({} as any) });
+            expect(retrieveToken).not.toHaveBeenCalled();
+            expect(http.request).not.toHaveBeenCalled();
+        } finally {
+            client.close();
+        }
+    });
+
     test('tenant access token takes precedence over app credentials', async () => {
         const http = createControlledHttp();
         const client = new WSClient({

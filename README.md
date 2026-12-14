@@ -839,11 +839,11 @@ When configured, the provider replaces both static credentials. Both fields must
 
 ## WebSocket authentication with a tenant access token
 
-If your app already obtains a `tenant_access_token`, you can leave `appId` empty and omit `appSecret`. Replace `getCurrentTenantAccessToken` with your own function returning a string or `Promise<string>` without the `Bearer ` prefix.
+If your app already obtains a `tenant_access_token`, supply `appId` and omit `appSecret`. Replace `getCurrentTenantAccessToken` with your own function returning a string or `Promise<string>` without the `Bearer ` prefix.
 
 ```typescript
 const client = new Lark.WSClient({
-  appId: '',
+  appId: process.env.APP_ID!,
   tenantAccessTokenProvider: {
     retrieveToken: () => getCurrentTenantAccessToken(),
   },

@@ -76,7 +76,7 @@ export class WSConfig {
   get wsConfigUrl() {
     const { domain, tenantAccessTokenProvider } = this.getClient();
     if (tenantAccessTokenProvider) {
-      return `${String(domain).replace(/\/+$/, '')}/callback/ws/v2/endpoint`;
+      return `${domain}/callback/ws/v2/endpoint`;
     }
     return `${domain}/callback/ws/endpoint`;
   }

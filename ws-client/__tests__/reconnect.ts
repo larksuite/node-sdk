@@ -153,8 +153,8 @@ test('tenant access token is refreshed on reconnect and stays out of both handsh
     return 'second';
   });
   const client = new WSClient({
-    appId: '',
-    domain: 'https://bootstrap.test/',
+    appId: 'cli_0000000000000001',
+    domain: 'https://bootstrap.test',
     tenantAccessTokenProvider: { retrieveToken },
     httpInstance: http as any,
     connectionHeaders: { 'X-Route': 'ws-only' },

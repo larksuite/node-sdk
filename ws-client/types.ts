@@ -25,7 +25,6 @@ export interface TenantAccessTokenProvider {
 }
 
 export interface IConstructorParams {
-  /** May be empty when using tenantAccessTokenProvider. */
   appId: string;
   /** Required when no credential provider is configured. */
   appSecret?: string;

@@ -136,7 +136,7 @@ export class WSClient {
     if (tenantAccessTokenProvider && clientAssertionProvider) {
       throw new ConnectionConfigError('tenantAccessTokenProvider and clientAssertionProvider cannot be combined');
     }
-    assert(!tenantAccessTokenProvider && !appId, () => this.logger.error('appId is needed'));
+    assert(!appId, () => this.logger.error('appId is needed'));
     if (!tenantAccessTokenProvider && !appSecret && !clientAssertionProvider) {
       throw new ClientAssertionError(
         ERR_CODE_APP_SECRET_AND_CLIENT_ASSERTION_EMPTY,
@@ -286,7 +286,7 @@ export class WSClient {
       "locale": "zh",
       "User-Agent": this.userAgent,
     };
-    const body: Record<string, string> = tenantAccessTokenProvider ? {} : { AppID: appId };
+    const body: Record<string, any> = tenantAccessTokenProvider ? {} : { AppID: appId };
 
     try {
       if (tenantAccessTokenProvider) {
@@ -829,8 +829,8 @@ export class WSClient {
   }
 
   async start(params: { eventDispatcher: EventDispatcher }) {
-    const { appId, tenantAccessTokenProvider } = this.wsConfig.getClient();
-    if (!tenantAccessTokenProvider && !/^cli_[0-9a-fA-F]{16}$/.test(appId)) {
+    const { appId } = this.wsConfig.getClient();
+    if (!/^cli_[0-9a-fA-F]{16}$/.test(appId)) {
       this.logger.error('[ws]', `invalid appId: ${appId}`);
       return;
     }

@@ -906,11 +906,11 @@ Provider 可以同步返回 `WebhookCredentials`，也可以返回 Promise。构
 
 ## 使用租户访问令牌建立 WebSocket 长连接
 
-如果应用已有获取 `tenant_access_token` 的方式，可将 `appId` 留空并省略 `appSecret`。将示例中的 `getCurrentTenantAccessToken` 替换为自己的取票函数，返回不带 `Bearer ` 前缀的字符串或 `Promise<string>`。
+如果应用已有获取 `tenant_access_token` 的方式，仍须提供 `appId`，可省略 `appSecret`。将示例中的 `getCurrentTenantAccessToken` 替换为自己的取票函数，返回不带 `Bearer ` 前缀的字符串或 `Promise<string>`。
 
 ```typescript
 const client = new Lark.WSClient({
-  appId: '',
+  appId: process.env.APP_ID!,
   tenantAccessTokenProvider: {
     retrieveToken: () => getCurrentTenantAccessToken(),
   },
