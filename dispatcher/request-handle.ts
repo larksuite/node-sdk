@@ -94,7 +94,7 @@ export default class RequestHandle {
             )
             .digest('hex');
 
-        return computedSignature === signature;
+        return isVerificationTokenValid(signature, computedSignature);
     }
 
     checkIsEventValidated(data: any): boolean {
@@ -126,6 +126,6 @@ export default class RequestHandle {
             .update(content)
             .digest('hex');
 
-        return computedSignature === signature;
+        return isVerificationTokenValid(signature, computedSignature);
     }
 }
