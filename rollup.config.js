@@ -1,5 +1,6 @@
 import typescript from "@rollup/plugin-typescript";
 import alias from '@rollup/plugin-alias';
+import json from '@rollup/plugin-json';
 import dts from 'rollup-plugin-dts';
 import license from 'rollup-plugin-license';
 import path from 'path';
@@ -18,6 +19,7 @@ export default [{
                 {find: '@node-sdk', replacement: path.resolve(__dirname)}
             ]
         }),
+        json(),
         typescript({tsconfig: false, compilerOptions: { target: 'es6' }}),
         license({
             banner: {
@@ -40,6 +42,7 @@ export default [{
                 {find: '@node-sdk', replacement: path.resolve(__dirname)}
             ]
         }),
+        json(),
         typescript({tsconfig: false, compilerOptions: { target: 'es6' }}),
         license({
             banner: {
