@@ -1,3 +1,6 @@
+import fs from 'fs';
+import path from 'path';
+import pkg from '../../package.json';
 import { buildUserAgent, sanitizeSource, getSdkVersion } from '../user-agent';
 
 describe('getSdkVersion', () => {
@@ -6,6 +9,24 @@ describe('getSdkVersion', () => {
         // Must look like a semver-ish string from our own package.
         expect(v).toMatch(/^\d+\.\d+\.\d+/);
         expect(v).not.toBe('unknown');
+    });
+
+    test('matches the version field of package.json', () => {
+        expect(getSdkVersion()).toBe(pkg.version);
+    });
+
+    test('user-agent module does not use __dirname, fs or path at runtime', () => {
+        // Regression test: reading package.json through __dirname/fs threw
+        // "ReferenceError: __dirname is not defined" in ESM bundles and
+        // serverless runtimes. The version is now imported at build time.
+        const source = fs.readFileSync(
+            path.join(__dirname, '..', 'user-agent.ts'),
+            'utf-8'
+        );
+        expect(source).not.toMatch(/resolve\(__dirname/);
+        expect(source).not.toContain('readFileSync');
+        expect(source).not.toMatch(/from 'fs'/);
+        expect(source).not.toMatch(/from 'path'/);
     });
 });
 
@@ -62,7 +83,9 @@ describe('buildUserAgent', () => {
 
     test('extraTags are appended as bare product tokens after source', () => {
         const ua = buildUserAgent('cursor-bot', { extraTags: ['channel'] });
-        expect(ua).toMatch(/^oapi-node-sdk\/\d+\.\d+\.\d+ source\/cursor-bot channel$/);
+        expect(ua).toMatch(
+            /^oapi-node-sdk\/\d+\.\d+\.\d+ source\/cursor-bot channel$/
+        );
     });
 
     test('extraTags are appended even without source', () => {
