@@ -2757,7 +2757,7 @@ export default abstract class Client extends aily {
                  *
                  * 查询数据表数据记录
                  *
-                 *  查询数据表数据记录
+                 * 查询数据表数据记录
                  */
                 recordsGet: async (
                     payload?: {

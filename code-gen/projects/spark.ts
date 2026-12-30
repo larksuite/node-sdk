@@ -1008,6 +1008,7 @@ export default abstract class Client extends slides {
                                         approvers?: Array<string>;
                                     };
                                     require_login?: boolean;
+                                    share_scope_type?: number;
                                 };
                             }
                         >({
@@ -1038,7 +1039,7 @@ export default abstract class Client extends slides {
                  */
                 updateAppVisibility: async (
                     payload?: {
-                        data: {
+                        data?: {
                             users?: Array<string>;
                             departments?: Array<string>;
                             chats?: Array<string>;
@@ -1047,7 +1048,8 @@ export default abstract class Client extends slides {
                                 approvers?: Array<string>;
                             };
                             require_login?: boolean;
-                            scope: string;
+                            scope?: string;
+                            share_scope_type?: number;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -1140,6 +1142,7 @@ export default abstract class Client extends slides {
                             name?: string;
                             description?: string;
                             icon_url?: string;
+                            badge_status?: string;
                         };
                         path: { app_id: string };
                     },
@@ -1166,6 +1169,13 @@ export default abstract class Client extends slides {
                                         is_published?: boolean;
                                         online_url?: string;
                                         meta_token?: string;
+                                        status?: string;
+                                        owner_id?: string;
+                                        creator_id?: string;
+                                        admin_ids?: Array<string>;
+                                        developer_ids?: Array<string>;
+                                        meta_doc_type?: string;
+                                        badge_status?: string;
                                     };
                                 };
                             }
@@ -1204,6 +1214,8 @@ export default abstract class Client extends slides {
                             keyword?: string;
                             scope?: string;
                             ownership?: string;
+                            owner_id?: string;
+                            user_id_type?: "user_id" | "union_id" | "open_id";
                         };
                     },
                     options?: IRequestOptions
@@ -1230,6 +1242,13 @@ export default abstract class Client extends slides {
                                         is_published?: boolean;
                                         online_url?: string;
                                         meta_token?: string;
+                                        status?: string;
+                                        owner_id?: string;
+                                        creator_id?: string;
+                                        admin_ids?: Array<string>;
+                                        developer_ids?: Array<string>;
+                                        meta_doc_type?: string;
+                                        badge_status?: string;
                                     }>;
                                     has_more?: boolean;
                                 };
@@ -1268,6 +1287,8 @@ export default abstract class Client extends slides {
                             description?: string;
                             icon_url?: string;
                             source_agent?: string;
+                            idempotent_key?: string;
+                            access_scope?: string;
                         };
                     },
                     options?: IRequestOptions
@@ -1293,6 +1314,18 @@ export default abstract class Client extends slides {
                                         is_published?: boolean;
                                         online_url?: string;
                                         meta_token?: string;
+                                        status?: string;
+                                        owner_id?: string;
+                                        creator_id?: string;
+                                        admin_ids?: Array<string>;
+                                        developer_ids?: Array<string>;
+                                        meta_doc_type?: string;
+                                        badge_status?: string;
+                                    };
+                                    access_scope_result?: {
+                                        applied: boolean;
+                                        reason_code?: string;
+                                        message?: string;
                                     };
                                 };
                             }
@@ -1302,6 +1335,355 @@ export default abstract class Client extends slides {
                                 path
                             ),
                             method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=spark&resource=app&apiName=export&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=export&project=spark&resource=app&version=v1 document }
+                 *
+                 * 导出妙搭应用代码包
+                 *
+                 * 导出妙搭应用的代码快照，以 zip 压缩包的二进制流形式直接返回，调用方可直接落盘为 `.zip` 文件。;;按应用类型，导出内容有所不同：;;| 应用类型 | 导出内容 |;| --- | --- |;| 全栈应用、前端应用等（代码托管在妙搭代码仓库） | 代码仓库中某次提交的快照。定位优先级：`release_id` > `checkpoint_id` > 默认分支最新提交。**不包含**沙箱中尚未保存为检查点的改动 |;| 静态 HTML 应用、豆包网页应用（仅托管构建产物） | 最近一次发布成功版本的构建产物（非原始源码），忽略 `checkpoint_id` 与 `release_id`。应用从未发布成功时无法导出 |
+                 *
+                 * - 本接口成功时返回 zip 二进制流，**不是** JSON 结构；失败时返回对应的 HTTP 状态码与纯文本错误信息，详见下方「响应」与「错误码」。;- 导出的压缩包大小上限为 50 MB，超出时返回 HTTP 413。;;- `app_id` 与 `meta_token` 必须且只能传一个；`checkpoint_id` 与 `release_id` 最多传一个。;- 使用 `user_access_token` 调用时，当前用户需为应用协作者且拥有下载权限（可在妙搭应用详情页设置）；使用 `tenant_access_token` 调用时，仅校验应用归属于当前租户。
+                 */
+                export: async (
+                    payload?: {
+                        data?: {
+                            app_id?: string;
+                            meta_token?: string;
+                            checkpoint_id?: string;
+                            release_id?: string;
+                        };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    const res = await this.httpInstance
+                        .request<any, any>({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/spark/v1/apps/export`,
+                                path
+                            ),
+                            method: "POST",
+                            headers,
+                            data,
+                            params,
+                            responseType: "stream",
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                            $return_headers: true,
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+
+                    const checkIsReadable = () => {
+                        const consumedError =
+                            "The stream has already been consumed";
+                        if (!res.data.readable) {
+                            this.logger.error(consumedError);
+                            throw new Error(consumedError);
+                        }
+                    };
+
+                    return {
+                        writeFile: async (filePath: string) => {
+                            checkIsReadable();
+                            return new Promise((resolve, reject) => {
+                                const writableStream =
+                                    fs.createWriteStream(filePath);
+                                writableStream.on("finish", () => {
+                                    resolve(filePath);
+                                });
+                                writableStream.on("error", (e) => {
+                                    reject(e);
+                                });
+                                res.data.pipe(writableStream);
+                            });
+                        },
+                        getReadableStream: () => {
+                            checkIsReadable();
+                            return res.data as Readable;
+                        },
+                        headers: res.headers,
+                    };
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=spark&resource=app&apiName=query_analytics_data&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=query_analytics_data&project=spark&resource=app&version=v1 document }
+                 *
+                 * 获取妙搭应用运营数据趋势;
+                 *
+                 * 获取妙搭应用运营数据趋势;
+                 */
+                queryAnalyticsData: async (
+                    payload?: {
+                        data: {
+                            metric_types: Array<
+                                | "TOTAL_USER"
+                                | "ACTIVE_USER"
+                                | "NEW_USER"
+                                | "PAGE_VIEW"
+                                | "API_REQUEST"
+                            >;
+                            start_timestamp_ns: string;
+                            end_timestamp_ns: string;
+                            time_aggregation_unit: "DAY" | "WEEK" | "MONTH";
+                            filter?: {
+                                page?: string;
+                                device_types?: Array<string>;
+                            };
+                            need_pack_lack_point?: boolean;
+                            group_by?: string;
+                        };
+                        path: { app_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    series?: Array<{
+                                        metric_type:
+                                            | "TOTAL_USER"
+                                            | "ACTIVE_USER"
+                                            | "NEW_USER"
+                                            | "PAGE_VIEW"
+                                            | "API_REQUEST";
+                                        points?: Array<{
+                                            timestamp_ns: string;
+                                            value: number;
+                                            dimensions: Array<{
+                                                key: string;
+                                                value: string;
+                                            }>;
+                                        }>;
+                                    }>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/spark/v1/apps/:app_id/query_analytics_data`,
+                                path
+                            ),
+                            method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=spark&resource=app&apiName=search_logs&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=search_logs&project=spark&resource=app&version=v1 document }
+                 *
+                 * 查询应用日志
+                 *
+                 * 查询指定应用的日志，支持按环境、时间范围、日志级别和关键词筛选。
+                 */
+                searchLogs: async (
+                    payload?: {
+                        data: {
+                            app_env: string;
+                            start_timestamp_ns?: string;
+                            end_timestamp_ns?: string;
+                            limit: string;
+                            page_token?: string;
+                            filter?: {
+                                levels?: Array<string>;
+                                log_ids?: Array<string>;
+                                trace_ids?: Array<string>;
+                                modules?: Array<string>;
+                                user_ids?: Array<string>;
+                                pages?: Array<string>;
+                                apis?: Array<string>;
+                                min_duration_ms?: string;
+                                max_duration_ms?: string;
+                                keyword?: string;
+                            };
+                            fetch_fields?: Array<string>;
+                        };
+                        path: { app_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    log_items?: Array<{
+                                        id: string;
+                                        body: string;
+                                        severity_text: string;
+                                        timestamp_ns: string;
+                                        attributes?: Array<{
+                                            key: string;
+                                            value: string;
+                                        }>;
+                                        span_id?: string;
+                                        trace_id?: string;
+                                    }>;
+                                    next_page_token: string;
+                                    has_more: boolean;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/spark/v1/apps/:app_id/search_logs`,
+                                path
+                            ),
+                            method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=spark&resource=app&apiName=open_api_analytics_overview&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_analytics_overview&project=spark&resource=app&version=v1 document }
+                 *
+                 * 获取妙搭应用运营数据总览
+                 *
+                 * 获取妙搭应用运营数据总览
+                 */
+                openApiAnalyticsOverview: async (
+                    payload?: {
+                        params: { start_time: string; end_time: string };
+                        path: { app_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    active_users?: {
+                                        value: string;
+                                        prev_value: string;
+                                        diff: string;
+                                        ratio: number;
+                                    };
+                                    signups?: {
+                                        value: string;
+                                        prev_value: string;
+                                        diff: string;
+                                        ratio: number;
+                                    };
+                                    page_views?: {
+                                        value: string;
+                                        prev_value: string;
+                                        diff: string;
+                                        ratio: number;
+                                    };
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/spark/v1/apps/:app_id/analytics/overview`,
+                                path
+                            ),
+                            method: "GET",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=spark&resource=app&apiName=open_api_credit_usage&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_credit_usage&project=spark&resource=app&version=v1 document }
+                 *
+                 * 获取妙搭应用消耗 AI 额度
+                 *
+                 * 获取妙搭应用消耗 AI 额度
+                 */
+                openApiCreditUsage: async (
+                    payload?: {
+                        params: { start_time: string; end_time: string };
+                        path: { app_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    total?: number;
+                                    points?: Array<{
+                                        timestamp: string;
+                                        credit_usage: number;
+                                        credit_usage_enterprise: number;
+                                        credit_usage_personal: number;
+                                    }>;
+                                    total_enterprise?: number;
+                                    total_personal?: number;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/spark/v1/apps/:app_id/credit_usage`,
+                                path
+                            ),
+                            method: "GET",
                             data,
                             params,
                             headers,
@@ -1355,6 +1737,177 @@ export default abstract class Client extends slides {
                                 path
                             ),
                             method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+            },
+            /**
+             * app.release
+             */
+            appRelease: {
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=spark&resource=app.release&apiName=update&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update&project=spark&resource=app.release&version=v1 document }
+                 *
+                 * 回写发布节点状态
+                 *
+                 * 外部审核系统收到妙搭发布流水线的 webhook 通知后，调用本接口对处于等待态（`PENDING`）的发布节点做出裁决（通过 / 拒绝 / 撤回），或仅回填审核单链接、操作人与审批意见，供开发者在妙搭发布详情页查看审核进度。;;一次调用只操作一个节点，节点允许的状态流转如下：;;| 当前状态 | 动作 | 流转后状态 | 说明 |;| --- | --- | --- | --- |;| PENDING | approve | APPROVED | 审核通过，流水线继续执行 |;| PENDING | reject | REJECTED | 审核拒绝，本次发布终止 |;| PENDING | cancel | CANCELED | 外部撤回，本次发布终止（等价于开发者在妙搭内手动撤回） |;| PENDING | 不传 | PENDING | 不改变节点状态，仅回写 result（例如先回填审核单链接） |
+                 *
+                 * - 仅 `PENDING` 状态的节点可以被裁决；节点进入终态（APPROVED / REJECTED / CANCELED）后不可改为其他结论，提交相反结论会返回参数错误。;- 节点进入终态后，再次回写的 `approval_url` 不会生效，响应中返回的是已保存的值。;- `action` 与 `result.approval_url` 至少传一个；仅传 `operator` 或 `message` 视为空请求。;;- 路径参数 `release_id` 与请求体参数 `node_task_id` 均取自妙搭发出的 webhook 请求，分别对应 payload 中的 `data.release_id` 与 `data.node_task_id`（`node_task_id` 同时也是请求头 `X-Aily-Event-Id` 的值，可作为幂等键）。;- 接口幂等：对已裁决的节点重复提交相同结论，返回该节点当前状态，不会报错。;- 以应用身份调用时妙搭无法识别具体审批人，建议通过 `result.operator` 传入审批人标识，便于留痕追溯。
+                 */
+                update: async (
+                    payload?: {
+                        data: {
+                            node_task_id: string;
+                            action?: string;
+                            result?: {
+                                approval_url?: string;
+                                operator?: string;
+                                message?: string;
+                            };
+                        };
+                        path: { app_id: string; release_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    app_id: string;
+                                    release_id: string;
+                                    node_task_id: string;
+                                    node: string;
+                                    node_status: string;
+                                    result?: {
+                                        approval_url?: string;
+                                        operator?: string;
+                                        message?: string;
+                                    };
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/spark/v1/apps/:app_id/releases/:release_id`,
+                                path
+                            ),
+                            method: "PUT",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+            },
+            /**
+             * app.available_scope
+             */
+            appAvailableScope: {
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=spark&resource=app.available_scope&apiName=open_api_get_miaoda_available_scope&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_get_miaoda_available_scope&project=spark&resource=app.available_scope&version=v1 document }
+                 *
+                 * 获取妙搭产品使用权限
+                 *
+                 * 获取妙搭产品当前生效的使用权限配置 (可用范围模式 + 允许 / 禁用名单)
+                 */
+                openApiGetMiaodaAvailableScope: async (
+                    payload?: {},
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    available_scope?:
+                                        | "ALLOW_ALL"
+                                        | "DENY_ALL"
+                                        | "ALLOW_PART"
+                                        | "DENY_PART";
+                                    department_ids?: Array<string>;
+                                    user_ids?: Array<string>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/spark/v1/available_scope`,
+                                path
+                            ),
+                            method: "GET",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=spark&resource=app.available_scope&apiName=open_api_update_miaoda_available_scope&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_update_miaoda_available_scope&project=spark&resource=app.available_scope&version=v1 document }
+                 *
+                 * 修改妙搭产品使用权限
+                 *
+                 * 修改妙搭产品的使用权限，即配置哪些部门 / 成员被允许 (或禁止) 使用妙搭产品
+                 */
+                openApiUpdateMiaodaAvailableScope: async (
+                    payload?: {
+                        data: {
+                            available_scope:
+                                | "ALLOW_ALL"
+                                | "DENY_ALL"
+                                | "ALLOW_PART"
+                                | "DENY_PART";
+                            department_ids?: Array<string>;
+                            user_ids?: Array<string>;
+                        };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            { code?: number; msg?: string; data?: {} }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/spark/v1/available_scope`,
+                                path
+                            ),
+                            method: "PUT",
                             data,
                             params,
                             headers,

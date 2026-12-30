@@ -60,6 +60,8 @@ export default abstract class Client extends vc {
                                     verification?: {
                                         name: string;
                                         has_verification: boolean;
+                                        usci?: string;
+                                        verification_source?: number;
                                     };
                                 };
                             }

@@ -88,7 +88,7 @@ export default abstract class Client extends docx {
              *
              * 将文件或者文件夹移动到用户云空间的其他位置。
              *
-             * ## 使用限制;;该接口不支持并发调用，且调用频率上限为 5 QPS 且 10000次/天。否则会返回 1061045 错误码，可通过稍后重试解决。
+             * ## 使用限制;;该接口不支持并发调用，且调用频率上限为 5 QPS。否则会返回 1061045 错误码，可通过稍后重试解决。
              */
             move: async (
                 payload?: {
@@ -101,7 +101,9 @@ export default abstract class Client extends docx {
                             | "sheet"
                             | "mindnote"
                             | "folder"
-                            | "slides";
+                            | "slides"
+                            | "apps"
+                            | "miaoda_apps";
                         folder_token?: string;
                     };
                     path: { file_token: string };
@@ -219,7 +221,7 @@ export default abstract class Client extends docx {
              *
              * 创建指定文件的快捷方式到云空间的其它文件夹中。
              *
-             * ## 使用限制;;该接口不支持并发调用，且调用频率上限为 5 QPS，10000 次/天。否则会返回 1061045 错误码，可通过稍后重试解决。
+             * ## 使用限制;;该接口不支持并发调用，且调用频率上限为 5 QPS。否则会返回 1061045 错误码，可通过稍后重试解决。
              */
             createShortcut: async (
                 payload?: {
@@ -955,7 +957,9 @@ export default abstract class Client extends docx {
                             | "sheet"
                             | "mindnote"
                             | "shortcut"
-                            | "slides";
+                            | "slides"
+                            | "apps"
+                            | "miaoda_apps";
                         async?: boolean;
                     };
                     path?: { file_token?: string };
@@ -1019,7 +1023,11 @@ export default abstract class Client extends docx {
                                 | "docx"
                                 | "folder"
                                 | "synced_block"
-                                | "slides";
+                                | "slides"
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html"
+                                | "whiteboard";
                         }>;
                         with_url?: boolean;
                     };
@@ -1061,7 +1069,11 @@ export default abstract class Client extends docx {
                                             | "docx"
                                             | "folder"
                                             | "synced_block"
-                                            | "slides";
+                                            | "slides"
+                                            | "apps"
+                                            | "miaoda_apps"
+                                            | "html"
+                                            | "whiteboard";
                                     };
                                 }>;
                                 failed_list?: Array<{
@@ -1802,7 +1814,9 @@ export default abstract class Client extends docx {
                             | "bitable"
                             | "mindnote"
                             | "wiki"
-                            | "file";
+                            | "file"
+                            | "html"
+                            | "whiteboard";
                         viewer_id_type?: "user_id" | "union_id" | "open_id";
                     };
                     path: { file_token: string };
@@ -1913,7 +1927,9 @@ export default abstract class Client extends docx {
                             | "bitable"
                             | "mindnote"
                             | "wiki"
-                            | "file";
+                            | "file"
+                            | "html"
+                            | "whiteboard";
                         viewer_id_type?: "user_id" | "union_id" | "open_id";
                     };
                     path: { file_token: string };
@@ -1981,7 +1997,9 @@ export default abstract class Client extends docx {
                             | "bitable"
                             | "wiki"
                             | "file"
-                            | "docx";
+                            | "docx"
+                            | "html"
+                            | "whiteboard";
                     };
                     path?: { file_token?: string };
                 },
@@ -2053,7 +2071,11 @@ export default abstract class Client extends docx {
                             | "docx"
                             | "mindnote"
                             | "minutes"
-                            | "slides";
+                            | "slides"
+                            | "whiteboard"
+                            | "apps"
+                            | "miaoda_apps"
+                            | "html";
                     };
                     path?: { token?: string };
                 },
@@ -2110,7 +2132,11 @@ export default abstract class Client extends docx {
                             | "docx"
                             | "mindnote"
                             | "minutes"
-                            | "slides";
+                            | "slides"
+                            | "whiteboard"
+                            | "apps"
+                            | "miaoda_apps"
+                            | "html";
                     };
                     path?: { token?: string };
                 },
@@ -2165,7 +2191,11 @@ export default abstract class Client extends docx {
                             | "docx"
                             | "mindnote"
                             | "minutes"
-                            | "slides";
+                            | "slides"
+                            | "whiteboard"
+                            | "apps"
+                            | "miaoda_apps"
+                            | "html";
                     };
                     path?: { token?: string };
                 },
@@ -2322,7 +2352,9 @@ export default abstract class Client extends docx {
                             | "docx"
                             | "slides"
                             | "bitable"
-                            | "apps";
+                            | "apps"
+                            | "html"
+                            | "whiteboard";
                         user_id_type?: "user_id" | "union_id" | "open_id";
                         need_reaction?: boolean;
                     };
@@ -2415,7 +2447,9 @@ export default abstract class Client extends docx {
                             | "file"
                             | "slides"
                             | "bitable"
-                            | "apps";
+                            | "apps"
+                            | "html"
+                            | "whiteboard";
                     };
                     path: { file_token: string; comment_id: string };
                 },
@@ -2455,7 +2489,9 @@ export default abstract class Client extends docx {
                             | "file"
                             | "slides"
                             | "bitable"
-                            | "apps";
+                            | "apps"
+                            | "html"
+                            | "whiteboard";
                         is_whole?: boolean;
                         is_solved?: boolean;
                         page_token?: string;
@@ -2463,6 +2499,7 @@ export default abstract class Client extends docx {
                         user_id_type?: "user_id" | "union_id" | "open_id";
                         need_reaction?: boolean;
                         need_relation?: boolean;
+                        order?: "comment_id_asc" | "comment_id_desc";
                     };
                     path: { file_token: string };
                 },
@@ -2610,7 +2647,9 @@ export default abstract class Client extends docx {
                             | "file"
                             | "slides"
                             | "bitable"
-                            | "apps";
+                            | "apps"
+                            | "html"
+                            | "whiteboard";
                         is_whole?: boolean;
                         is_solved?: boolean;
                         page_token?: string;
@@ -2618,6 +2657,7 @@ export default abstract class Client extends docx {
                         user_id_type?: "user_id" | "union_id" | "open_id";
                         need_reaction?: boolean;
                         need_relation?: boolean;
+                        order?: "comment_id_asc" | "comment_id_desc";
                     };
                     path: { file_token: string };
                 },
@@ -2720,7 +2760,9 @@ export default abstract class Client extends docx {
                             | "file"
                             | "slides"
                             | "bitable"
-                            | "apps";
+                            | "apps"
+                            | "html"
+                            | "whiteboard";
                         user_id_type?: "user_id" | "union_id" | "open_id";
                     };
                     path?: { file_token?: string };
@@ -3050,7 +3092,14 @@ export default abstract class Client extends docx {
                             | "email"
                             | "bitable_tmp_point"
                             | "office_sheet_file"
-                            | "office_slide_file";
+                            | "office_slide_file"
+                            | "docx_ai_edit_temp"
+                            | "vc_recording"
+                            | "office_docx_file"
+                            | "mm_meeting_audio"
+                            | "doubao_attachment"
+                            | "site_file"
+                            | "ccm_rollout";
                         parent_node: string;
                         size: number;
                         checksum?: string;
@@ -3128,7 +3177,14 @@ export default abstract class Client extends docx {
                             | "email"
                             | "bitable_tmp_point"
                             | "office_sheet_file"
-                            | "office_slide_file";
+                            | "office_slide_file"
+                            | "docx_ai_edit_temp"
+                            | "vc_recording"
+                            | "office_docx_file"
+                            | "mm_meeting_audio"
+                            | "doubao_attachment"
+                            | "site_file"
+                            | "ccm_rollout";
                         size: number;
                         parent_node?: string;
                         extra?: string;
@@ -3420,7 +3476,9 @@ export default abstract class Client extends docx {
                             | "file"
                             | "slides"
                             | "bitable"
-                            | "apps";
+                            | "apps"
+                            | "html"
+                            | "whiteboard";
                     };
                     path: {
                         file_token: string;
@@ -3484,7 +3542,9 @@ export default abstract class Client extends docx {
                             | "docx"
                             | "slides"
                             | "bitable"
-                            | "apps";
+                            | "apps"
+                            | "html"
+                            | "whiteboard";
                         user_id_type?: "user_id" | "union_id" | "open_id";
                     };
                     path: { file_token: string; comment_id: string };
@@ -3570,7 +3630,9 @@ export default abstract class Client extends docx {
                             | "file"
                             | "slides"
                             | "bitable"
-                            | "apps";
+                            | "apps"
+                            | "html"
+                            | "whiteboard";
                         user_id_type?: "user_id" | "union_id" | "open_id";
                     };
                     path: {
@@ -3617,7 +3679,9 @@ export default abstract class Client extends docx {
                             | "file"
                             | "slides"
                             | "bitable"
-                            | "apps";
+                            | "apps"
+                            | "html"
+                            | "whiteboard";
                         need_reaction?: boolean;
                         user_id_type?: "user_id" | "union_id" | "open_id";
                     };
@@ -3754,7 +3818,9 @@ export default abstract class Client extends docx {
                             | "file"
                             | "slides"
                             | "bitable"
-                            | "apps";
+                            | "apps"
+                            | "html"
+                            | "whiteboard";
                         need_reaction?: boolean;
                         user_id_type?: "user_id" | "union_id" | "open_id";
                     };
@@ -3863,7 +3929,11 @@ export default abstract class Client extends docx {
                             | "docx"
                             | "mindnote"
                             | "minutes"
-                            | "slides";
+                            | "slides"
+                            | "whiteboard"
+                            | "apps"
+                            | "miaoda_apps"
+                            | "html";
                     };
                     path: { token: string };
                 },
@@ -3943,7 +4013,11 @@ export default abstract class Client extends docx {
                             | "docx"
                             | "mindnote"
                             | "minutes"
-                            | "slides";
+                            | "slides"
+                            | "whiteboard"
+                            | "apps"
+                            | "miaoda_apps"
+                            | "html";
                     };
                     path: { token: string };
                 },
@@ -4038,7 +4112,8 @@ export default abstract class Client extends docx {
                                 | "group"
                                 | "wiki_space_member"
                                 | "wiki_space_viewer"
-                                | "wiki_space_editor";
+                                | "wiki_space_editor"
+                                | "app";
                             name?: string;
                             avatar?: string;
                             external_label?: boolean;
@@ -4056,7 +4131,10 @@ export default abstract class Client extends docx {
                             | "mindnote"
                             | "minutes"
                             | "slides"
-                            | "apps";
+                            | "whiteboard"
+                            | "apps"
+                            | "miaoda_apps"
+                            | "html";
                         need_notification?: boolean;
                     };
                     path: { token: string };
@@ -4094,7 +4172,8 @@ export default abstract class Client extends docx {
                                         | "group"
                                         | "wiki_space_member"
                                         | "wiki_space_viewer"
-                                        | "wiki_space_editor";
+                                        | "wiki_space_editor"
+                                        | "app";
                                     name?: string;
                                     avatar?: string;
                                     external_label?: boolean;
@@ -4149,7 +4228,8 @@ export default abstract class Client extends docx {
                             | "group"
                             | "wiki_space_member"
                             | "wiki_space_viewer"
-                            | "wiki_space_editor";
+                            | "wiki_space_editor"
+                            | "app";
                     };
                     params: {
                         need_notification?: boolean;
@@ -4163,7 +4243,10 @@ export default abstract class Client extends docx {
                             | "mindnote"
                             | "minutes"
                             | "slides"
-                            | "apps";
+                            | "whiteboard"
+                            | "apps"
+                            | "miaoda_apps"
+                            | "html";
                     };
                     path: { token: string; member_id: string };
                 },
@@ -4200,7 +4283,8 @@ export default abstract class Client extends docx {
                                         | "group"
                                         | "wiki_space_member"
                                         | "wiki_space_viewer"
-                                        | "wiki_space_editor";
+                                        | "wiki_space_editor"
+                                        | "app";
                                 };
                             };
                         }
@@ -4256,7 +4340,10 @@ export default abstract class Client extends docx {
                             | "mindnote"
                             | "minutes"
                             | "slides"
-                            | "apps";
+                            | "whiteboard"
+                            | "apps"
+                            | "miaoda_apps"
+                            | "html";
                         member_type:
                             | "email"
                             | "openid"
@@ -4319,8 +4406,11 @@ export default abstract class Client extends docx {
                             | "mindnote"
                             | "minutes"
                             | "slides"
+                            | "whiteboard"
                             | "folder"
-                            | "apps";
+                            | "apps"
+                            | "miaoda_apps"
+                            | "html";
                         need_notification?: boolean;
                         remove_old_owner?: boolean;
                         stay_put?: boolean;
@@ -4373,7 +4463,10 @@ export default abstract class Client extends docx {
                             | "mindnote"
                             | "minutes"
                             | "slides"
-                            | "apps";
+                            | "whiteboard"
+                            | "apps"
+                            | "miaoda_apps"
+                            | "html";
                         action:
                             | "view"
                             | "edit"
@@ -4383,6 +4476,7 @@ export default abstract class Client extends docx {
                             | "copy"
                             | "print"
                             | "manage_public";
+                        user_id_type?: "open_id" | "union_id" | "user_id";
                     };
                     path: { token: string };
                 },
@@ -4397,7 +4491,7 @@ export default abstract class Client extends docx {
                         {
                             code?: number;
                             msg?: string;
-                            data?: { auth_result: boolean };
+                            data?: { auth_result: boolean; owner_id?: string };
                         }
                     >({
                         url: fillApiPath(
@@ -4425,7 +4519,7 @@ export default abstract class Client extends docx {
              *
              * 为指定云文档添加协作者，协作者可以是用户、群组、部门、用户组等。
              *
-             * ## 前提条件;;- 调用该接口需要调用身份有该云文档添加协作者的权限。添加协作者的权限可通过云文档设置中的 **谁可以查看、添加、移除协作者** 等选项进行控制。;- 调用该接口时，需要调用身份与被授权对象 **互相可见**，例如：;    - **添加用户协作者**：需要调用身份与被授权对象为联系人或同组织内可搜索，且互相未屏蔽。;    - **添加群协作者**：需要调用身份在群内。要使用 `tenant_access_token` 身份添加群协作者，则需要将该应用作为机器人添加至群组中，使应用对群可见。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)。;    - **添加部门协作者**：需要调用身份对部门可见。由于应用对企业内的组织架构都不可见，所以暂不支持通过 `tenant_access_token`  添加部门协作者。;;## 注意事项;;不支持将应用直接添加到文件夹作为协作者（添加成功后实际仍然没有权限）。如果希望给应用授予文件夹的权限，请将应用作为群机器人添加到群组内，然后授予该群组可管理权限。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)。
+             * ## 前提条件;;- 调用该接口需要调用身份有该云文档添加协作者的权限。添加协作者的权限可通过云文档设置中的 **谁可以查看、添加、移除协作者** 等选项进行控制。;- 调用该接口时，需要调用身份与被授权对象 **互相可见**，例如：; - **添加用户协作者**：需要调用身份与被授权对象为联系人或同组织内可搜索，且互相未屏蔽。; - **添加群协作者**：需要调用身份在群内。要使用 `tenant_access_token` 身份添加群协作者，则需要将该应用作为机器人添加至群组中，使应用对群可见。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)。; - **添加部门协作者**：需要调用身份对部门可见。由于应用对企业内的组织架构都不可见，所以暂不支持通过 `tenant_access_token` 添加部门协作者。;;## 注意事项;;不支持将应用直接添加到文件夹作为协作者（添加成功后实际仍然没有权限）。如果希望给应用授予文件夹的权限，请将应用作为群机器人添加到群组内，然后授予该群组可管理权限。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)。
              */
             create: async (
                 payload?: {
@@ -4450,7 +4544,8 @@ export default abstract class Client extends docx {
                             | "group"
                             | "wiki_space_member"
                             | "wiki_space_viewer"
-                            | "wiki_space_editor";
+                            | "wiki_space_editor"
+                            | "app";
                     };
                     params: {
                         type:
@@ -4464,7 +4559,10 @@ export default abstract class Client extends docx {
                             | "mindnote"
                             | "minutes"
                             | "slides"
-                            | "apps";
+                            | "whiteboard"
+                            | "apps"
+                            | "miaoda_apps"
+                            | "html";
                         need_notification?: boolean;
                     };
                     path: { token: string };
@@ -4502,7 +4600,8 @@ export default abstract class Client extends docx {
                                         | "group"
                                         | "wiki_space_member"
                                         | "wiki_space_viewer"
-                                        | "wiki_space_editor";
+                                        | "wiki_space_editor"
+                                        | "app";
                                 };
                             };
                         }
@@ -4547,8 +4646,11 @@ export default abstract class Client extends docx {
                             | "mindnote"
                             | "minutes"
                             | "slides"
+                            | "whiteboard"
                             | "folder"
-                            | "apps";
+                            | "apps"
+                            | "miaoda_apps"
+                            | "html";
                         fields?: string;
                         perm_type?: "container" | "single_page";
                     };
@@ -4587,7 +4689,8 @@ export default abstract class Client extends docx {
                                         | "group"
                                         | "wiki_space_member"
                                         | "wiki_space_viewer"
-                                        | "wiki_space_editor";
+                                        | "wiki_space_editor"
+                                        | "app";
                                     name?: string;
                                     avatar?: string;
                                     external_label?: boolean;
@@ -4669,7 +4772,7 @@ export default abstract class Client extends docx {
                  *
                  * 将文件或者文件夹移动到用户云空间的其他位置。
                  *
-                 * ## 使用限制;;该接口不支持并发调用，且调用频率上限为 5 QPS 且 10000次/天。否则会返回 1061045 错误码，可通过稍后重试解决。
+                 * ## 使用限制;;该接口不支持并发调用，且调用频率上限为 5 QPS。否则会返回 1061045 错误码，可通过稍后重试解决。
                  */
                 move: async (
                     payload?: {
@@ -4682,7 +4785,9 @@ export default abstract class Client extends docx {
                                 | "sheet"
                                 | "mindnote"
                                 | "folder"
-                                | "slides";
+                                | "slides"
+                                | "apps"
+                                | "miaoda_apps";
                             folder_token?: string;
                         };
                         path: { file_token: string };
@@ -4800,7 +4905,7 @@ export default abstract class Client extends docx {
                  *
                  * 创建指定文件的快捷方式到云空间的其它文件夹中。
                  *
-                 * ## 使用限制;;该接口不支持并发调用，且调用频率上限为 5 QPS，10000 次/天。否则会返回 1061045 错误码，可通过稍后重试解决。
+                 * ## 使用限制;;该接口不支持并发调用，且调用频率上限为 5 QPS。否则会返回 1061045 错误码，可通过稍后重试解决。
                  */
                 createShortcut: async (
                     payload?: {
@@ -5548,7 +5653,9 @@ export default abstract class Client extends docx {
                                 | "sheet"
                                 | "mindnote"
                                 | "shortcut"
-                                | "slides";
+                                | "slides"
+                                | "apps"
+                                | "miaoda_apps";
                             async?: boolean;
                         };
                         path?: { file_token?: string };
@@ -5612,7 +5719,11 @@ export default abstract class Client extends docx {
                                     | "docx"
                                     | "folder"
                                     | "synced_block"
-                                    | "slides";
+                                    | "slides"
+                                    | "apps"
+                                    | "miaoda_apps"
+                                    | "html"
+                                    | "whiteboard";
                             }>;
                             with_url?: boolean;
                         };
@@ -5654,7 +5765,11 @@ export default abstract class Client extends docx {
                                                 | "docx"
                                                 | "folder"
                                                 | "synced_block"
-                                                | "slides";
+                                                | "slides"
+                                                | "apps"
+                                                | "miaoda_apps"
+                                                | "html"
+                                                | "whiteboard";
                                         };
                                     }>;
                                     failed_list?: Array<{
@@ -6416,7 +6531,9 @@ export default abstract class Client extends docx {
                                 | "bitable"
                                 | "mindnote"
                                 | "wiki"
-                                | "file";
+                                | "file"
+                                | "html"
+                                | "whiteboard";
                             viewer_id_type?: "user_id" | "union_id" | "open_id";
                         };
                         path: { file_token: string };
@@ -6529,7 +6646,9 @@ export default abstract class Client extends docx {
                                 | "bitable"
                                 | "mindnote"
                                 | "wiki"
-                                | "file";
+                                | "file"
+                                | "html"
+                                | "whiteboard";
                             viewer_id_type?: "user_id" | "union_id" | "open_id";
                         };
                         path: { file_token: string };
@@ -6597,7 +6716,9 @@ export default abstract class Client extends docx {
                                 | "bitable"
                                 | "wiki"
                                 | "file"
-                                | "docx";
+                                | "docx"
+                                | "html"
+                                | "whiteboard";
                         };
                         path?: { file_token?: string };
                     },
@@ -6669,7 +6790,11 @@ export default abstract class Client extends docx {
                                 | "docx"
                                 | "mindnote"
                                 | "minutes"
-                                | "slides";
+                                | "slides"
+                                | "whiteboard"
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                         };
                         path?: { token?: string };
                     },
@@ -6726,7 +6851,11 @@ export default abstract class Client extends docx {
                                 | "docx"
                                 | "mindnote"
                                 | "minutes"
-                                | "slides";
+                                | "slides"
+                                | "whiteboard"
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                         };
                         path?: { token?: string };
                     },
@@ -6781,7 +6910,11 @@ export default abstract class Client extends docx {
                                 | "docx"
                                 | "mindnote"
                                 | "minutes"
-                                | "slides";
+                                | "slides"
+                                | "whiteboard"
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                         };
                         path?: { token?: string };
                     },
@@ -6945,7 +7078,9 @@ export default abstract class Client extends docx {
                                 | "docx"
                                 | "slides"
                                 | "bitable"
-                                | "apps";
+                                | "apps"
+                                | "html"
+                                | "whiteboard";
                             user_id_type?: "user_id" | "union_id" | "open_id";
                             need_reaction?: boolean;
                         };
@@ -7042,7 +7177,9 @@ export default abstract class Client extends docx {
                                 | "file"
                                 | "slides"
                                 | "bitable"
-                                | "apps";
+                                | "apps"
+                                | "html"
+                                | "whiteboard";
                         };
                         path: { file_token: string; comment_id: string };
                     },
@@ -7086,7 +7223,9 @@ export default abstract class Client extends docx {
                                 | "file"
                                 | "slides"
                                 | "bitable"
-                                | "apps";
+                                | "apps"
+                                | "html"
+                                | "whiteboard";
                             is_whole?: boolean;
                             is_solved?: boolean;
                             page_token?: string;
@@ -7094,6 +7233,7 @@ export default abstract class Client extends docx {
                             user_id_type?: "user_id" | "union_id" | "open_id";
                             need_reaction?: boolean;
                             need_relation?: boolean;
+                            order?: "comment_id_asc" | "comment_id_desc";
                         };
                         path: { file_token: string };
                     },
@@ -7243,7 +7383,9 @@ export default abstract class Client extends docx {
                                 | "file"
                                 | "slides"
                                 | "bitable"
-                                | "apps";
+                                | "apps"
+                                | "html"
+                                | "whiteboard";
                             is_whole?: boolean;
                             is_solved?: boolean;
                             page_token?: string;
@@ -7251,6 +7393,7 @@ export default abstract class Client extends docx {
                             user_id_type?: "user_id" | "union_id" | "open_id";
                             need_reaction?: boolean;
                             need_relation?: boolean;
+                            order?: "comment_id_asc" | "comment_id_desc";
                         };
                         path: { file_token: string };
                     },
@@ -7357,7 +7500,9 @@ export default abstract class Client extends docx {
                                 | "file"
                                 | "slides"
                                 | "bitable"
-                                | "apps";
+                                | "apps"
+                                | "html"
+                                | "whiteboard";
                             user_id_type?: "user_id" | "union_id" | "open_id";
                         };
                         path?: { file_token?: string };
@@ -7694,7 +7839,14 @@ export default abstract class Client extends docx {
                                 | "email"
                                 | "bitable_tmp_point"
                                 | "office_sheet_file"
-                                | "office_slide_file";
+                                | "office_slide_file"
+                                | "docx_ai_edit_temp"
+                                | "vc_recording"
+                                | "office_docx_file"
+                                | "mm_meeting_audio"
+                                | "doubao_attachment"
+                                | "site_file"
+                                | "ccm_rollout";
                             parent_node: string;
                             size: number;
                             checksum?: string;
@@ -7772,7 +7924,14 @@ export default abstract class Client extends docx {
                                 | "email"
                                 | "bitable_tmp_point"
                                 | "office_sheet_file"
-                                | "office_slide_file";
+                                | "office_slide_file"
+                                | "docx_ai_edit_temp"
+                                | "vc_recording"
+                                | "office_docx_file"
+                                | "mm_meeting_audio"
+                                | "doubao_attachment"
+                                | "site_file"
+                                | "ccm_rollout";
                             size: number;
                             parent_node?: string;
                             extra?: string;
@@ -8074,7 +8233,9 @@ export default abstract class Client extends docx {
                                 | "file"
                                 | "slides"
                                 | "bitable"
-                                | "apps";
+                                | "apps"
+                                | "html"
+                                | "whiteboard";
                         };
                         path: {
                             file_token: string;
@@ -8142,7 +8303,9 @@ export default abstract class Client extends docx {
                                 | "docx"
                                 | "slides"
                                 | "bitable"
-                                | "apps";
+                                | "apps"
+                                | "html"
+                                | "whiteboard";
                             user_id_type?: "user_id" | "union_id" | "open_id";
                         };
                         path: { file_token: string; comment_id: string };
@@ -8228,7 +8391,9 @@ export default abstract class Client extends docx {
                                 | "file"
                                 | "slides"
                                 | "bitable"
-                                | "apps";
+                                | "apps"
+                                | "html"
+                                | "whiteboard";
                             user_id_type?: "user_id" | "union_id" | "open_id";
                         };
                         path: {
@@ -8279,7 +8444,9 @@ export default abstract class Client extends docx {
                                 | "file"
                                 | "slides"
                                 | "bitable"
-                                | "apps";
+                                | "apps"
+                                | "html"
+                                | "whiteboard";
                             need_reaction?: boolean;
                             user_id_type?: "user_id" | "union_id" | "open_id";
                         };
@@ -8418,7 +8585,9 @@ export default abstract class Client extends docx {
                                 | "file"
                                 | "slides"
                                 | "bitable"
-                                | "apps";
+                                | "apps"
+                                | "html"
+                                | "whiteboard";
                             need_reaction?: boolean;
                             user_id_type?: "user_id" | "union_id" | "open_id";
                         };
@@ -8529,7 +8698,11 @@ export default abstract class Client extends docx {
                                 | "docx"
                                 | "mindnote"
                                 | "minutes"
-                                | "slides";
+                                | "slides"
+                                | "whiteboard"
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                         };
                         path: { token: string };
                     },
@@ -8609,7 +8782,11 @@ export default abstract class Client extends docx {
                                 | "docx"
                                 | "mindnote"
                                 | "minutes"
-                                | "slides";
+                                | "slides"
+                                | "whiteboard"
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                         };
                         path: { token: string };
                     },
@@ -8704,7 +8881,8 @@ export default abstract class Client extends docx {
                                     | "group"
                                     | "wiki_space_member"
                                     | "wiki_space_viewer"
-                                    | "wiki_space_editor";
+                                    | "wiki_space_editor"
+                                    | "app";
                                 name?: string;
                                 avatar?: string;
                                 external_label?: boolean;
@@ -8722,7 +8900,10 @@ export default abstract class Client extends docx {
                                 | "mindnote"
                                 | "minutes"
                                 | "slides"
-                                | "apps";
+                                | "whiteboard"
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                             need_notification?: boolean;
                         };
                         path: { token: string };
@@ -8760,7 +8941,8 @@ export default abstract class Client extends docx {
                                             | "group"
                                             | "wiki_space_member"
                                             | "wiki_space_viewer"
-                                            | "wiki_space_editor";
+                                            | "wiki_space_editor"
+                                            | "app";
                                         name?: string;
                                         avatar?: string;
                                         external_label?: boolean;
@@ -8815,7 +8997,8 @@ export default abstract class Client extends docx {
                                 | "group"
                                 | "wiki_space_member"
                                 | "wiki_space_viewer"
-                                | "wiki_space_editor";
+                                | "wiki_space_editor"
+                                | "app";
                         };
                         params: {
                             need_notification?: boolean;
@@ -8829,7 +9012,10 @@ export default abstract class Client extends docx {
                                 | "mindnote"
                                 | "minutes"
                                 | "slides"
-                                | "apps";
+                                | "whiteboard"
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                         };
                         path: { token: string; member_id: string };
                     },
@@ -8866,7 +9052,8 @@ export default abstract class Client extends docx {
                                             | "group"
                                             | "wiki_space_member"
                                             | "wiki_space_viewer"
-                                            | "wiki_space_editor";
+                                            | "wiki_space_editor"
+                                            | "app";
                                     };
                                 };
                             }
@@ -8922,7 +9109,10 @@ export default abstract class Client extends docx {
                                 | "mindnote"
                                 | "minutes"
                                 | "slides"
-                                | "apps";
+                                | "whiteboard"
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                             member_type:
                                 | "email"
                                 | "openid"
@@ -8992,8 +9182,11 @@ export default abstract class Client extends docx {
                                 | "mindnote"
                                 | "minutes"
                                 | "slides"
+                                | "whiteboard"
                                 | "folder"
-                                | "apps";
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                             need_notification?: boolean;
                             remove_old_owner?: boolean;
                             stay_put?: boolean;
@@ -9049,7 +9242,10 @@ export default abstract class Client extends docx {
                                 | "mindnote"
                                 | "minutes"
                                 | "slides"
-                                | "apps";
+                                | "whiteboard"
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                             action:
                                 | "view"
                                 | "edit"
@@ -9059,6 +9255,7 @@ export default abstract class Client extends docx {
                                 | "copy"
                                 | "print"
                                 | "manage_public";
+                            user_id_type?: "open_id" | "union_id" | "user_id";
                         };
                         path: { token: string };
                     },
@@ -9073,7 +9270,10 @@ export default abstract class Client extends docx {
                             {
                                 code?: number;
                                 msg?: string;
-                                data?: { auth_result: boolean };
+                                data?: {
+                                    auth_result: boolean;
+                                    owner_id?: string;
+                                };
                             }
                         >({
                             url: fillApiPath(
@@ -9101,7 +9301,7 @@ export default abstract class Client extends docx {
                  *
                  * 为指定云文档添加协作者，协作者可以是用户、群组、部门、用户组等。
                  *
-                 * ## 前提条件;;- 调用该接口需要调用身份有该云文档添加协作者的权限。添加协作者的权限可通过云文档设置中的 **谁可以查看、添加、移除协作者** 等选项进行控制。;- 调用该接口时，需要调用身份与被授权对象 **互相可见**，例如：;    - **添加用户协作者**：需要调用身份与被授权对象为联系人或同组织内可搜索，且互相未屏蔽。;    - **添加群协作者**：需要调用身份在群内。要使用 `tenant_access_token` 身份添加群协作者，则需要将该应用作为机器人添加至群组中，使应用对群可见。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)。;    - **添加部门协作者**：需要调用身份对部门可见。由于应用对企业内的组织架构都不可见，所以暂不支持通过 `tenant_access_token`  添加部门协作者。;;## 注意事项;;不支持将应用直接添加到文件夹作为协作者（添加成功后实际仍然没有权限）。如果希望给应用授予文件夹的权限，请将应用作为群机器人添加到群组内，然后授予该群组可管理权限。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)。
+                 * ## 前提条件;;- 调用该接口需要调用身份有该云文档添加协作者的权限。添加协作者的权限可通过云文档设置中的 **谁可以查看、添加、移除协作者** 等选项进行控制。;- 调用该接口时，需要调用身份与被授权对象 **互相可见**，例如：; - **添加用户协作者**：需要调用身份与被授权对象为联系人或同组织内可搜索，且互相未屏蔽。; - **添加群协作者**：需要调用身份在群内。要使用 `tenant_access_token` 身份添加群协作者，则需要将该应用作为机器人添加至群组中，使应用对群可见。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)。; - **添加部门协作者**：需要调用身份对部门可见。由于应用对企业内的组织架构都不可见，所以暂不支持通过 `tenant_access_token` 添加部门协作者。;;## 注意事项;;不支持将应用直接添加到文件夹作为协作者（添加成功后实际仍然没有权限）。如果希望给应用授予文件夹的权限，请将应用作为群机器人添加到群组内，然后授予该群组可管理权限。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)。
                  */
                 create: async (
                     payload?: {
@@ -9126,7 +9326,8 @@ export default abstract class Client extends docx {
                                 | "group"
                                 | "wiki_space_member"
                                 | "wiki_space_viewer"
-                                | "wiki_space_editor";
+                                | "wiki_space_editor"
+                                | "app";
                         };
                         params: {
                             type:
@@ -9140,7 +9341,10 @@ export default abstract class Client extends docx {
                                 | "mindnote"
                                 | "minutes"
                                 | "slides"
-                                | "apps";
+                                | "whiteboard"
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                             need_notification?: boolean;
                         };
                         path: { token: string };
@@ -9178,7 +9382,8 @@ export default abstract class Client extends docx {
                                             | "group"
                                             | "wiki_space_member"
                                             | "wiki_space_viewer"
-                                            | "wiki_space_editor";
+                                            | "wiki_space_editor"
+                                            | "app";
                                     };
                                 };
                             }
@@ -9223,8 +9428,11 @@ export default abstract class Client extends docx {
                                 | "mindnote"
                                 | "minutes"
                                 | "slides"
+                                | "whiteboard"
                                 | "folder"
-                                | "apps";
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                             fields?: string;
                             perm_type?: "container" | "single_page";
                         };
@@ -9263,7 +9471,8 @@ export default abstract class Client extends docx {
                                             | "group"
                                             | "wiki_space_member"
                                             | "wiki_space_viewer"
-                                            | "wiki_space_editor";
+                                            | "wiki_space_editor"
+                                            | "app";
                                         name?: string;
                                         avatar?: string;
                                         external_label?: boolean;
@@ -9473,6 +9682,7 @@ export default abstract class Client extends docx {
                             action: "add" | "delete";
                             reply_id: string;
                             reaction_type: string;
+                            notify?: boolean;
                         };
                         params: { file_type: string };
                         path: { file_token: string };
@@ -9530,8 +9740,11 @@ export default abstract class Client extends docx {
                                 | "mindnote"
                                 | "minutes"
                                 | "slides"
+                                | "whiteboard"
                                 | "folder"
-                                | "apps";
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                         };
                         path: { token: string };
                     },
@@ -9659,7 +9872,10 @@ export default abstract class Client extends docx {
                                 | "mindnote"
                                 | "minutes"
                                 | "slides"
-                                | "apps";
+                                | "whiteboard"
+                                | "apps"
+                                | "miaoda_apps"
+                                | "html";
                         };
                         path: { token: string };
                     },

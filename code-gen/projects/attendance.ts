@@ -3238,7 +3238,7 @@ export default abstract class Client extends attendance_machine {
              *
              * 批量查询打卡流水
              *
-             * 通过用户 ID 获取用户的打卡流水记录。返回信息主要包含：;* 用户id和创建者id;* 记录信息;* 打卡位置信息、时间信息;* 打卡方式信息;   * GPS 打卡：location_name（定位地址信息）;   * Wi-Fi 打卡：ssid（wifi名称）、bssid（mac地址）;   * 考勤机打卡：device_id（考勤机设备id）;;对应页面功能打卡管理-[打卡记录](https://example.feishu.cn/people/workforce-management/manage/statistics/flow)
+             * 通过用户 ID 获取用户的打卡流水记录。返回信息主要包含：;* 用户id和创建者id;* 记录信息;* 打卡位置信息、时间信息;* 打卡方式信息; * GPS 打卡：location_name（定位地址信息）; * Wi-Fi 打卡：ssid（wifi名称）、bssid（mac地址）; * 考勤机打卡：device_id（考勤机设备id）;;对应页面功能打卡管理-[打卡记录](https://example.feishu.cn/people/workforce-management/manage/statistics/flow)
              *
              * 这里只返回有效的打卡流水，无效或待生效的不会返回;;如果只需获取打卡结果，而不需要详细的打卡数据，可使用“获取打卡结果”的接口。
              */
@@ -3323,7 +3323,7 @@ export default abstract class Client extends attendance_machine {
              *
              * 查询打卡流水
              *
-             * 通过打卡记录 ID 获取用户的打卡流水记录。返回信息主要包含：;* 用户id和创建者id;* 记录信息;* 打卡位置信息、时间信息;* 打卡方式信息;   * GPS 打卡：location_name（定位地址信息）;   * Wi-Fi 打卡：ssid（Wi-Fi名称）、bssid（mac地址）;   * 考勤机打卡：device_id（考勤机设备id）;;对应页面功能打卡管理-[打卡记录](https://example.feishu.cn/people/workforce-management/manage/statistics/flow)
+             * 通过打卡记录 ID 获取用户的打卡流水记录。返回信息主要包含：;* 用户id和创建者id;* 记录信息;* 打卡位置信息、时间信息;* 打卡方式信息; * GPS 打卡：location_name（定位地址信息）; * Wi-Fi 打卡：ssid（Wi-Fi名称）、bssid（mac地址）; * 考勤机打卡：device_id（考勤机设备id）;;对应页面功能打卡管理-[打卡记录](https://example.feishu.cn/people/workforce-management/manage/statistics/flow)
              */
             get: async (
                 payload?: {
@@ -7194,7 +7194,7 @@ export default abstract class Client extends attendance_machine {
                  *
                  * 批量查询打卡流水
                  *
-                 * 通过用户 ID 获取用户的打卡流水记录。返回信息主要包含：;* 用户id和创建者id;* 记录信息;* 打卡位置信息、时间信息;* 打卡方式信息;   * GPS 打卡：location_name（定位地址信息）;   * Wi-Fi 打卡：ssid（wifi名称）、bssid（mac地址）;   * 考勤机打卡：device_id（考勤机设备id）;;对应页面功能打卡管理-[打卡记录](https://example.feishu.cn/people/workforce-management/manage/statistics/flow)
+                 * 通过用户 ID 获取用户的打卡流水记录。返回信息主要包含：;* 用户id和创建者id;* 记录信息;* 打卡位置信息、时间信息;* 打卡方式信息; * GPS 打卡：location_name（定位地址信息）; * Wi-Fi 打卡：ssid（wifi名称）、bssid（mac地址）; * 考勤机打卡：device_id（考勤机设备id）;;对应页面功能打卡管理-[打卡记录](https://example.feishu.cn/people/workforce-management/manage/statistics/flow)
                  *
                  * 这里只返回有效的打卡流水，无效或待生效的不会返回;;如果只需获取打卡结果，而不需要详细的打卡数据，可使用“获取打卡结果”的接口。
                  */
@@ -7279,7 +7279,7 @@ export default abstract class Client extends attendance_machine {
                  *
                  * 查询打卡流水
                  *
-                 * 通过打卡记录 ID 获取用户的打卡流水记录。返回信息主要包含：;* 用户id和创建者id;* 记录信息;* 打卡位置信息、时间信息;* 打卡方式信息;   * GPS 打卡：location_name（定位地址信息）;   * Wi-Fi 打卡：ssid（Wi-Fi名称）、bssid（mac地址）;   * 考勤机打卡：device_id（考勤机设备id）;;对应页面功能打卡管理-[打卡记录](https://example.feishu.cn/people/workforce-management/manage/statistics/flow)
+                 * 通过打卡记录 ID 获取用户的打卡流水记录。返回信息主要包含：;* 用户id和创建者id;* 记录信息;* 打卡位置信息、时间信息;* 打卡方式信息; * GPS 打卡：location_name（定位地址信息）; * Wi-Fi 打卡：ssid（Wi-Fi名称）、bssid（mac地址）; * 考勤机打卡：device_id（考勤机设备id）;;对应页面功能打卡管理-[打卡记录](https://example.feishu.cn/people/workforce-management/manage/statistics/flow)
                  */
                 get: async (
                     payload?: {

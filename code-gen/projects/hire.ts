@@ -1124,6 +1124,7 @@ export default abstract class Client extends helpdesk {
                             | "open_id"
                             | "people_admin_id";
                         query_option?: "ignore_empty_error";
+                        talent_pool_id?: string;
                     };
                 },
                 options?: IRequestOptions
@@ -1274,6 +1275,10 @@ export default abstract class Client extends helpdesk {
              * {@link https://open.feishu.cn/api-explorer?project=hire&resource=talent&apiName=get&version=v1 click to debug }
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=talent&version=v1 document }
+             *
+             * 获取人才信息
+             *
+             * 根据人才 ID 获取人才信息。
              */
             get: async (
                 payload?: {
@@ -3083,6 +3088,12 @@ export default abstract class Client extends helpdesk {
              * {@link https://open.feishu.cn/api-explorer?project=hire&resource=job&apiName=get&version=v1 click to debug }
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=job&version=v1 document }
+             *
+             * 获取职位信息
+             *
+             * 根据职位 ID 获取职位信息。
+             *
+             * 该接口不再更新，推荐使用新接口：[获取职位详情](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job/get_detail)
              */
             get: async (
                 payload?: {
@@ -3241,6 +3252,13 @@ export default abstract class Client extends helpdesk {
                                         zh_name?: string;
                                         en_name?: string;
                                     }>;
+                                    brand?: {
+                                        id?: string;
+                                        zh_name?: string;
+                                        en_name?: string;
+                                        i18n_name?: string;
+                                        active_status?: number;
+                                    };
                                 };
                             };
                         }
@@ -3589,6 +3607,7 @@ export default abstract class Client extends helpdesk {
                         job_attribute?: number;
                         expiry_timestamp?: string;
                         target_major_id_list?: Array<string>;
+                        brand_id?: string;
                     };
                     params?: {
                         user_id_type?: "user_id" | "union_id" | "open_id";
@@ -3742,6 +3761,13 @@ export default abstract class Client extends helpdesk {
                                         zh_name?: string;
                                         en_name?: string;
                                     }>;
+                                    brand?: {
+                                        id?: string;
+                                        zh_name?: string;
+                                        en_name?: string;
+                                        i18n_name?: string;
+                                        active_status?: number;
+                                    };
                                 };
                                 job_manager?: {
                                     id?: string;
@@ -3839,6 +3865,7 @@ export default abstract class Client extends helpdesk {
                         onboard_registration_schema_id?: string;
                         target_major_id_list?: Array<string>;
                         portal_website_apply_form_schema_id?: string;
+                        brand_id?: string;
                     };
                     params?: {
                         user_id_type?: "user_id" | "union_id" | "open_id";
@@ -3991,6 +4018,13 @@ export default abstract class Client extends helpdesk {
                                         zh_name?: string;
                                         en_name?: string;
                                     }>;
+                                    brand?: {
+                                        id?: string;
+                                        zh_name?: string;
+                                        en_name?: string;
+                                        i18n_name?: string;
+                                        active_status?: number;
+                                    };
                                 };
                                 job_manager?: {
                                     id?: string;
@@ -4212,6 +4246,13 @@ export default abstract class Client extends helpdesk {
                                             };
                                         }>;
                                         storefront_mode?: number;
+                                        brand?: {
+                                            id?: string;
+                                            zh_name?: string;
+                                            en_name?: string;
+                                            i18n_name?: string;
+                                            active_status?: number;
+                                        };
                                     };
                                     recruiter?: {
                                         id?: string;
@@ -4239,6 +4280,34 @@ export default abstract class Client extends helpdesk {
                                         short_code?: string;
                                         name?: string;
                                         department_id?: string;
+                                        department?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        employment_job?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        position?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        employee_type?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
                                     }>;
                                     address_list?: Array<{
                                         id?: string;
@@ -4612,6 +4681,13 @@ export default abstract class Client extends helpdesk {
                                         zh_name?: string;
                                         en_name?: string;
                                     }>;
+                                    brand?: {
+                                        id?: string;
+                                        zh_name?: string;
+                                        en_name?: string;
+                                        i18n_name?: string;
+                                        active_status?: number;
+                                    };
                                 }>;
                             };
                         }
@@ -6795,6 +6871,18 @@ export default abstract class Client extends helpdesk {
                             job_offered?: string;
                             job_grade_id?: string;
                             pathway_id?: string;
+                            company_main_body_id?: string;
+                            employee_subtype_id?: string;
+                            contract_type_id?: string;
+                            contract_term_type_id?: string;
+                            social_security_city_id?: string;
+                            provident_fund_city_id?: string;
+                            cost_centers?: Array<{
+                                id: string;
+                                rate?: number;
+                                new_rate?: number;
+                            }>;
+                            nationality_code?: string;
                         };
                         salary_info?: {
                             currency: string;
@@ -6874,6 +6962,18 @@ export default abstract class Client extends helpdesk {
                                     job_offered?: string;
                                     job_grade_id?: string;
                                     pathway_id?: string;
+                                    company_main_body_id?: string;
+                                    employee_subtype_id?: string;
+                                    contract_type_id?: string;
+                                    contract_term_type_id?: string;
+                                    social_security_city_id?: string;
+                                    provident_fund_city_id?: string;
+                                    cost_centers?: Array<{
+                                        id: string;
+                                        rate?: number;
+                                        new_rate?: number;
+                                    }>;
+                                    nationality_code?: string;
                                 };
                                 salary_info?: {
                                     currency: string;
@@ -6950,6 +7050,18 @@ export default abstract class Client extends helpdesk {
                             job_offered?: string;
                             job_grade_id?: string;
                             pathway_id?: string;
+                            company_main_body_id?: string;
+                            employee_subtype_id?: string;
+                            contract_type_id?: string;
+                            contract_term_type_id?: string;
+                            social_security_city_id?: string;
+                            provident_fund_city_id?: string;
+                            cost_centers?: Array<{
+                                id: string;
+                                rate?: number;
+                                new_rate?: number;
+                            }>;
+                            nationality_code?: string;
                         };
                         salary_info?: {
                             currency: string;
@@ -7028,6 +7140,18 @@ export default abstract class Client extends helpdesk {
                                     job_offered?: string;
                                     job_grade_id?: string;
                                     pathway_id?: string;
+                                    company_main_body_id?: string;
+                                    employee_subtype_id?: string;
+                                    contract_type_id?: string;
+                                    contract_term_type_id?: string;
+                                    social_security_city_id?: string;
+                                    provident_fund_city_id?: string;
+                                    cost_centers?: Array<{
+                                        id: string;
+                                        rate?: number;
+                                        new_rate?: number;
+                                    }>;
+                                    nationality_code?: string;
                                 };
                                 salary_info?: {
                                     currency: string;
@@ -7223,6 +7347,119 @@ export default abstract class Client extends helpdesk {
                                         job_grade_id?: string;
                                         common_attachment_id_list?: Array<string>;
                                         pathway_id?: string;
+                                        department?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        owner?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        creator?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        leader?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        position?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        employment_job?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        employee_subtype?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        job_grade?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        pathway?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        company_main_body_id?: string;
+                                        employee_subtype_id?: string;
+                                        contract_type_id?: string;
+                                        contract_term_type_id?: string;
+                                        social_security_city_id?: string;
+                                        provident_fund_city_id?: string;
+                                        cost_centers?: Array<{
+                                            id: string;
+                                            rate?: number;
+                                            new_rate?: number;
+                                            name?: string;
+                                            en_name?: string;
+                                        }>;
+                                        nationality_code?: string;
+                                        company_main_body?: {
+                                            id?: string;
+                                            name?: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        contract_type?: {
+                                            id?: string;
+                                            name?: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        contract_term_type?: {
+                                            id?: string;
+                                            name?: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        social_security_city?: {
+                                            id: string;
+                                            zh_name?: string;
+                                            en_name?: string;
+                                        };
+                                        provident_fund_city?: {
+                                            id: string;
+                                            zh_name?: string;
+                                            en_name?: string;
+                                        };
+                                        nationality?: {
+                                            nationality_code?: string;
+                                            name?: string;
+                                            en_name?: string;
+                                        };
                                     };
                                     salary_plan?: {
                                         currency?: string;
@@ -7289,6 +7526,7 @@ export default abstract class Client extends helpdesk {
                                             }>;
                                         };
                                     }>;
+                                    offer_usage_status?: number;
                                 };
                             };
                         }
@@ -7371,6 +7609,7 @@ export default abstract class Client extends helpdesk {
                             report_url: string;
                             report_url_type?: number;
                         }>;
+                        information_disclosure?: Array<string>;
                     };
                 },
                 options?: IRequestOptions
@@ -7420,6 +7659,7 @@ export default abstract class Client extends helpdesk {
                             report_url: string;
                             report_url_type?: number;
                         }>;
+                        information_disclosure?: Array<string>;
                     };
                 },
                 options?: IRequestOptions
@@ -8510,7 +8750,7 @@ export default abstract class Client extends helpdesk {
              *
              * 更新职位相关人员，包含招聘负责人、招聘协助人、用人经理。
              *
-             * ## 注意事项;;   接口将按照所选择的「更新人员类型」进行设置参数校验和更新。若设置的更新类型所对应字段更新时未填写内容，接口将报错无法完成更新。
+             * ## 注意事项;; 接口将按照所选择的「更新人员类型」进行设置参数校验和更新。若设置的更新类型所对应字段更新时未填写内容，接口将报错无法完成更新。
              */
             batchUpdate: async (
                 payload?: {
@@ -10985,6 +11225,10 @@ export default abstract class Client extends helpdesk {
              * {@link https://open.feishu.cn/api-explorer?project=hire&resource=application&apiName=terminate&version=v1 click to debug }
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=terminate&project=hire&resource=application&version=v1 document }
+             *
+             * 终止投递
+             *
+             * 根据投递 ID 修改投递状态为「已终止」。
              */
             terminate: async (
                 payload?: {
@@ -11028,6 +11272,12 @@ export default abstract class Client extends helpdesk {
              * {@link https://open.feishu.cn/api-explorer?project=hire&resource=application&apiName=transfer_onboard&version=v1 click to debug }
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=transfer_onboard&project=hire&resource=application&version=v1 document }
+             *
+             * 操作候选人入职
+             *
+             * 根据投递 ID 操作候选人入职并创建员工，后续可通过 [通过员工 ID 获取入职信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/employee/get) 接口获取入职信息。
+             *
+             * - 调用前，请在「飞书招聘」-「设置」-「生态对接」- 「e-HR/OA办公系统」开启「通过 e-HR / OA 办公系统同步候选人入职、转正、离职事件」;- 操作入职之前投递须处于「待入职」阶段，可通过 [转移投递阶段](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/transfer_stage) 接口将投递转到「待入职」阶段。
              */
             transferOnboard: async (
                 payload?: {
@@ -11115,6 +11365,10 @@ export default abstract class Client extends helpdesk {
              * {@link https://open.feishu.cn/api-explorer?project=hire&resource=application&apiName=offer&version=v1 click to debug }
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=offer&project=hire&resource=application&version=v1 document }
+             *
+             * 获取 Offer 信息
+             *
+             * 根据投递 ID 获取 Offer 信息。
              */
             offer: async (
                 payload?: {
@@ -11265,6 +11519,119 @@ export default abstract class Client extends helpdesk {
                                         job_grade_id?: string;
                                         common_attachment_id_list?: Array<string>;
                                         pathway_id?: string;
+                                        department?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        owner?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        creator?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        leader?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        position?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        employment_job?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        employee_subtype?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        job_grade?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        pathway?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        company_main_body_id?: string;
+                                        employee_subtype_id?: string;
+                                        contract_type_id?: string;
+                                        contract_term_type_id?: string;
+                                        social_security_city_id?: string;
+                                        provident_fund_city_id?: string;
+                                        cost_centers?: Array<{
+                                            id: string;
+                                            rate?: number;
+                                            new_rate?: number;
+                                            name?: string;
+                                            en_name?: string;
+                                        }>;
+                                        nationality_code?: string;
+                                        company_main_body?: {
+                                            id?: string;
+                                            name?: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        contract_type?: {
+                                            id?: string;
+                                            name?: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        contract_term_type?: {
+                                            id?: string;
+                                            name?: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        social_security_city?: {
+                                            id: string;
+                                            zh_name?: string;
+                                            en_name?: string;
+                                        };
+                                        provident_fund_city?: {
+                                            id: string;
+                                            zh_name?: string;
+                                            en_name?: string;
+                                        };
+                                        nationality?: {
+                                            nationality_code?: string;
+                                            name?: string;
+                                            en_name?: string;
+                                        };
                                     };
                                     salary_plan?: {
                                         currency?: string;
@@ -11354,6 +11721,12 @@ export default abstract class Client extends helpdesk {
              * {@link https://open.feishu.cn/api-explorer?project=hire&resource=application&apiName=create&version=v1 click to debug }
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=hire&resource=application&version=v1 document }
+             *
+             * 创建投递
+             *
+             * 为人才在特定职位上创建投递。
+             *
+             * 若创建投递的简历来源类型属于「员工转岗」或「实习生转正」，则人才需处于已入职状态。
              */
             create: async (
                 payload?: {
@@ -11399,6 +11772,12 @@ export default abstract class Client extends helpdesk {
              * {@link https://open.feishu.cn/api-explorer?project=hire&resource=application&apiName=get&version=v1 click to debug }
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=application&version=v1 document }
+             *
+             * 获取投递信息
+             *
+             * 根据投递 ID 获取单个投递信息。
+             *
+             * 该接口不再更新，推荐使用新接口：[获取投递详情](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/get_detail)
              */
             get: async (
                 payload?: {
@@ -11531,6 +11910,10 @@ export default abstract class Client extends helpdesk {
              * {@link https://open.feishu.cn/api-explorer?project=hire&resource=application&apiName=list&version=v1 click to debug }
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=application&version=v1 document }
+             *
+             * 获取投递列表
+             *
+             * 获取投递列表信息。可根据「招聘流程 ID」、「招聘阶段 ID」、「人才 ID」、「职位 ID」、「投递活跃状态」以及「投递更新时间」进行条件筛选。
              */
             list: async (
                 payload?: {
@@ -12162,6 +12545,88 @@ export default abstract class Client extends helpdesk {
                                                 customize_value?: string;
                                             }>;
                                             create_time?: string;
+                                            position?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            employment_job?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            employee_subtype?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            job_grade?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            pathway?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            company_main_body_id?: string;
+                                            employee_subtype_id?: string;
+                                            contract_type_id?: string;
+                                            contract_term_type_id?: string;
+                                            social_security_city_id?: string;
+                                            provident_fund_city_id?: string;
+                                            cost_centers?: Array<{
+                                                id: string;
+                                                rate?: number;
+                                                new_rate?: number;
+                                                name?: string;
+                                                en_name?: string;
+                                            }>;
+                                            nationality_code?: string;
+                                            contract_type?: {
+                                                id?: string;
+                                                name?: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            contract_term_type?: {
+                                                id?: string;
+                                                name?: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            social_security_city?: {
+                                                id?: string;
+                                                name?: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            provident_fund_city?: {
+                                                id?: string;
+                                                name?: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            nationality?: {
+                                                nationality_code?: string;
+                                                name?: string;
+                                                en_name?: string;
+                                            };
                                         };
                                         offer_salary?: {
                                             id?: string;
@@ -14978,7 +15443,7 @@ export default abstract class Client extends helpdesk {
              *
              * 更新 e-HR 导入任务结果
              *
-             * 在处理完[导入 e-HR](;https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/event/import-ehr)事件后，可调用该接口，更新  e-HR 导入任务结果。
+             * 在处理完[导入 e-HR](;https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/event/import-ehr)事件后，可调用该接口，更新 e-HR 导入任务结果。
              */
             patch: async (
                 payload?: {
@@ -15504,6 +15969,10 @@ export default abstract class Client extends helpdesk {
              * {@link https://open.feishu.cn/api-explorer?project=hire&resource=offer_schema&apiName=get&version=v1 click to debug }
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=offer_schema&version=v1 document }
+             *
+             * 获取 Offer 申请表详细信息
+             *
+             * 根据 Offer 申请表 ID，获取 Offer 申请表的详细信息
              */
             get: async (
                 payload?: {
@@ -15915,6 +16384,8 @@ export default abstract class Client extends helpdesk {
              * 新建招聘官网用户
              *
              * 注册指定招聘官网的用户，注册完成后，可通过[根据简历附件创建招聘官网投递任务](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/website-delivery/create_by_attachment)创建官网投递任务，或通过[新建招聘官网投递](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/website-delivery/create_by_resume)创建官网投递
+             *
+             * 账号自动关联：;;- 对于已开通账号绑定功能的租户，通过本接口首次成功注册官网用户后，系统会根据注册时提供的手机号（mobile）及手机号对应的国家码（mobile_country_code），异步尝试关联当前租户下已有的有效手机号官网账号。此能力仅针对手机号账号；如需确认本租户是否已开通，请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)并提供租户名称和租户 ID。;- 自动关联不会修改原手机号账号的登录认证归属。;- 注册成功不代表关联已完成；如需明确取得绑定结果，可调用[绑定招聘官网账号](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/account_binding/bind)接口。
              */
             create: async (
                 payload?: {
@@ -16141,6 +16612,7 @@ export default abstract class Client extends helpdesk {
                         application_id: string;
                         state: number;
                         create_time: string;
+                        detail_url?: string;
                     };
                 },
                 options?: IRequestOptions
@@ -16218,7 +16690,11 @@ export default abstract class Client extends helpdesk {
              */
             update: async (
                 payload?: {
-                    data: { state: number; modify_time: string };
+                    data: {
+                        state: number;
+                        modify_time: string;
+                        detail_url?: string;
+                    };
                     path?: { tripartite_agreement_id?: string };
                 },
                 options?: IRequestOptions
@@ -19172,6 +19648,7 @@ export default abstract class Client extends helpdesk {
                         employment_job_id?: string;
                         position_id?: string;
                         update_option?: { need_update_related_job?: boolean };
+                        employee_subtype_id?: string;
                     };
                     params?: {
                         user_id_type?: "user_id" | "union_id" | "open_id";
@@ -19338,6 +19815,36 @@ export default abstract class Client extends helpdesk {
                                         pre_hire_count?: number;
                                         complete_count?: number;
                                     };
+                                    employee_subtype_id?: string;
+                                    employment_job?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    position?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    employee_subtype?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    creator?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    jobs?: Array<{ id: string; name: string }>;
                                 };
                             };
                         }
@@ -19538,6 +20045,36 @@ export default abstract class Client extends helpdesk {
                                         pre_hire_count?: number;
                                         complete_count?: number;
                                     };
+                                    employee_subtype_id?: string;
+                                    employment_job?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    position?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    employee_subtype?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    creator?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    jobs?: Array<{ id: string; name: string }>;
                                 }>;
                             };
                         }
@@ -19565,7 +20102,7 @@ export default abstract class Client extends helpdesk {
              *
              * 获取招聘需求列表
              *
-             * 获取招聘需求列表。若需要获取审批中的招聘需求，以及获取招聘需求的审批实时的状态，请使用「[获取招聘需求列表（新版）](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list_v2)」
+             * 获取招聘需求列表。
              */
             list: async (
                 payload?: {
@@ -19743,6 +20280,36 @@ export default abstract class Client extends helpdesk {
                                         pre_hire_count?: number;
                                         complete_count?: number;
                                     };
+                                    employee_subtype_id?: string;
+                                    employment_job?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    position?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    employee_subtype?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    creator?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    jobs?: Array<{ id: string; name: string }>;
                                 }>;
                             };
                         }
@@ -19808,6 +20375,7 @@ export default abstract class Client extends helpdesk {
                         employment_job_id?: string;
                         position_id?: string;
                         update_option?: { need_update_related_job?: boolean };
+                        employee_subtype_id?: string;
                     };
                     params?: {
                         user_id_type?: "user_id" | "union_id" | "open_id";
@@ -19903,6 +20471,7 @@ export default abstract class Client extends helpdesk {
                                         report_type?: number;
                                         create_time?: string;
                                         report_name?: string;
+                                        information_disclosures?: Array<string>;
                                     }>;
                                     process_info_list?: Array<{
                                         process?: string;
@@ -19976,6 +20545,30 @@ export default abstract class Client extends helpdesk {
                                     geo?: "cn" | "sg" | "us" | "jp";
                                     location_code?: string;
                                     remark?: string;
+                                    expected_entry_time?: number;
+                                    attachment_resume_id?: string;
+                                    office_location_code?: string;
+                                    creator?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    location?: {
+                                        code: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    office_location?: {
+                                        code: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
                                 }>;
                             };
                         }
@@ -20051,6 +20644,7 @@ export default abstract class Client extends helpdesk {
                                         report_type?: number;
                                         create_time?: string;
                                         report_name?: string;
+                                        information_disclosures?: Array<string>;
                                     }>;
                                     process_info_list?: Array<{
                                         process?: string;
@@ -20124,6 +20718,30 @@ export default abstract class Client extends helpdesk {
                                     geo?: "cn" | "sg" | "us" | "jp";
                                     location_code?: string;
                                     remark?: string;
+                                    expected_entry_time?: number;
+                                    attachment_resume_id?: string;
+                                    office_location_code?: string;
+                                    creator?: {
+                                        id: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    location?: {
+                                        code: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
+                                    office_location?: {
+                                        code: string;
+                                        name: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    };
                                 }>;
                             };
                         }
@@ -20624,6 +21242,7 @@ export default abstract class Client extends helpdesk {
                                                             }>;
                                                         }>;
                                                     }>;
+                                                    biz_id?: string;
                                                 }>;
                                                 page_token?: string;
                                                 has_more?: boolean;
@@ -20761,6 +21380,7 @@ export default abstract class Client extends helpdesk {
                                             }>;
                                         }>;
                                     }>;
+                                    biz_id?: string;
                                 }>;
                                 page_token?: string;
                                 has_more?: boolean;
@@ -21308,6 +21928,10 @@ export default abstract class Client extends helpdesk {
              * {@link https://open.feishu.cn/api-explorer?project=hire&resource=job_process&apiName=list&version=v1 click to debug }
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=job_process&version=v1 document }
+             *
+             * 获取招聘流程信息
+             *
+             * 获取全部招聘流程信息。如「流程名称」、「流程类型」及流程下的「阶段名称」、「阶段类型」等信息。
              */
             list: async (
                 payload?: {
@@ -21531,6 +22155,7 @@ export default abstract class Client extends helpdesk {
                                                     reviewer?: string;
                                                     review_created_at?: string;
                                                     created_at?: string;
+                                                    reviewer_assignment_id?: string;
                                                 }>;
                                                 has_more?: boolean;
                                                 page_token?: string;
@@ -21616,6 +22241,7 @@ export default abstract class Client extends helpdesk {
                                     reviewer?: string;
                                     review_created_at?: string;
                                     created_at?: string;
+                                    reviewer_assignment_id?: string;
                                 }>;
                                 has_more?: boolean;
                                 page_token?: string;
@@ -22753,6 +23379,7 @@ export default abstract class Client extends helpdesk {
                                 | "open_id"
                                 | "people_admin_id";
                             query_option?: "ignore_empty_error";
+                            talent_pool_id?: string;
                         };
                     },
                     options?: IRequestOptions
@@ -22903,6 +23530,10 @@ export default abstract class Client extends helpdesk {
                  * {@link https://open.feishu.cn/api-explorer?project=hire&resource=talent&apiName=get&version=v1 click to debug }
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=talent&version=v1 document }
+                 *
+                 * 获取人才信息
+                 *
+                 * 根据人才 ID 获取人才信息。
                  */
                 get: async (
                     payload?: {
@@ -24717,6 +25348,12 @@ export default abstract class Client extends helpdesk {
                  * {@link https://open.feishu.cn/api-explorer?project=hire&resource=job&apiName=get&version=v1 click to debug }
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=job&version=v1 document }
+                 *
+                 * 获取职位信息
+                 *
+                 * 根据职位 ID 获取职位信息。
+                 *
+                 * 该接口不再更新，推荐使用新接口：[获取职位详情](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job/get_detail)
                  */
                 get: async (
                     payload?: {
@@ -24875,6 +25512,13 @@ export default abstract class Client extends helpdesk {
                                             zh_name?: string;
                                             en_name?: string;
                                         }>;
+                                        brand?: {
+                                            id?: string;
+                                            zh_name?: string;
+                                            en_name?: string;
+                                            i18n_name?: string;
+                                            active_status?: number;
+                                        };
                                     };
                                 };
                             }
@@ -25229,6 +25873,7 @@ export default abstract class Client extends helpdesk {
                             job_attribute?: number;
                             expiry_timestamp?: string;
                             target_major_id_list?: Array<string>;
+                            brand_id?: string;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -25382,6 +26027,13 @@ export default abstract class Client extends helpdesk {
                                             zh_name?: string;
                                             en_name?: string;
                                         }>;
+                                        brand?: {
+                                            id?: string;
+                                            zh_name?: string;
+                                            en_name?: string;
+                                            i18n_name?: string;
+                                            active_status?: number;
+                                        };
                                     };
                                     job_manager?: {
                                         id?: string;
@@ -25479,6 +26131,7 @@ export default abstract class Client extends helpdesk {
                             onboard_registration_schema_id?: string;
                             target_major_id_list?: Array<string>;
                             portal_website_apply_form_schema_id?: string;
+                            brand_id?: string;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -25631,6 +26284,13 @@ export default abstract class Client extends helpdesk {
                                             zh_name?: string;
                                             en_name?: string;
                                         }>;
+                                        brand?: {
+                                            id?: string;
+                                            zh_name?: string;
+                                            en_name?: string;
+                                            i18n_name?: string;
+                                            active_status?: number;
+                                        };
                                     };
                                     job_manager?: {
                                         id?: string;
@@ -25852,6 +26512,13 @@ export default abstract class Client extends helpdesk {
                                                 };
                                             }>;
                                             storefront_mode?: number;
+                                            brand?: {
+                                                id?: string;
+                                                zh_name?: string;
+                                                en_name?: string;
+                                                i18n_name?: string;
+                                                active_status?: number;
+                                            };
                                         };
                                         recruiter?: {
                                             id?: string;
@@ -25879,6 +26546,34 @@ export default abstract class Client extends helpdesk {
                                             short_code?: string;
                                             name?: string;
                                             department_id?: string;
+                                            department?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            employment_job?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            position?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            employee_type?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
                                         }>;
                                         address_list?: Array<{
                                             id?: string;
@@ -26252,6 +26947,13 @@ export default abstract class Client extends helpdesk {
                                             zh_name?: string;
                                             en_name?: string;
                                         }>;
+                                        brand?: {
+                                            id?: string;
+                                            zh_name?: string;
+                                            en_name?: string;
+                                            i18n_name?: string;
+                                            active_status?: number;
+                                        };
                                     }>;
                                 };
                             }
@@ -28501,6 +29203,18 @@ export default abstract class Client extends helpdesk {
                                 job_offered?: string;
                                 job_grade_id?: string;
                                 pathway_id?: string;
+                                company_main_body_id?: string;
+                                employee_subtype_id?: string;
+                                contract_type_id?: string;
+                                contract_term_type_id?: string;
+                                social_security_city_id?: string;
+                                provident_fund_city_id?: string;
+                                cost_centers?: Array<{
+                                    id: string;
+                                    rate?: number;
+                                    new_rate?: number;
+                                }>;
+                                nationality_code?: string;
                             };
                             salary_info?: {
                                 currency: string;
@@ -28580,6 +29294,18 @@ export default abstract class Client extends helpdesk {
                                         job_offered?: string;
                                         job_grade_id?: string;
                                         pathway_id?: string;
+                                        company_main_body_id?: string;
+                                        employee_subtype_id?: string;
+                                        contract_type_id?: string;
+                                        contract_term_type_id?: string;
+                                        social_security_city_id?: string;
+                                        provident_fund_city_id?: string;
+                                        cost_centers?: Array<{
+                                            id: string;
+                                            rate?: number;
+                                            new_rate?: number;
+                                        }>;
+                                        nationality_code?: string;
                                     };
                                     salary_info?: {
                                         currency: string;
@@ -28656,6 +29382,18 @@ export default abstract class Client extends helpdesk {
                                 job_offered?: string;
                                 job_grade_id?: string;
                                 pathway_id?: string;
+                                company_main_body_id?: string;
+                                employee_subtype_id?: string;
+                                contract_type_id?: string;
+                                contract_term_type_id?: string;
+                                social_security_city_id?: string;
+                                provident_fund_city_id?: string;
+                                cost_centers?: Array<{
+                                    id: string;
+                                    rate?: number;
+                                    new_rate?: number;
+                                }>;
+                                nationality_code?: string;
                             };
                             salary_info?: {
                                 currency: string;
@@ -28734,6 +29472,18 @@ export default abstract class Client extends helpdesk {
                                         job_offered?: string;
                                         job_grade_id?: string;
                                         pathway_id?: string;
+                                        company_main_body_id?: string;
+                                        employee_subtype_id?: string;
+                                        contract_type_id?: string;
+                                        contract_term_type_id?: string;
+                                        social_security_city_id?: string;
+                                        provident_fund_city_id?: string;
+                                        cost_centers?: Array<{
+                                            id: string;
+                                            rate?: number;
+                                            new_rate?: number;
+                                        }>;
+                                        nationality_code?: string;
                                     };
                                     salary_info?: {
                                         currency: string;
@@ -28929,6 +29679,119 @@ export default abstract class Client extends helpdesk {
                                             job_grade_id?: string;
                                             common_attachment_id_list?: Array<string>;
                                             pathway_id?: string;
+                                            department?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            owner?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            creator?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            leader?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            position?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            employment_job?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            employee_subtype?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            job_grade?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            pathway?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            company_main_body_id?: string;
+                                            employee_subtype_id?: string;
+                                            contract_type_id?: string;
+                                            contract_term_type_id?: string;
+                                            social_security_city_id?: string;
+                                            provident_fund_city_id?: string;
+                                            cost_centers?: Array<{
+                                                id: string;
+                                                rate?: number;
+                                                new_rate?: number;
+                                                name?: string;
+                                                en_name?: string;
+                                            }>;
+                                            nationality_code?: string;
+                                            company_main_body?: {
+                                                id?: string;
+                                                name?: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            contract_type?: {
+                                                id?: string;
+                                                name?: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            contract_term_type?: {
+                                                id?: string;
+                                                name?: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            social_security_city?: {
+                                                id: string;
+                                                zh_name?: string;
+                                                en_name?: string;
+                                            };
+                                            provident_fund_city?: {
+                                                id: string;
+                                                zh_name?: string;
+                                                en_name?: string;
+                                            };
+                                            nationality?: {
+                                                nationality_code?: string;
+                                                name?: string;
+                                                en_name?: string;
+                                            };
                                         };
                                         salary_plan?: {
                                             currency?: string;
@@ -28995,6 +29858,7 @@ export default abstract class Client extends helpdesk {
                                                 }>;
                                             };
                                         }>;
+                                        offer_usage_status?: number;
                                     };
                                 };
                             }
@@ -29080,6 +29944,7 @@ export default abstract class Client extends helpdesk {
                                 report_url: string;
                                 report_url_type?: number;
                             }>;
+                            information_disclosure?: Array<string>;
                         };
                     },
                     options?: IRequestOptions
@@ -29132,6 +29997,7 @@ export default abstract class Client extends helpdesk {
                                 report_url: string;
                                 report_url_type?: number;
                             }>;
+                            information_disclosure?: Array<string>;
                         };
                     },
                     options?: IRequestOptions
@@ -30247,7 +31113,7 @@ export default abstract class Client extends helpdesk {
                  *
                  * 更新职位相关人员，包含招聘负责人、招聘协助人、用人经理。
                  *
-                 * ## 注意事项;;   接口将按照所选择的「更新人员类型」进行设置参数校验和更新。若设置的更新类型所对应字段更新时未填写内容，接口将报错无法完成更新。
+                 * ## 注意事项;; 接口将按照所选择的「更新人员类型」进行设置参数校验和更新。若设置的更新类型所对应字段更新时未填写内容，接口将报错无法完成更新。
                  */
                 batchUpdate: async (
                     payload?: {
@@ -32754,6 +33620,10 @@ export default abstract class Client extends helpdesk {
                  * {@link https://open.feishu.cn/api-explorer?project=hire&resource=application&apiName=terminate&version=v1 click to debug }
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=terminate&project=hire&resource=application&version=v1 document }
+                 *
+                 * 终止投递
+                 *
+                 * 根据投递 ID 修改投递状态为「已终止」。
                  */
                 terminate: async (
                     payload?: {
@@ -32800,6 +33670,12 @@ export default abstract class Client extends helpdesk {
                  * {@link https://open.feishu.cn/api-explorer?project=hire&resource=application&apiName=transfer_onboard&version=v1 click to debug }
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=transfer_onboard&project=hire&resource=application&version=v1 document }
+                 *
+                 * 操作候选人入职
+                 *
+                 * 根据投递 ID 操作候选人入职并创建员工，后续可通过 [通过员工 ID 获取入职信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/employee/get) 接口获取入职信息。
+                 *
+                 * - 调用前，请在「飞书招聘」-「设置」-「生态对接」- 「e-HR/OA办公系统」开启「通过 e-HR / OA 办公系统同步候选人入职、转正、离职事件」;- 操作入职之前投递须处于「待入职」阶段，可通过 [转移投递阶段](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/transfer_stage) 接口将投递转到「待入职」阶段。
                  */
                 transferOnboard: async (
                     payload?: {
@@ -32887,6 +33763,10 @@ export default abstract class Client extends helpdesk {
                  * {@link https://open.feishu.cn/api-explorer?project=hire&resource=application&apiName=offer&version=v1 click to debug }
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=offer&project=hire&resource=application&version=v1 document }
+                 *
+                 * 获取 Offer 信息
+                 *
+                 * 根据投递 ID 获取 Offer 信息。
                  */
                 offer: async (
                     payload?: {
@@ -33037,6 +33917,119 @@ export default abstract class Client extends helpdesk {
                                             job_grade_id?: string;
                                             common_attachment_id_list?: Array<string>;
                                             pathway_id?: string;
+                                            department?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            owner?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            creator?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            leader?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            position?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            employment_job?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            employee_subtype?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            job_grade?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            pathway?: {
+                                                id: string;
+                                                name: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            company_main_body_id?: string;
+                                            employee_subtype_id?: string;
+                                            contract_type_id?: string;
+                                            contract_term_type_id?: string;
+                                            social_security_city_id?: string;
+                                            provident_fund_city_id?: string;
+                                            cost_centers?: Array<{
+                                                id: string;
+                                                rate?: number;
+                                                new_rate?: number;
+                                                name?: string;
+                                                en_name?: string;
+                                            }>;
+                                            nationality_code?: string;
+                                            company_main_body?: {
+                                                id?: string;
+                                                name?: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            contract_type?: {
+                                                id?: string;
+                                                name?: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            contract_term_type?: {
+                                                id?: string;
+                                                name?: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                            };
+                                            social_security_city?: {
+                                                id: string;
+                                                zh_name?: string;
+                                                en_name?: string;
+                                            };
+                                            provident_fund_city?: {
+                                                id: string;
+                                                zh_name?: string;
+                                                en_name?: string;
+                                            };
+                                            nationality?: {
+                                                nationality_code?: string;
+                                                name?: string;
+                                                en_name?: string;
+                                            };
                                         };
                                         salary_plan?: {
                                             currency?: string;
@@ -33126,6 +34119,12 @@ export default abstract class Client extends helpdesk {
                  * {@link https://open.feishu.cn/api-explorer?project=hire&resource=application&apiName=create&version=v1 click to debug }
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=hire&resource=application&version=v1 document }
+                 *
+                 * 创建投递
+                 *
+                 * 为人才在特定职位上创建投递。
+                 *
+                 * 若创建投递的简历来源类型属于「员工转岗」或「实习生转正」，则人才需处于已入职状态。
                  */
                 create: async (
                     payload?: {
@@ -33175,6 +34174,12 @@ export default abstract class Client extends helpdesk {
                  * {@link https://open.feishu.cn/api-explorer?project=hire&resource=application&apiName=get&version=v1 click to debug }
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=application&version=v1 document }
+                 *
+                 * 获取投递信息
+                 *
+                 * 根据投递 ID 获取单个投递信息。
+                 *
+                 * 该接口不再更新，推荐使用新接口：[获取投递详情](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/get_detail)
                  */
                 get: async (
                     payload?: {
@@ -33307,6 +34312,10 @@ export default abstract class Client extends helpdesk {
                  * {@link https://open.feishu.cn/api-explorer?project=hire&resource=application&apiName=list&version=v1 click to debug }
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=application&version=v1 document }
+                 *
+                 * 获取投递列表
+                 *
+                 * 获取投递列表信息。可根据「招聘流程 ID」、「招聘阶段 ID」、「人才 ID」、「职位 ID」、「投递活跃状态」以及「投递更新时间」进行条件筛选。
                  */
                 list: async (
                     payload?: {
@@ -33941,6 +34950,88 @@ export default abstract class Client extends helpdesk {
                                                     customize_value?: string;
                                                 }>;
                                                 create_time?: string;
+                                                position?: {
+                                                    id: string;
+                                                    name: {
+                                                        zh_cn?: string;
+                                                        en_us?: string;
+                                                    };
+                                                };
+                                                employment_job?: {
+                                                    id: string;
+                                                    name: {
+                                                        zh_cn?: string;
+                                                        en_us?: string;
+                                                    };
+                                                };
+                                                employee_subtype?: {
+                                                    id: string;
+                                                    name: {
+                                                        zh_cn?: string;
+                                                        en_us?: string;
+                                                    };
+                                                };
+                                                job_grade?: {
+                                                    id: string;
+                                                    name: {
+                                                        zh_cn?: string;
+                                                        en_us?: string;
+                                                    };
+                                                };
+                                                pathway?: {
+                                                    id: string;
+                                                    name: {
+                                                        zh_cn?: string;
+                                                        en_us?: string;
+                                                    };
+                                                };
+                                                company_main_body_id?: string;
+                                                employee_subtype_id?: string;
+                                                contract_type_id?: string;
+                                                contract_term_type_id?: string;
+                                                social_security_city_id?: string;
+                                                provident_fund_city_id?: string;
+                                                cost_centers?: Array<{
+                                                    id: string;
+                                                    rate?: number;
+                                                    new_rate?: number;
+                                                    name?: string;
+                                                    en_name?: string;
+                                                }>;
+                                                nationality_code?: string;
+                                                contract_type?: {
+                                                    id?: string;
+                                                    name?: {
+                                                        zh_cn?: string;
+                                                        en_us?: string;
+                                                    };
+                                                };
+                                                contract_term_type?: {
+                                                    id?: string;
+                                                    name?: {
+                                                        zh_cn?: string;
+                                                        en_us?: string;
+                                                    };
+                                                };
+                                                social_security_city?: {
+                                                    id?: string;
+                                                    name?: {
+                                                        zh_cn?: string;
+                                                        en_us?: string;
+                                                    };
+                                                };
+                                                provident_fund_city?: {
+                                                    id?: string;
+                                                    name?: {
+                                                        zh_cn?: string;
+                                                        en_us?: string;
+                                                    };
+                                                };
+                                                nationality?: {
+                                                    nationality_code?: string;
+                                                    name?: string;
+                                                    en_name?: string;
+                                                };
                                             };
                                             offer_salary?: {
                                                 id?: string;
@@ -36773,7 +37864,7 @@ export default abstract class Client extends helpdesk {
                  *
                  * 更新 e-HR 导入任务结果
                  *
-                 * 在处理完[导入 e-HR](;https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/event/import-ehr)事件后，可调用该接口，更新  e-HR 导入任务结果。
+                 * 在处理完[导入 e-HR](;https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/event/import-ehr)事件后，可调用该接口，更新 e-HR 导入任务结果。
                  */
                 patch: async (
                     payload?: {
@@ -37316,6 +38407,10 @@ export default abstract class Client extends helpdesk {
                  * {@link https://open.feishu.cn/api-explorer?project=hire&resource=offer_schema&apiName=get&version=v1 click to debug }
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=offer_schema&version=v1 document }
+                 *
+                 * 获取 Offer 申请表详细信息
+                 *
+                 * 根据 Offer 申请表 ID，获取 Offer 申请表的详细信息
                  */
                 get: async (
                     payload?: {
@@ -37738,6 +38833,8 @@ export default abstract class Client extends helpdesk {
                  * 新建招聘官网用户
                  *
                  * 注册指定招聘官网的用户，注册完成后，可通过[根据简历附件创建招聘官网投递任务](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/website-delivery/create_by_attachment)创建官网投递任务，或通过[新建招聘官网投递](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/website-delivery/create_by_resume)创建官网投递
+                 *
+                 * 账号自动关联：;;- 对于已开通账号绑定功能的租户，通过本接口首次成功注册官网用户后，系统会根据注册时提供的手机号（mobile）及手机号对应的国家码（mobile_country_code），异步尝试关联当前租户下已有的有效手机号官网账号。此能力仅针对手机号账号；如需确认本租户是否已开通，请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)并提供租户名称和租户 ID。;- 自动关联不会修改原手机号账号的登录认证归属。;- 注册成功不代表关联已完成；如需明确取得绑定结果，可调用[绑定招聘官网账号](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/account_binding/bind)接口。
                  */
                 create: async (
                     payload?: {
@@ -37966,6 +39063,7 @@ export default abstract class Client extends helpdesk {
                             application_id: string;
                             state: number;
                             create_time: string;
+                            detail_url?: string;
                         };
                     },
                     options?: IRequestOptions
@@ -38050,7 +39148,11 @@ export default abstract class Client extends helpdesk {
                  */
                 update: async (
                     payload?: {
-                        data: { state: number; modify_time: string };
+                        data: {
+                            state: number;
+                            modify_time: string;
+                            detail_url?: string;
+                        };
                         path?: { tripartite_agreement_id?: string };
                     },
                     options?: IRequestOptions
@@ -41060,6 +42162,7 @@ export default abstract class Client extends helpdesk {
                             update_option?: {
                                 need_update_related_job?: boolean;
                             };
+                            employee_subtype_id?: string;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -41226,6 +42329,39 @@ export default abstract class Client extends helpdesk {
                                             pre_hire_count?: number;
                                             complete_count?: number;
                                         };
+                                        employee_subtype_id?: string;
+                                        employment_job?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        position?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        employee_subtype?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        creator?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        jobs?: Array<{
+                                            id: string;
+                                            name: string;
+                                        }>;
                                     };
                                 };
                             }
@@ -41426,6 +42562,39 @@ export default abstract class Client extends helpdesk {
                                             pre_hire_count?: number;
                                             complete_count?: number;
                                         };
+                                        employee_subtype_id?: string;
+                                        employment_job?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        position?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        employee_subtype?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        creator?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        jobs?: Array<{
+                                            id: string;
+                                            name: string;
+                                        }>;
                                     }>;
                                 };
                             }
@@ -41453,7 +42622,7 @@ export default abstract class Client extends helpdesk {
                  *
                  * 获取招聘需求列表
                  *
-                 * 获取招聘需求列表。若需要获取审批中的招聘需求，以及获取招聘需求的审批实时的状态，请使用「[获取招聘需求列表（新版）](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list_v2)」
+                 * 获取招聘需求列表。
                  */
                 list: async (
                     payload?: {
@@ -41631,6 +42800,39 @@ export default abstract class Client extends helpdesk {
                                             pre_hire_count?: number;
                                             complete_count?: number;
                                         };
+                                        employee_subtype_id?: string;
+                                        employment_job?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        position?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        employee_subtype?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        creator?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        jobs?: Array<{
+                                            id: string;
+                                            name: string;
+                                        }>;
                                     }>;
                                 };
                             }
@@ -41698,6 +42900,7 @@ export default abstract class Client extends helpdesk {
                             update_option?: {
                                 need_update_related_job?: boolean;
                             };
+                            employee_subtype_id?: string;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -41796,6 +42999,7 @@ export default abstract class Client extends helpdesk {
                                             report_type?: number;
                                             create_time?: string;
                                             report_name?: string;
+                                            information_disclosures?: Array<string>;
                                         }>;
                                         process_info_list?: Array<{
                                             process?: string;
@@ -41869,6 +43073,30 @@ export default abstract class Client extends helpdesk {
                                         geo?: "cn" | "sg" | "us" | "jp";
                                         location_code?: string;
                                         remark?: string;
+                                        expected_entry_time?: number;
+                                        attachment_resume_id?: string;
+                                        office_location_code?: string;
+                                        creator?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        location?: {
+                                            code: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        office_location?: {
+                                            code: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
                                     }>;
                                 };
                             }
@@ -41951,6 +43179,7 @@ export default abstract class Client extends helpdesk {
                                             report_type?: number;
                                             create_time?: string;
                                             report_name?: string;
+                                            information_disclosures?: Array<string>;
                                         }>;
                                         process_info_list?: Array<{
                                             process?: string;
@@ -42024,6 +43253,30 @@ export default abstract class Client extends helpdesk {
                                         geo?: "cn" | "sg" | "us" | "jp";
                                         location_code?: string;
                                         remark?: string;
+                                        expected_entry_time?: number;
+                                        attachment_resume_id?: string;
+                                        office_location_code?: string;
+                                        creator?: {
+                                            id: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        location?: {
+                                            code: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        office_location?: {
+                                            code: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
                                     }>;
                                 };
                             }
@@ -42531,6 +43784,7 @@ export default abstract class Client extends helpdesk {
                                                                 }>;
                                                             }>;
                                                         }>;
+                                                        biz_id?: string;
                                                     }>;
                                                     page_token?: string;
                                                     has_more?: boolean;
@@ -42671,6 +43925,7 @@ export default abstract class Client extends helpdesk {
                                                 }>;
                                             }>;
                                         }>;
+                                        biz_id?: string;
                                     }>;
                                     page_token?: string;
                                     has_more?: boolean;
@@ -43224,6 +44479,10 @@ export default abstract class Client extends helpdesk {
                  * {@link https://open.feishu.cn/api-explorer?project=hire&resource=job_process&apiName=list&version=v1 click to debug }
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=job_process&version=v1 document }
+                 *
+                 * 获取招聘流程信息
+                 *
+                 * 获取全部招聘流程信息。如「流程名称」、「流程类型」及流程下的「阶段名称」、「阶段类型」等信息。
                  */
                 list: async (
                     payload?: {
@@ -43449,6 +44708,7 @@ export default abstract class Client extends helpdesk {
                                                         reviewer?: string;
                                                         review_created_at?: string;
                                                         created_at?: string;
+                                                        reviewer_assignment_id?: string;
                                                     }>;
                                                     has_more?: boolean;
                                                     page_token?: string;
@@ -43534,6 +44794,7 @@ export default abstract class Client extends helpdesk {
                                         reviewer?: string;
                                         review_created_at?: string;
                                         created_at?: string;
+                                        reviewer_assignment_id?: string;
                                     }>;
                                     has_more?: boolean;
                                     page_token?: string;
@@ -43656,6 +44917,61 @@ export default abstract class Client extends helpdesk {
                                         update_time?: string;
                                         create_time?: string;
                                         confidential?: number;
+                                        creator_id?: string;
+                                        current_location?: {
+                                            code: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        preferred_locations?: Array<{
+                                            code: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        }>;
+                                        nationality?: {
+                                            code: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        hometown_location?: {
+                                            code: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        hukou_location?: {
+                                            code: string;
+                                            name: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
+                                        gender_name?: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                        marital_status_name?: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                        identification_type_name?: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                        creator?: {
+                                            id: string;
+                                            name?: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
                                     };
                                     education_list?: Array<{
                                         degree?: number;
@@ -43703,6 +45019,18 @@ export default abstract class Client extends helpdesk {
                                                 }>;
                                             };
                                         }>;
+                                        degree_name?: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                        education_type_name?: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                        academic_ranking_name?: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
                                     }>;
                                     career_list?: Array<{
                                         company_name?: string;
@@ -43833,6 +45161,13 @@ export default abstract class Client extends helpdesk {
                                                     file_size?: number;
                                                 }>;
                                             };
+                                        }>;
+                                        attachments?: Array<{
+                                            file_id?: string;
+                                            file_name?: string;
+                                            content_type?: string;
+                                            file_size?: number;
+                                            create_time?: string;
                                         }>;
                                     }>;
                                     award_list?: Array<{
@@ -44123,7 +45458,18 @@ export default abstract class Client extends helpdesk {
                                         creator_id?: string;
                                         content?: string;
                                         privacy?: number;
+                                        creator?: {
+                                            id: string;
+                                            name?: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                        };
                                     }>;
+                                    top_degree_name?: {
+                                        zh_cn?: string;
+                                        en_us?: string;
+                                    };
                                 };
                             }
                         >({

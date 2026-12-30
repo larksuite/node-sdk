@@ -5699,7 +5699,7 @@ export default abstract class Client extends contract {
              *
              * 创建人员的雇佣信息，需要先[创建个人信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/person/create)。
              *
-             * - 非必填字段，不传时默认为空;- 若开启工号自动编码规则则无需输入人员“工号”，系统将自动进行工号生成；若手动输入工号，则会按照手动输入工号内容进行人员档案建立
+             * - 该接口已不再维护，推荐使用[添加人员](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/create);;- 非必填字段，不传时默认为空;- 若开启工号自动编码规则则无需输入人员“工号”，系统将自动进行工号生成；若手动输入工号，则会按照手动输入工号内容进行人员档案建立
              */
             create: async (
                 payload?: {
@@ -5859,8 +5859,11 @@ export default abstract class Client extends contract {
                     data?: {
                         seniority_date?: string;
                         employee_number?: string;
+                        recruitment_type?: { enum_name: string };
                         employment_type?: { enum_name: string };
                         person_id?: string;
+                        whether_to_pay_social_security_elsewhere?: boolean;
+                        whether_returnee?: boolean;
                         primary_employment?: boolean;
                         condition_worker?: boolean;
                         custom_fields?: Array<{
@@ -5922,6 +5925,13 @@ export default abstract class Client extends contract {
                                     employee_number?: string;
                                     effective_time: string;
                                     expiration_time?: string;
+                                    recruitment_type?: {
+                                        enum_name: string;
+                                        display?: Array<{
+                                            lang: string;
+                                            value: string;
+                                        }>;
+                                    };
                                     employment_type: {
                                         enum_name: string;
                                         display?: Array<{
@@ -5933,6 +5943,8 @@ export default abstract class Client extends contract {
                                     probation_period?: number;
                                     on_probation?: string;
                                     probation_end_date?: string;
+                                    whether_to_pay_social_security_elsewhere?: boolean;
+                                    whether_returnee?: boolean;
                                     primary_employment: boolean;
                                     condition_worker?: boolean;
                                     employment_status?: {
@@ -7180,6 +7192,7 @@ export default abstract class Client extends contract {
                             target_position?: string;
                             original_pathway?: string;
                             target_pathway?: string;
+                            job_requirement_id?: string;
                         };
                         transfer_key?: string;
                         initiator_id?: string;
@@ -7310,6 +7323,7 @@ export default abstract class Client extends contract {
                                     target_position?: string;
                                     original_pathway?: string;
                                     target_pathway?: string;
+                                    job_requirement_id?: string;
                                 };
                             };
                         }
@@ -10615,7 +10629,7 @@ export default abstract class Client extends contract {
              *
              * 对于当前已有的所有自定义枚举字段，以及部分系统预置枚举字段，通过本接口可修改字段中已有可选项的展示名称、停启用状态
              *
-             * 本接口当前允许修改的系统预置字段如下：;  - person（个人信息）：gender（性别）、marital_status（婚姻状态）;  - address（地址）：address_type（地址类型）;  - national_id（证件）：national_id_type（证件类型）;  - education（教育经历）：degree（学位）、level_of_education（学历）;  - person_info_chn (个人附加信息) ： hukou_type（户口类型）;  - emergency_contact（紧急联系人）：relationship（关系）;  - dependent（家庭成员）：relationship_with_dependent（关系）;  - job_data （任职信息）：employee_type (人员类型);  - probation （试用期对象）：final_assessment_grade （试用期最终考核等级）;  - department（部门）：subtype（部门类型）
+             * 本接口当前允许修改的系统预置字段如下：; - person（个人信息）：gender（性别）、marital_status（婚姻状态）; - address（地址）：address_type（地址类型）; - national_id（证件）：national_id_type（证件类型）; - education（教育经历）：degree（学位）、level_of_education（学历）; - person_info_chn (个人附加信息) ： hukou_type（户口类型）; - emergency_contact（紧急联系人）：relationship（关系）; - dependent（家庭成员）：relationship_with_dependent（关系）; - job_data （任职信息）：employee_type (人员类型); - probation （试用期对象）：final_assessment_grade （试用期最终考核等级）; - department（部门）：subtype（部门类型）
              */
             editEnumOption: async (
                 payload?: {
@@ -10676,7 +10690,7 @@ export default abstract class Client extends contract {
              *
              * 对于当前已有的所有自定义枚举字段，以及部分系统预置枚举字段，通过本接口可在字段中批量新增可选项
              *
-             * 本接口当前允许修改的系统预置字段如下：;  - person（个人信息）：gender（性别）、marital_status（婚姻状态）;  - address（地址）：address_type（地址类型）;  - national_id（证件）：national_id_type（证件类型）;  - education（教育经历）：degree（学位）、level_of_education（学历）;  - person_info_chn (个人附加信息) ： hukou_type（户口类型）;  - emergency_contact（紧急联系人）：relationship（关系）;  - dependent（家庭成员）：relationship_with_dependent（关系）;  - job_data （任职信息）：employee_type (人员类型);  - probation （试用期对象）：final_assessment_grade （试用期最终考核等级）;  - department（部门）：subtype（部门类型）
+             * 本接口当前允许修改的系统预置字段如下：; - person（个人信息）：gender（性别）、marital_status（婚姻状态）; - address（地址）：address_type（地址类型）; - national_id（证件）：national_id_type（证件类型）; - education（教育经历）：degree（学位）、level_of_education（学历）; - person_info_chn (个人附加信息) ： hukou_type（户口类型）; - emergency_contact（紧急联系人）：relationship（关系）; - dependent（家庭成员）：relationship_with_dependent（关系）; - job_data （任职信息）：employee_type (人员类型); - probation （试用期对象）：final_assessment_grade （试用期最终考核等级）; - department（部门）：subtype（部门类型）
              */
             addEnumOption: async (
                 payload?: {
@@ -10739,7 +10753,7 @@ export default abstract class Client extends contract {
              *
              * 更新用户被授权的数据范围
              *
-             * 更新角色被授权的管理范围  ;更新后的数据范围，以本次提交的数据范围为准，本次未提交的部分将被移除。
+             * 更新角色被授权的管理范围 ;更新后的数据范围，以本次提交的数据范围为准，本次未提交的部分将被移除。
              *
              * 暂时仅支持更新「按组织架构管理」角色的数据范围
              */
@@ -10854,7 +10868,7 @@ export default abstract class Client extends contract {
              *
              * 为用户授权角色
              *
-             * 为用户授权角色及管理范围  ;对已被授权某个角色的用户继续授权，将在原授权的数据范围基础上追加数据范围。
+             * 为用户授权角色及管理范围 ;对已被授权某个角色的用户继续授权，将在原授权的数据范围基础上追加数据范围。
              *
              * 暂时仅支持授权「按组织架构管理」的角色
              */
@@ -10877,6 +10891,8 @@ export default abstract class Client extends contract {
                             | "open_id"
                             | "people_corehr_id";
                         role_id: string;
+                        effective_time?: string;
+                        expiration_time?: string;
                     };
                 },
                 options?: IRequestOptions
@@ -11378,6 +11394,7 @@ export default abstract class Client extends contract {
                                         }>;
                                     };
                                     work_calendar_id?: string;
+                                    social_security_city_china_only?: string;
                                 }>;
                                 has_more?: boolean;
                                 page_token?: string;
@@ -11502,6 +11519,7 @@ export default abstract class Client extends contract {
                                         }>;
                                     };
                                     work_calendar_id?: string;
+                                    social_security_city_china_only?: string;
                                 };
                             };
                         }
@@ -11531,7 +11549,7 @@ export default abstract class Client extends contract {
              *
              * 默认为新增一条任职记录，包括职务、职级、序列、部门等信息。
              *
-             * - 本接口不再推荐使用（历史问题较多），请使用以下接口（对齐业务、功能完善）;  - [【发起员工异动】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/job_change/create);  - [【操作员工离职】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/offboarding/submit);- 为解决默认无校验容易产生脏数据问题，已于 <b>2024.10.18</b> 日修改 strict_verify 的默认值为 true;;- 此接口默认缺乏业务校验，使用 strict_verify=true，相当于【人事系统-异动无审批】;  - 应用业务校验、发送异动事件、新增任职记录;  - 在【修改工时制度】、【插入任职记录】等场景下请检查异动管理;- 「任职原因」不允许填写为「onboarding」或「offboarding」;- 当上一个任职版本的「任职原因」为「onboarding」时，「任职原因」必填;- 该接口默认是新增一条任职记录，并非原地编辑;;;- 非必填字段，如无特殊说明，不传时即不做变更
+             * - 本接口不再推荐使用（历史问题较多），请使用以下接口（对齐业务、功能完善）; - [【发起员工异动】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/job_change/create); - [【操作员工离职】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/offboarding/submit);- 为解决默认无校验容易产生脏数据问题，已于 <b>2024.10.18</b> 日修改 strict_verify 的默认值为 true;;- 此接口默认缺乏业务校验，使用 strict_verify=true，相当于【人事系统-异动无审批】; - 应用业务校验、发送异动事件、新增任职记录; - 在【修改工时制度】、【插入任职记录】等场景下请检查异动管理;- 「任职原因」不允许填写为「onboarding」或「offboarding」;- 当上一个任职版本的「任职原因」为「onboarding」时，「任职原因」必填;- 该接口默认是新增一条任职记录，并非原地编辑;;;- 非必填字段，如无特殊说明，不传时即不做变更
              */
             patch: async (
                 payload?: {
@@ -11571,6 +11589,7 @@ export default abstract class Client extends contract {
                         employee_subtype_id?: string;
                         pathway_id?: string;
                         work_calendar_id?: string;
+                        social_security_city_china_only?: string;
                     };
                     params?: {
                         client_token?: string;
@@ -11655,6 +11674,7 @@ export default abstract class Client extends contract {
                                     employee_subtype_id?: string;
                                     pathway_id?: string;
                                     work_calendar_id?: string;
+                                    social_security_city_china_only?: string;
                                 };
                             };
                         }
@@ -11684,7 +11704,7 @@ export default abstract class Client extends contract {
              *
              * 在系统中第一次创建员工任职数据，通常在员工入职或者做数据批量导入的时候使用，【任职原因】只支持填写“onboarding”。
              *
-             * - 非必填字段，不传时默认为空
+             * - 该接口已不再维护，推荐使用[添加人员](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/create);;- 非必填字段，不传时默认为空
              */
             create: async (
                 payload?: {
@@ -11725,6 +11745,7 @@ export default abstract class Client extends contract {
                         position_id?: string;
                         pathway_id?: string;
                         work_calendar_id?: string;
+                        social_security_city_china_only?: string;
                     };
                     params?: {
                         client_token?: string;
@@ -11807,6 +11828,7 @@ export default abstract class Client extends contract {
                                     employee_subtype_id?: string;
                                     pathway_id?: string;
                                     work_calendar_id?: string;
+                                    social_security_city_china_only?: string;
                                 };
                             };
                         }
@@ -12181,6 +12203,10 @@ export default abstract class Client extends contract {
                                     };
                                 };
                                 effective_time?: string;
+                                standard_name?: {
+                                    zh_cn?: string;
+                                    en_us?: string;
+                                };
                             };
                         }
                     >({
@@ -17924,7 +17950,7 @@ export default abstract class Client extends contract {
                  *
                  * 创建人员的雇佣信息，需要先[创建个人信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/person/create)。
                  *
-                 * - 非必填字段，不传时默认为空;- 若开启工号自动编码规则则无需输入人员“工号”，系统将自动进行工号生成；若手动输入工号，则会按照手动输入工号内容进行人员档案建立
+                 * - 该接口已不再维护，推荐使用[添加人员](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/create);;- 非必填字段，不传时默认为空;- 若开启工号自动编码规则则无需输入人员“工号”，系统将自动进行工号生成；若手动输入工号，则会按照手动输入工号内容进行人员档案建立
                  */
                 create: async (
                     payload?: {
@@ -18084,8 +18110,11 @@ export default abstract class Client extends contract {
                         data?: {
                             seniority_date?: string;
                             employee_number?: string;
+                            recruitment_type?: { enum_name: string };
                             employment_type?: { enum_name: string };
                             person_id?: string;
+                            whether_to_pay_social_security_elsewhere?: boolean;
+                            whether_returnee?: boolean;
                             primary_employment?: boolean;
                             condition_worker?: boolean;
                             custom_fields?: Array<{
@@ -18147,6 +18176,13 @@ export default abstract class Client extends contract {
                                         employee_number?: string;
                                         effective_time: string;
                                         expiration_time?: string;
+                                        recruitment_type?: {
+                                            enum_name: string;
+                                            display?: Array<{
+                                                lang: string;
+                                                value: string;
+                                            }>;
+                                        };
                                         employment_type: {
                                             enum_name: string;
                                             display?: Array<{
@@ -18158,6 +18194,8 @@ export default abstract class Client extends contract {
                                         probation_period?: number;
                                         on_probation?: string;
                                         probation_end_date?: string;
+                                        whether_to_pay_social_security_elsewhere?: boolean;
+                                        whether_returnee?: boolean;
                                         primary_employment: boolean;
                                         condition_worker?: boolean;
                                         employment_status?: {
@@ -19432,6 +19470,7 @@ export default abstract class Client extends contract {
                                 target_position?: string;
                                 original_pathway?: string;
                                 target_pathway?: string;
+                                job_requirement_id?: string;
                             };
                             transfer_key?: string;
                             initiator_id?: string;
@@ -19562,6 +19601,7 @@ export default abstract class Client extends contract {
                                         target_position?: string;
                                         original_pathway?: string;
                                         target_pathway?: string;
+                                        job_requirement_id?: string;
                                     };
                                 };
                             }
@@ -22901,7 +22941,7 @@ export default abstract class Client extends contract {
                  *
                  * 对于当前已有的所有自定义枚举字段，以及部分系统预置枚举字段，通过本接口可修改字段中已有可选项的展示名称、停启用状态
                  *
-                 * 本接口当前允许修改的系统预置字段如下：;  - person（个人信息）：gender（性别）、marital_status（婚姻状态）;  - address（地址）：address_type（地址类型）;  - national_id（证件）：national_id_type（证件类型）;  - education（教育经历）：degree（学位）、level_of_education（学历）;  - person_info_chn (个人附加信息) ： hukou_type（户口类型）;  - emergency_contact（紧急联系人）：relationship（关系）;  - dependent（家庭成员）：relationship_with_dependent（关系）;  - job_data （任职信息）：employee_type (人员类型);  - probation （试用期对象）：final_assessment_grade （试用期最终考核等级）;  - department（部门）：subtype（部门类型）
+                 * 本接口当前允许修改的系统预置字段如下：; - person（个人信息）：gender（性别）、marital_status（婚姻状态）; - address（地址）：address_type（地址类型）; - national_id（证件）：national_id_type（证件类型）; - education（教育经历）：degree（学位）、level_of_education（学历）; - person_info_chn (个人附加信息) ： hukou_type（户口类型）; - emergency_contact（紧急联系人）：relationship（关系）; - dependent（家庭成员）：relationship_with_dependent（关系）; - job_data （任职信息）：employee_type (人员类型); - probation （试用期对象）：final_assessment_grade （试用期最终考核等级）; - department（部门）：subtype（部门类型）
                  */
                 editEnumOption: async (
                     payload?: {
@@ -22965,7 +23005,7 @@ export default abstract class Client extends contract {
                  *
                  * 对于当前已有的所有自定义枚举字段，以及部分系统预置枚举字段，通过本接口可在字段中批量新增可选项
                  *
-                 * 本接口当前允许修改的系统预置字段如下：;  - person（个人信息）：gender（性别）、marital_status（婚姻状态）;  - address（地址）：address_type（地址类型）;  - national_id（证件）：national_id_type（证件类型）;  - education（教育经历）：degree（学位）、level_of_education（学历）;  - person_info_chn (个人附加信息) ： hukou_type（户口类型）;  - emergency_contact（紧急联系人）：relationship（关系）;  - dependent（家庭成员）：relationship_with_dependent（关系）;  - job_data （任职信息）：employee_type (人员类型);  - probation （试用期对象）：final_assessment_grade （试用期最终考核等级）;  - department（部门）：subtype（部门类型）
+                 * 本接口当前允许修改的系统预置字段如下：; - person（个人信息）：gender（性别）、marital_status（婚姻状态）; - address（地址）：address_type（地址类型）; - national_id（证件）：national_id_type（证件类型）; - education（教育经历）：degree（学位）、level_of_education（学历）; - person_info_chn (个人附加信息) ： hukou_type（户口类型）; - emergency_contact（紧急联系人）：relationship（关系）; - dependent（家庭成员）：relationship_with_dependent（关系）; - job_data （任职信息）：employee_type (人员类型); - probation （试用期对象）：final_assessment_grade （试用期最终考核等级）; - department（部门）：subtype（部门类型）
                  */
                 addEnumOption: async (
                     payload?: {
@@ -23031,7 +23071,7 @@ export default abstract class Client extends contract {
                  *
                  * 更新用户被授权的数据范围
                  *
-                 * 更新角色被授权的管理范围  ;更新后的数据范围，以本次提交的数据范围为准，本次未提交的部分将被移除。
+                 * 更新角色被授权的管理范围 ;更新后的数据范围，以本次提交的数据范围为准，本次未提交的部分将被移除。
                  *
                  * 暂时仅支持更新「按组织架构管理」角色的数据范围
                  */
@@ -23146,7 +23186,7 @@ export default abstract class Client extends contract {
                  *
                  * 为用户授权角色
                  *
-                 * 为用户授权角色及管理范围  ;对已被授权某个角色的用户继续授权，将在原授权的数据范围基础上追加数据范围。
+                 * 为用户授权角色及管理范围 ;对已被授权某个角色的用户继续授权，将在原授权的数据范围基础上追加数据范围。
                  *
                  * 暂时仅支持授权「按组织架构管理」的角色
                  */
@@ -23169,6 +23209,8 @@ export default abstract class Client extends contract {
                                 | "open_id"
                                 | "people_corehr_id";
                             role_id: string;
+                            effective_time?: string;
+                            expiration_time?: string;
                         };
                     },
                     options?: IRequestOptions
@@ -23673,6 +23715,7 @@ export default abstract class Client extends contract {
                                             }>;
                                         };
                                         work_calendar_id?: string;
+                                        social_security_city_china_only?: string;
                                     }>;
                                     has_more?: boolean;
                                     page_token?: string;
@@ -23797,6 +23840,7 @@ export default abstract class Client extends contract {
                                             }>;
                                         };
                                         work_calendar_id?: string;
+                                        social_security_city_china_only?: string;
                                     };
                                 };
                             }
@@ -23826,7 +23870,7 @@ export default abstract class Client extends contract {
                  *
                  * 默认为新增一条任职记录，包括职务、职级、序列、部门等信息。
                  *
-                 * - 本接口不再推荐使用（历史问题较多），请使用以下接口（对齐业务、功能完善）;  - [【发起员工异动】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/job_change/create);  - [【操作员工离职】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/offboarding/submit);- 为解决默认无校验容易产生脏数据问题，已于 <b>2024.10.18</b> 日修改 strict_verify 的默认值为 true;;- 此接口默认缺乏业务校验，使用 strict_verify=true，相当于【人事系统-异动无审批】;  - 应用业务校验、发送异动事件、新增任职记录;  - 在【修改工时制度】、【插入任职记录】等场景下请检查异动管理;- 「任职原因」不允许填写为「onboarding」或「offboarding」;- 当上一个任职版本的「任职原因」为「onboarding」时，「任职原因」必填;- 该接口默认是新增一条任职记录，并非原地编辑;;;- 非必填字段，如无特殊说明，不传时即不做变更
+                 * - 本接口不再推荐使用（历史问题较多），请使用以下接口（对齐业务、功能完善）; - [【发起员工异动】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/job_change/create); - [【操作员工离职】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/offboarding/submit);- 为解决默认无校验容易产生脏数据问题，已于 <b>2024.10.18</b> 日修改 strict_verify 的默认值为 true;;- 此接口默认缺乏业务校验，使用 strict_verify=true，相当于【人事系统-异动无审批】; - 应用业务校验、发送异动事件、新增任职记录; - 在【修改工时制度】、【插入任职记录】等场景下请检查异动管理;- 「任职原因」不允许填写为「onboarding」或「offboarding」;- 当上一个任职版本的「任职原因」为「onboarding」时，「任职原因」必填;- 该接口默认是新增一条任职记录，并非原地编辑;;;- 非必填字段，如无特殊说明，不传时即不做变更
                  */
                 patch: async (
                     payload?: {
@@ -23866,6 +23910,7 @@ export default abstract class Client extends contract {
                             employee_subtype_id?: string;
                             pathway_id?: string;
                             work_calendar_id?: string;
+                            social_security_city_china_only?: string;
                         };
                         params?: {
                             client_token?: string;
@@ -23950,6 +23995,7 @@ export default abstract class Client extends contract {
                                         employee_subtype_id?: string;
                                         pathway_id?: string;
                                         work_calendar_id?: string;
+                                        social_security_city_china_only?: string;
                                     };
                                 };
                             }
@@ -23979,7 +24025,7 @@ export default abstract class Client extends contract {
                  *
                  * 在系统中第一次创建员工任职数据，通常在员工入职或者做数据批量导入的时候使用，【任职原因】只支持填写“onboarding”。
                  *
-                 * - 非必填字段，不传时默认为空
+                 * - 该接口已不再维护，推荐使用[添加人员](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/create);;- 非必填字段，不传时默认为空
                  */
                 create: async (
                     payload?: {
@@ -24020,6 +24066,7 @@ export default abstract class Client extends contract {
                             position_id?: string;
                             pathway_id?: string;
                             work_calendar_id?: string;
+                            social_security_city_china_only?: string;
                         };
                         params?: {
                             client_token?: string;
@@ -24102,6 +24149,7 @@ export default abstract class Client extends contract {
                                         employee_subtype_id?: string;
                                         pathway_id?: string;
                                         work_calendar_id?: string;
+                                        social_security_city_china_only?: string;
                                     };
                                 };
                             }
@@ -24478,6 +24526,10 @@ export default abstract class Client extends contract {
                                         };
                                     };
                                     effective_time?: string;
+                                    standard_name?: {
+                                        zh_cn?: string;
+                                        en_us?: string;
+                                    };
                                 };
                             }
                         >({
@@ -24509,7 +24561,7 @@ export default abstract class Client extends contract {
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=search&project=corehr&resource=cost_center&version=v2 document }
                  *
-                 * 搜索成本中心信息
+                 * 查询成本中心信息
                  *
                  * 搜索成本中心信息；支持通过成本中心ID，成本中心名称，成本中心编码，成本中心上级搜索成本中心的信息，有分页功能。
                  *
@@ -25742,6 +25794,7 @@ export default abstract class Client extends contract {
                                                                 value: string;
                                                             }>;
                                                         };
+                                                        feedback_due_date?: string;
                                                     }>;
                                                     page_token?: string;
                                                     has_more?: boolean;
@@ -25924,6 +25977,7 @@ export default abstract class Client extends contract {
                                                 value: string;
                                             }>;
                                         };
+                                        feedback_due_date?: string;
                                     }>;
                                     page_token?: string;
                                     has_more?: boolean;
@@ -27056,8 +27110,6 @@ export default abstract class Client extends contract {
                                             value: string;
                                         }>;
                                         wk_id?: string;
-                                        series?: string;
-                                        effective_for_a_long_time?: boolean;
                                     }>;
                                     spouses_working_status?: string;
                                     is_this_person_covered_by_health_insurance?: boolean;
@@ -27115,24 +27167,6 @@ export default abstract class Client extends contract {
                                     }>;
                                     reason?: string;
                                     modify_date?: string;
-                                    visas?: Array<{
-                                        wk_id?: string;
-                                        country_region_id: string;
-                                        national_id_type_id: string;
-                                        visa_number: string;
-                                        issued_date?: string;
-                                        expiration_date?: string;
-                                        issued_by?: string;
-                                    }>;
-                                    passports?: Array<{
-                                        wk_id?: string;
-                                        country_region_id: string;
-                                        national_id_type_id: string;
-                                        passport_number: string;
-                                        issued_date?: string;
-                                        expiration_date?: string;
-                                        issued_by?: string;
-                                    }>;
                                     citizenship_statuses?: Array<{
                                         country_region?: string;
                                         citizenship_status?: string;
@@ -27162,12 +27196,6 @@ export default abstract class Client extends contract {
                                         local_first_name_2?: string;
                                         local_primary_2?: string;
                                     };
-                                    emails?: Array<{
-                                        email: string;
-                                        is_primary: boolean;
-                                        is_public: boolean;
-                                        email_usage: string;
-                                    }>;
                                 }>;
                                 religion?: string;
                                 bank_account_list?: Array<{
@@ -27195,8 +27223,6 @@ export default abstract class Client extends contract {
                                         value: string;
                                     }>;
                                     wk_id?: string;
-                                    series?: string;
-                                    effective_for_a_long_time?: boolean;
                                 }>;
                                 personal_profile_list?: Array<{
                                     personal_profile_type?: string;
@@ -27330,110 +27356,6 @@ export default abstract class Client extends contract {
                                     degree?: string;
                                 }>;
                                 political_affiliation?: string;
-                                legal_names?: Array<{
-                                    full_name?: string;
-                                    first_name?: string;
-                                    middle_name?: string;
-                                    name_primary?: string;
-                                    local_first_name?: string;
-                                    local_middle_name?: string;
-                                    local_primary?: string;
-                                    custom_local_name?: string;
-                                    custom_western_name?: string;
-                                    country_region: string;
-                                    name_type: string;
-                                    additional_name?: string;
-                                    wk_id?: string;
-                                    hereditary?: string;
-                                    secondary?: string;
-                                    social?: string;
-                                    tertiary?: string;
-                                    title?: string;
-                                    local_secondary?: string;
-                                    local_first_name_2?: string;
-                                    local_primary_2?: string;
-                                }>;
-                                person_for_countries?: Array<{
-                                    wk_id?: string;
-                                    country_region_id: string;
-                                    gender?: string;
-                                    religion?: string;
-                                    marital_status?: string;
-                                    ethnicity_race?: string;
-                                    marital_status_date?: string;
-                                }>;
-                                passports?: Array<{
-                                    wk_id?: string;
-                                    country_region_id: string;
-                                    national_id_type_id: string;
-                                    passport_number: string;
-                                    issued_date?: string;
-                                    expiration_date?: string;
-                                    issued_by?: string;
-                                }>;
-                                visas?: Array<{
-                                    wk_id?: string;
-                                    country_region_id: string;
-                                    national_id_type_id: string;
-                                    visa_number: string;
-                                    issued_date?: string;
-                                    expiration_date?: string;
-                                    issued_by?: string;
-                                }>;
-                                national_id_v2s?: Array<{
-                                    country_region_id: string;
-                                    national_id_type_id: string;
-                                    national_id_number: string;
-                                    issue_date?: string;
-                                    expiration_date?: string;
-                                    issued_by?: string;
-                                    custom_fields?: Array<{
-                                        field_name: string;
-                                        value: string;
-                                    }>;
-                                    wk_id?: string;
-                                    series?: string;
-                                    effective_for_a_long_time?: boolean;
-                                }>;
-                                preferred_name_v2?: {
-                                    full_name?: string;
-                                    first_name?: string;
-                                    middle_name?: string;
-                                    name_primary?: string;
-                                    local_first_name?: string;
-                                    local_middle_name?: string;
-                                    local_primary?: string;
-                                    custom_local_name?: string;
-                                    custom_western_name?: string;
-                                    country_region: string;
-                                    name_type: string;
-                                    additional_name?: string;
-                                    wk_id?: string;
-                                    hereditary?: string;
-                                    secondary?: string;
-                                    social?: string;
-                                    tertiary?: string;
-                                    title?: string;
-                                    local_secondary?: string;
-                                    local_first_name_2?: string;
-                                    local_primary_2?: string;
-                                };
-                                mother_name?: string;
-                                city_of_birth?: string;
-                                region_of_birth?: string;
-                                tax_info_mys?: {
-                                    epf_ee_tp3?: string;
-                                    fresh_graduate?: boolean;
-                                    monthly_gross?: string;
-                                    mtd?: string;
-                                    previous_income_in_the_current_year?: boolean;
-                                    socso?: string;
-                                    tax_relief_1?: string;
-                                    tax_relief_2?: string;
-                                    tax_relief_3?: string;
-                                    tax_relief_4?: string;
-                                    tax_relief_5?: string;
-                                };
                             };
                             offer_info_update?: {
                                 onboarding_date?: string;
@@ -27547,6 +27469,7 @@ export default abstract class Client extends contract {
                                 };
                                 reuse_feishu_account?: string;
                                 reused_feishu_account_id?: string;
+                                probation_unit?: string;
                             };
                             standard_update_fields?: Array<string>;
                             custom_update_fields?: Array<string>;
@@ -27716,8 +27639,6 @@ export default abstract class Client extends contract {
                                             value: string;
                                         }>;
                                         wk_id?: string;
-                                        series?: string;
-                                        effective_for_a_long_time?: boolean;
                                     }>;
                                     spouses_working_status?: string;
                                     is_this_person_covered_by_health_insurance?: boolean;
@@ -27775,24 +27696,6 @@ export default abstract class Client extends contract {
                                     }>;
                                     reason?: string;
                                     modify_date?: string;
-                                    visas?: Array<{
-                                        wk_id?: string;
-                                        country_region_id: string;
-                                        national_id_type_id: string;
-                                        visa_number: string;
-                                        issued_date?: string;
-                                        expiration_date?: string;
-                                        issued_by?: string;
-                                    }>;
-                                    passports?: Array<{
-                                        wk_id?: string;
-                                        country_region_id: string;
-                                        national_id_type_id: string;
-                                        passport_number: string;
-                                        issued_date?: string;
-                                        expiration_date?: string;
-                                        issued_by?: string;
-                                    }>;
                                     citizenship_statuses?: Array<{
                                         country_region?: string;
                                         citizenship_status?: string;
@@ -27822,12 +27725,6 @@ export default abstract class Client extends contract {
                                         local_first_name_2?: string;
                                         local_primary_2?: string;
                                     };
-                                    emails?: Array<{
-                                        email: string;
-                                        is_primary: boolean;
-                                        is_public: boolean;
-                                        email_usage: string;
-                                    }>;
                                 }>;
                                 religion?: string;
                                 bank_account_list?: Array<{
@@ -27855,8 +27752,6 @@ export default abstract class Client extends contract {
                                         value: string;
                                     }>;
                                     wk_id?: string;
-                                    series?: string;
-                                    effective_for_a_long_time?: boolean;
                                 }>;
                                 personal_profile_list?: Array<{
                                     personal_profile_type?: string;
@@ -27962,110 +27857,6 @@ export default abstract class Client extends contract {
                                 }>;
                                 expected_graduate_date?: string;
                                 political_affiliation?: string;
-                                legal_names?: Array<{
-                                    full_name?: string;
-                                    first_name?: string;
-                                    middle_name?: string;
-                                    name_primary?: string;
-                                    local_first_name?: string;
-                                    local_middle_name?: string;
-                                    local_primary?: string;
-                                    custom_local_name?: string;
-                                    custom_western_name?: string;
-                                    country_region: string;
-                                    name_type: string;
-                                    additional_name?: string;
-                                    wk_id?: string;
-                                    hereditary?: string;
-                                    secondary?: string;
-                                    social?: string;
-                                    tertiary?: string;
-                                    title?: string;
-                                    local_secondary?: string;
-                                    local_first_name_2?: string;
-                                    local_primary_2?: string;
-                                }>;
-                                person_for_countries?: Array<{
-                                    wk_id?: string;
-                                    country_region_id: string;
-                                    gender?: string;
-                                    religion?: string;
-                                    marital_status?: string;
-                                    ethnicity_race?: string;
-                                    marital_status_date?: string;
-                                }>;
-                                passports?: Array<{
-                                    wk_id?: string;
-                                    country_region_id: string;
-                                    national_id_type_id: string;
-                                    passport_number: string;
-                                    issued_date?: string;
-                                    expiration_date?: string;
-                                    issued_by?: string;
-                                }>;
-                                visas?: Array<{
-                                    wk_id?: string;
-                                    country_region_id: string;
-                                    national_id_type_id: string;
-                                    visa_number: string;
-                                    issued_date?: string;
-                                    expiration_date?: string;
-                                    issued_by?: string;
-                                }>;
-                                national_id_v2s?: Array<{
-                                    country_region_id: string;
-                                    national_id_type_id: string;
-                                    national_id_number: string;
-                                    issue_date?: string;
-                                    expiration_date?: string;
-                                    issued_by?: string;
-                                    custom_fields?: Array<{
-                                        field_name: string;
-                                        value: string;
-                                    }>;
-                                    wk_id?: string;
-                                    series?: string;
-                                    effective_for_a_long_time?: boolean;
-                                }>;
-                                preferred_name_v2?: {
-                                    full_name?: string;
-                                    first_name?: string;
-                                    middle_name?: string;
-                                    name_primary?: string;
-                                    local_first_name?: string;
-                                    local_middle_name?: string;
-                                    local_primary?: string;
-                                    custom_local_name?: string;
-                                    custom_western_name?: string;
-                                    country_region: string;
-                                    name_type: string;
-                                    additional_name?: string;
-                                    wk_id?: string;
-                                    hereditary?: string;
-                                    secondary?: string;
-                                    social?: string;
-                                    tertiary?: string;
-                                    title?: string;
-                                    local_secondary?: string;
-                                    local_first_name_2?: string;
-                                    local_primary_2?: string;
-                                };
-                                mother_name?: string;
-                                city_of_birth?: string;
-                                region_of_birth?: string;
-                                tax_info_mys?: {
-                                    epf_ee_tp3?: string;
-                                    fresh_graduate?: boolean;
-                                    monthly_gross?: string;
-                                    mtd?: string;
-                                    previous_income_in_the_current_year?: boolean;
-                                    socso?: string;
-                                    tax_relief_1?: string;
-                                    tax_relief_2?: string;
-                                    tax_relief_3?: string;
-                                    tax_relief_4?: string;
-                                    tax_relief_5?: string;
-                                };
                             };
                             offer_info: {
                                 offer_id?: string;
@@ -28178,6 +27969,7 @@ export default abstract class Client extends contract {
                                 talent_id?: string;
                                 reuse_feishu_account?: string;
                                 reused_feishu_account_id?: string;
+                                probation_unit?: string;
                             };
                             education_info?: Array<{
                                 school_name?: string;
@@ -28670,8 +28462,6 @@ export default abstract class Client extends contract {
                                                                     value: string;
                                                                 }>;
                                                                 wk_id?: string;
-                                                                series?: string;
-                                                                effective_for_a_long_time?: boolean;
                                                             }>;
                                                             dependent_list?: Array<{
                                                                 id?: string;
@@ -28759,8 +28549,6 @@ export default abstract class Client extends contract {
                                                                         value: string;
                                                                     }>;
                                                                     wk_id?: string;
-                                                                    series?: string;
-                                                                    effective_for_a_long_time?: boolean;
                                                                 }>;
                                                                 spouses_working_status?: {
                                                                     enum_name: string;
@@ -28874,24 +28662,6 @@ export default abstract class Client extends contract {
                                                                     }>;
                                                                 };
                                                                 modify_date?: string;
-                                                                visas?: Array<{
-                                                                    wk_id?: string;
-                                                                    country_region_id: string;
-                                                                    national_id_type_id: string;
-                                                                    visa_number: string;
-                                                                    issued_date?: string;
-                                                                    expiration_date?: string;
-                                                                    issued_by?: string;
-                                                                }>;
-                                                                passports?: Array<{
-                                                                    wk_id?: string;
-                                                                    country_region_id: string;
-                                                                    national_id_type_id: string;
-                                                                    passport_number: string;
-                                                                    issued_date?: string;
-                                                                    expiration_date?: string;
-                                                                    issued_by?: string;
-                                                                }>;
                                                                 citizenship_statuses?: Array<{
                                                                     id?: string;
                                                                     country_region_id?: string;
@@ -28905,18 +28675,6 @@ export default abstract class Client extends contract {
                                                                         value: string;
                                                                     }>;
                                                                     view_order?: string;
-                                                                }>;
-                                                                emails?: Array<{
-                                                                    email: string;
-                                                                    is_primary?: boolean;
-                                                                    is_public?: boolean;
-                                                                    email_usage?: {
-                                                                        enum_name: string;
-                                                                        display?: Array<{
-                                                                            lang: string;
-                                                                            value: string;
-                                                                        }>;
-                                                                    };
                                                                 }>;
                                                             }>;
                                                             emergency_contact_list?: Array<{
@@ -29301,195 +29059,7 @@ export default abstract class Client extends contract {
                                                                 lang: string;
                                                                 value: string;
                                                             }>;
-                                                            legal_name_v2s?: Array<{
-                                                                local_primary?: string;
-                                                                local_first_name?: string;
-                                                                country_region_id: string;
-                                                                name_type: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                local_first_name_2?: string;
-                                                                local_primary_2?: string;
-                                                                additional_name?: string;
-                                                                additional_name_type?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                first_name?: string;
-                                                                full_name?: string;
-                                                                hereditary?: string;
-                                                                custom_name?: string;
-                                                                custom_local_name?: string;
-                                                                middle_name?: string;
-                                                                name_primary?: string;
-                                                                secondary?: string;
-                                                                tertiary?: string;
-                                                                social?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                title?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                local_middle_name?: string;
-                                                                local_secondary?: string;
-                                                                display_name_local_and_western_script?: string;
-                                                                display_name_local_script?: string;
-                                                                display_name_western_script?: string;
-                                                                wk_id?: string;
-                                                            }>;
-                                                            national_id_v2s?: Array<{
-                                                                national_id_type_id: string;
-                                                                national_id_number: string;
-                                                                issue_date?: string;
-                                                                expiration_date?: string;
-                                                                country_region_id: string;
-                                                                issued_by?: string;
-                                                                custom_fields?: Array<{
-                                                                    custom_api_name: string;
-                                                                    name?: {
-                                                                        zh_cn?: string;
-                                                                        en_us?: string;
-                                                                    };
-                                                                    type?: number;
-                                                                    value: string;
-                                                                }>;
-                                                                wk_id?: string;
-                                                                series?: string;
-                                                                effective_for_a_long_time?: boolean;
-                                                            }>;
-                                                            visas?: Array<{
-                                                                wk_id?: string;
-                                                                country_region_id: string;
-                                                                national_id_type_id: string;
-                                                                visa_number: string;
-                                                                issued_date?: string;
-                                                                expiration_date?: string;
-                                                                issued_by?: string;
-                                                            }>;
-                                                            passports?: Array<{
-                                                                wk_id?: string;
-                                                                country_region_id: string;
-                                                                national_id_type_id: string;
-                                                                passport_number: string;
-                                                                issued_date?: string;
-                                                                expiration_date?: string;
-                                                                issued_by?: string;
-                                                            }>;
-                                                            person_for_countries?: Array<{
-                                                                wk_id?: string;
-                                                                country_region_id: string;
-                                                                gender?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                religion?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                marital_status?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                ethnicity_race?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                marital_status_date?: string;
-                                                            }>;
-                                                            preferred_name_v2?: {
-                                                                local_primary?: string;
-                                                                local_first_name?: string;
-                                                                country_region_id: string;
-                                                                name_type: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                local_first_name_2?: string;
-                                                                local_primary_2?: string;
-                                                                additional_name?: string;
-                                                                additional_name_type?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                first_name?: string;
-                                                                full_name?: string;
-                                                                hereditary?: string;
-                                                                custom_name?: string;
-                                                                custom_local_name?: string;
-                                                                middle_name?: string;
-                                                                name_primary?: string;
-                                                                secondary?: string;
-                                                                tertiary?: string;
-                                                                social?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                title?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                local_middle_name?: string;
-                                                                local_secondary?: string;
-                                                                display_name_local_and_western_script?: string;
-                                                                display_name_local_script?: string;
-                                                                display_name_western_script?: string;
-                                                                wk_id?: string;
-                                                            };
-                                                            mother_name?: string;
-                                                            city_of_birth?: string;
-                                                            region_of_birth?: string;
-                                                            tax_info_mys?: {
-                                                                epf_ee_tp3?: string;
-                                                                fresh_graduate?: boolean;
-                                                                monthly_gross?: string;
-                                                                mtd?: string;
-                                                                previous_income_in_the_current_year?: boolean;
-                                                                socso?: string;
-                                                                tax_relief_1?: string;
-                                                                tax_relief_2?: string;
-                                                                tax_relief_3?: string;
-                                                                tax_relief_4?: string;
-                                                                tax_relief_5?: string;
-                                                            };
+                                                            city_of_birth_text?: string;
                                                         };
                                                         employment_info?: {
                                                             department_id?: string;
@@ -29758,6 +29328,7 @@ export default abstract class Client extends contract {
                                                                 operator_id?: string;
                                                                 task_code?: string;
                                                                 current_operators?: Array<string>;
+                                                                rejection_reason?: string;
                                                             }>;
                                                             onboarding_address?: {
                                                                 full_address_local_script?: string;
@@ -29827,11 +29398,25 @@ export default abstract class Client extends contract {
                                                                 }>;
                                                             };
                                                             withdrawn_reason?: string;
+                                                            flow_type?: {
+                                                                enum_name: string;
+                                                                display?: Array<{
+                                                                    lang: string;
+                                                                    value: string;
+                                                                }>;
+                                                            };
                                                         };
                                                         probation_info?: {
                                                             probation_start_date?: string;
                                                             probation_end_date?: string;
                                                             probation_period?: number;
+                                                            probation_unit?: {
+                                                                enum_name: string;
+                                                                display?: Array<{
+                                                                    lang: string;
+                                                                    value: string;
+                                                                }>;
+                                                            };
                                                         };
                                                         contract_info?: {
                                                             contract_start_date?: string;
@@ -29869,7 +29454,7 @@ export default abstract class Client extends contract {
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=query&project=corehr&resource=pre_hire&version=v2 document }
                  *
-                 * 查询待入职
+                 * 查询待入职信息
                  *
                  * 该接口用于根据待入职人员 ID(支持批量)查询待入职人员信息，信息包含姓名、手机号等个人信息和任职信息。;- 延迟说明：数据库主从延迟 2s 以内，即：直接创建待入职后2s内调用此接口可能查询不到数据。;- 性能说明：本接口返回数据量较多，查询时请控制每批次数量（<10）和适当减少查询字段数(<50)
                  *
@@ -30258,8 +29843,6 @@ export default abstract class Client extends contract {
                                                     value: string;
                                                 }>;
                                                 wk_id?: string;
-                                                series?: string;
-                                                effective_for_a_long_time?: boolean;
                                             }>;
                                             dependent_list?: Array<{
                                                 id?: string;
@@ -30347,8 +29930,6 @@ export default abstract class Client extends contract {
                                                         value: string;
                                                     }>;
                                                     wk_id?: string;
-                                                    series?: string;
-                                                    effective_for_a_long_time?: boolean;
                                                 }>;
                                                 spouses_working_status?: {
                                                     enum_name: string;
@@ -30462,24 +30043,6 @@ export default abstract class Client extends contract {
                                                     }>;
                                                 };
                                                 modify_date?: string;
-                                                visas?: Array<{
-                                                    wk_id?: string;
-                                                    country_region_id: string;
-                                                    national_id_type_id: string;
-                                                    visa_number: string;
-                                                    issued_date?: string;
-                                                    expiration_date?: string;
-                                                    issued_by?: string;
-                                                }>;
-                                                passports?: Array<{
-                                                    wk_id?: string;
-                                                    country_region_id: string;
-                                                    national_id_type_id: string;
-                                                    passport_number: string;
-                                                    issued_date?: string;
-                                                    expiration_date?: string;
-                                                    issued_by?: string;
-                                                }>;
                                                 citizenship_statuses?: Array<{
                                                     id?: string;
                                                     country_region_id?: string;
@@ -30493,18 +30056,6 @@ export default abstract class Client extends contract {
                                                         value: string;
                                                     }>;
                                                     view_order?: string;
-                                                }>;
-                                                emails?: Array<{
-                                                    email: string;
-                                                    is_primary?: boolean;
-                                                    is_public?: boolean;
-                                                    email_usage?: {
-                                                        enum_name: string;
-                                                        display?: Array<{
-                                                            lang: string;
-                                                            value: string;
-                                                        }>;
-                                                    };
                                                 }>;
                                             }>;
                                             emergency_contact_list?: Array<{
@@ -30889,195 +30440,7 @@ export default abstract class Client extends contract {
                                                 lang: string;
                                                 value: string;
                                             }>;
-                                            legal_name_v2s?: Array<{
-                                                local_primary?: string;
-                                                local_first_name?: string;
-                                                country_region_id: string;
-                                                name_type: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                local_first_name_2?: string;
-                                                local_primary_2?: string;
-                                                additional_name?: string;
-                                                additional_name_type?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                first_name?: string;
-                                                full_name?: string;
-                                                hereditary?: string;
-                                                custom_name?: string;
-                                                custom_local_name?: string;
-                                                middle_name?: string;
-                                                name_primary?: string;
-                                                secondary?: string;
-                                                tertiary?: string;
-                                                social?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                title?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                local_middle_name?: string;
-                                                local_secondary?: string;
-                                                display_name_local_and_western_script?: string;
-                                                display_name_local_script?: string;
-                                                display_name_western_script?: string;
-                                                wk_id?: string;
-                                            }>;
-                                            national_id_v2s?: Array<{
-                                                national_id_type_id: string;
-                                                national_id_number: string;
-                                                issue_date?: string;
-                                                expiration_date?: string;
-                                                country_region_id: string;
-                                                issued_by?: string;
-                                                custom_fields?: Array<{
-                                                    custom_api_name: string;
-                                                    name?: {
-                                                        zh_cn?: string;
-                                                        en_us?: string;
-                                                    };
-                                                    type?: number;
-                                                    value: string;
-                                                }>;
-                                                wk_id?: string;
-                                                series?: string;
-                                                effective_for_a_long_time?: boolean;
-                                            }>;
-                                            visas?: Array<{
-                                                wk_id?: string;
-                                                country_region_id: string;
-                                                national_id_type_id: string;
-                                                visa_number: string;
-                                                issued_date?: string;
-                                                expiration_date?: string;
-                                                issued_by?: string;
-                                            }>;
-                                            passports?: Array<{
-                                                wk_id?: string;
-                                                country_region_id: string;
-                                                national_id_type_id: string;
-                                                passport_number: string;
-                                                issued_date?: string;
-                                                expiration_date?: string;
-                                                issued_by?: string;
-                                            }>;
-                                            person_for_countries?: Array<{
-                                                wk_id?: string;
-                                                country_region_id: string;
-                                                gender?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                religion?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                marital_status?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                ethnicity_race?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                marital_status_date?: string;
-                                            }>;
-                                            preferred_name_v2?: {
-                                                local_primary?: string;
-                                                local_first_name?: string;
-                                                country_region_id: string;
-                                                name_type: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                local_first_name_2?: string;
-                                                local_primary_2?: string;
-                                                additional_name?: string;
-                                                additional_name_type?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                first_name?: string;
-                                                full_name?: string;
-                                                hereditary?: string;
-                                                custom_name?: string;
-                                                custom_local_name?: string;
-                                                middle_name?: string;
-                                                name_primary?: string;
-                                                secondary?: string;
-                                                tertiary?: string;
-                                                social?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                title?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                local_middle_name?: string;
-                                                local_secondary?: string;
-                                                display_name_local_and_western_script?: string;
-                                                display_name_local_script?: string;
-                                                display_name_western_script?: string;
-                                                wk_id?: string;
-                                            };
-                                            mother_name?: string;
-                                            city_of_birth?: string;
-                                            region_of_birth?: string;
-                                            tax_info_mys?: {
-                                                epf_ee_tp3?: string;
-                                                fresh_graduate?: boolean;
-                                                monthly_gross?: string;
-                                                mtd?: string;
-                                                previous_income_in_the_current_year?: boolean;
-                                                socso?: string;
-                                                tax_relief_1?: string;
-                                                tax_relief_2?: string;
-                                                tax_relief_3?: string;
-                                                tax_relief_4?: string;
-                                                tax_relief_5?: string;
-                                            };
+                                            city_of_birth_text?: string;
                                         };
                                         employment_info?: {
                                             department_id?: string;
@@ -31346,6 +30709,7 @@ export default abstract class Client extends contract {
                                                 operator_id?: string;
                                                 task_code?: string;
                                                 current_operators?: Array<string>;
+                                                rejection_reason?: string;
                                             }>;
                                             onboarding_address?: {
                                                 full_address_local_script?: string;
@@ -31415,11 +30779,25 @@ export default abstract class Client extends contract {
                                                 }>;
                                             };
                                             withdrawn_reason?: string;
+                                            flow_type?: {
+                                                enum_name: string;
+                                                display?: Array<{
+                                                    lang: string;
+                                                    value: string;
+                                                }>;
+                                            };
                                         };
                                         probation_info?: {
                                             probation_start_date?: string;
                                             probation_end_date?: string;
                                             probation_period?: number;
+                                            probation_unit?: {
+                                                enum_name: string;
+                                                display?: Array<{
+                                                    lang: string;
+                                                    value: string;
+                                                }>;
+                                            };
                                         };
                                         contract_info?: {
                                             contract_start_date?: string;
@@ -31906,8 +31284,6 @@ export default abstract class Client extends contract {
                                                                     value: string;
                                                                 }>;
                                                                 wk_id?: string;
-                                                                series?: string;
-                                                                effective_for_a_long_time?: boolean;
                                                             }>;
                                                             dependent_list?: Array<{
                                                                 id?: string;
@@ -31995,8 +31371,6 @@ export default abstract class Client extends contract {
                                                                         value: string;
                                                                     }>;
                                                                     wk_id?: string;
-                                                                    series?: string;
-                                                                    effective_for_a_long_time?: boolean;
                                                                 }>;
                                                                 spouses_working_status?: {
                                                                     enum_name: string;
@@ -32110,24 +31484,6 @@ export default abstract class Client extends contract {
                                                                     }>;
                                                                 };
                                                                 modify_date?: string;
-                                                                visas?: Array<{
-                                                                    wk_id?: string;
-                                                                    country_region_id: string;
-                                                                    national_id_type_id: string;
-                                                                    visa_number: string;
-                                                                    issued_date?: string;
-                                                                    expiration_date?: string;
-                                                                    issued_by?: string;
-                                                                }>;
-                                                                passports?: Array<{
-                                                                    wk_id?: string;
-                                                                    country_region_id: string;
-                                                                    national_id_type_id: string;
-                                                                    passport_number: string;
-                                                                    issued_date?: string;
-                                                                    expiration_date?: string;
-                                                                    issued_by?: string;
-                                                                }>;
                                                                 citizenship_statuses?: Array<{
                                                                     id?: string;
                                                                     country_region_id?: string;
@@ -32141,18 +31497,6 @@ export default abstract class Client extends contract {
                                                                         value: string;
                                                                     }>;
                                                                     view_order?: string;
-                                                                }>;
-                                                                emails?: Array<{
-                                                                    email: string;
-                                                                    is_primary?: boolean;
-                                                                    is_public?: boolean;
-                                                                    email_usage?: {
-                                                                        enum_name: string;
-                                                                        display?: Array<{
-                                                                            lang: string;
-                                                                            value: string;
-                                                                        }>;
-                                                                    };
                                                                 }>;
                                                             }>;
                                                             emergency_contact_list?: Array<{
@@ -32537,195 +31881,7 @@ export default abstract class Client extends contract {
                                                                 lang: string;
                                                                 value: string;
                                                             }>;
-                                                            legal_name_v2s?: Array<{
-                                                                local_primary?: string;
-                                                                local_first_name?: string;
-                                                                country_region_id: string;
-                                                                name_type: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                local_first_name_2?: string;
-                                                                local_primary_2?: string;
-                                                                additional_name?: string;
-                                                                additional_name_type?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                first_name?: string;
-                                                                full_name?: string;
-                                                                hereditary?: string;
-                                                                custom_name?: string;
-                                                                custom_local_name?: string;
-                                                                middle_name?: string;
-                                                                name_primary?: string;
-                                                                secondary?: string;
-                                                                tertiary?: string;
-                                                                social?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                title?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                local_middle_name?: string;
-                                                                local_secondary?: string;
-                                                                display_name_local_and_western_script?: string;
-                                                                display_name_local_script?: string;
-                                                                display_name_western_script?: string;
-                                                                wk_id?: string;
-                                                            }>;
-                                                            national_id_v2s?: Array<{
-                                                                national_id_type_id: string;
-                                                                national_id_number: string;
-                                                                issue_date?: string;
-                                                                expiration_date?: string;
-                                                                country_region_id: string;
-                                                                issued_by?: string;
-                                                                custom_fields?: Array<{
-                                                                    custom_api_name: string;
-                                                                    name?: {
-                                                                        zh_cn?: string;
-                                                                        en_us?: string;
-                                                                    };
-                                                                    type?: number;
-                                                                    value: string;
-                                                                }>;
-                                                                wk_id?: string;
-                                                                series?: string;
-                                                                effective_for_a_long_time?: boolean;
-                                                            }>;
-                                                            visas?: Array<{
-                                                                wk_id?: string;
-                                                                country_region_id: string;
-                                                                national_id_type_id: string;
-                                                                visa_number: string;
-                                                                issued_date?: string;
-                                                                expiration_date?: string;
-                                                                issued_by?: string;
-                                                            }>;
-                                                            passports?: Array<{
-                                                                wk_id?: string;
-                                                                country_region_id: string;
-                                                                national_id_type_id: string;
-                                                                passport_number: string;
-                                                                issued_date?: string;
-                                                                expiration_date?: string;
-                                                                issued_by?: string;
-                                                            }>;
-                                                            person_for_countries?: Array<{
-                                                                wk_id?: string;
-                                                                country_region_id: string;
-                                                                gender?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                religion?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                marital_status?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                ethnicity_race?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                marital_status_date?: string;
-                                                            }>;
-                                                            preferred_name_v2?: {
-                                                                local_primary?: string;
-                                                                local_first_name?: string;
-                                                                country_region_id: string;
-                                                                name_type: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                local_first_name_2?: string;
-                                                                local_primary_2?: string;
-                                                                additional_name?: string;
-                                                                additional_name_type?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                first_name?: string;
-                                                                full_name?: string;
-                                                                hereditary?: string;
-                                                                custom_name?: string;
-                                                                custom_local_name?: string;
-                                                                middle_name?: string;
-                                                                name_primary?: string;
-                                                                secondary?: string;
-                                                                tertiary?: string;
-                                                                social?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                title?: {
-                                                                    enum_name: string;
-                                                                    display?: Array<{
-                                                                        lang: string;
-                                                                        value: string;
-                                                                    }>;
-                                                                };
-                                                                local_middle_name?: string;
-                                                                local_secondary?: string;
-                                                                display_name_local_and_western_script?: string;
-                                                                display_name_local_script?: string;
-                                                                display_name_western_script?: string;
-                                                                wk_id?: string;
-                                                            };
-                                                            mother_name?: string;
-                                                            city_of_birth?: string;
-                                                            region_of_birth?: string;
-                                                            tax_info_mys?: {
-                                                                epf_ee_tp3?: string;
-                                                                fresh_graduate?: boolean;
-                                                                monthly_gross?: string;
-                                                                mtd?: string;
-                                                                previous_income_in_the_current_year?: boolean;
-                                                                socso?: string;
-                                                                tax_relief_1?: string;
-                                                                tax_relief_2?: string;
-                                                                tax_relief_3?: string;
-                                                                tax_relief_4?: string;
-                                                                tax_relief_5?: string;
-                                                            };
+                                                            city_of_birth_text?: string;
                                                         };
                                                         employment_info?: {
                                                             department_id?: string;
@@ -32993,6 +32149,7 @@ export default abstract class Client extends contract {
                                                                     | "completed";
                                                                 operator_id?: string;
                                                                 task_code?: string;
+                                                                rejection_reason?: string;
                                                             }>;
                                                             onboarding_address?: {
                                                                 full_address_local_script?: string;
@@ -33062,11 +32219,25 @@ export default abstract class Client extends contract {
                                                                 }>;
                                                             };
                                                             withdrawn_reason?: string;
+                                                            flow_type?: {
+                                                                enum_name: string;
+                                                                display?: Array<{
+                                                                    lang: string;
+                                                                    value: string;
+                                                                }>;
+                                                            };
                                                         };
                                                         probation_info?: {
                                                             probation_start_date?: string;
                                                             probation_end_date?: string;
                                                             probation_period?: number;
+                                                            probation_unit?: {
+                                                                enum_name: string;
+                                                                display?: Array<{
+                                                                    lang: string;
+                                                                    value: string;
+                                                                }>;
+                                                            };
                                                         };
                                                         contract_info?: {
                                                             contract_start_date?: string;
@@ -33514,8 +32685,6 @@ export default abstract class Client extends contract {
                                                     value: string;
                                                 }>;
                                                 wk_id?: string;
-                                                series?: string;
-                                                effective_for_a_long_time?: boolean;
                                             }>;
                                             dependent_list?: Array<{
                                                 id?: string;
@@ -33603,8 +32772,6 @@ export default abstract class Client extends contract {
                                                         value: string;
                                                     }>;
                                                     wk_id?: string;
-                                                    series?: string;
-                                                    effective_for_a_long_time?: boolean;
                                                 }>;
                                                 spouses_working_status?: {
                                                     enum_name: string;
@@ -33718,24 +32885,6 @@ export default abstract class Client extends contract {
                                                     }>;
                                                 };
                                                 modify_date?: string;
-                                                visas?: Array<{
-                                                    wk_id?: string;
-                                                    country_region_id: string;
-                                                    national_id_type_id: string;
-                                                    visa_number: string;
-                                                    issued_date?: string;
-                                                    expiration_date?: string;
-                                                    issued_by?: string;
-                                                }>;
-                                                passports?: Array<{
-                                                    wk_id?: string;
-                                                    country_region_id: string;
-                                                    national_id_type_id: string;
-                                                    passport_number: string;
-                                                    issued_date?: string;
-                                                    expiration_date?: string;
-                                                    issued_by?: string;
-                                                }>;
                                                 citizenship_statuses?: Array<{
                                                     id?: string;
                                                     country_region_id?: string;
@@ -33749,18 +32898,6 @@ export default abstract class Client extends contract {
                                                         value: string;
                                                     }>;
                                                     view_order?: string;
-                                                }>;
-                                                emails?: Array<{
-                                                    email: string;
-                                                    is_primary?: boolean;
-                                                    is_public?: boolean;
-                                                    email_usage?: {
-                                                        enum_name: string;
-                                                        display?: Array<{
-                                                            lang: string;
-                                                            value: string;
-                                                        }>;
-                                                    };
                                                 }>;
                                             }>;
                                             emergency_contact_list?: Array<{
@@ -34145,195 +33282,7 @@ export default abstract class Client extends contract {
                                                 lang: string;
                                                 value: string;
                                             }>;
-                                            legal_name_v2s?: Array<{
-                                                local_primary?: string;
-                                                local_first_name?: string;
-                                                country_region_id: string;
-                                                name_type: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                local_first_name_2?: string;
-                                                local_primary_2?: string;
-                                                additional_name?: string;
-                                                additional_name_type?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                first_name?: string;
-                                                full_name?: string;
-                                                hereditary?: string;
-                                                custom_name?: string;
-                                                custom_local_name?: string;
-                                                middle_name?: string;
-                                                name_primary?: string;
-                                                secondary?: string;
-                                                tertiary?: string;
-                                                social?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                title?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                local_middle_name?: string;
-                                                local_secondary?: string;
-                                                display_name_local_and_western_script?: string;
-                                                display_name_local_script?: string;
-                                                display_name_western_script?: string;
-                                                wk_id?: string;
-                                            }>;
-                                            national_id_v2s?: Array<{
-                                                national_id_type_id: string;
-                                                national_id_number: string;
-                                                issue_date?: string;
-                                                expiration_date?: string;
-                                                country_region_id: string;
-                                                issued_by?: string;
-                                                custom_fields?: Array<{
-                                                    custom_api_name: string;
-                                                    name?: {
-                                                        zh_cn?: string;
-                                                        en_us?: string;
-                                                    };
-                                                    type?: number;
-                                                    value: string;
-                                                }>;
-                                                wk_id?: string;
-                                                series?: string;
-                                                effective_for_a_long_time?: boolean;
-                                            }>;
-                                            visas?: Array<{
-                                                wk_id?: string;
-                                                country_region_id: string;
-                                                national_id_type_id: string;
-                                                visa_number: string;
-                                                issued_date?: string;
-                                                expiration_date?: string;
-                                                issued_by?: string;
-                                            }>;
-                                            passports?: Array<{
-                                                wk_id?: string;
-                                                country_region_id: string;
-                                                national_id_type_id: string;
-                                                passport_number: string;
-                                                issued_date?: string;
-                                                expiration_date?: string;
-                                                issued_by?: string;
-                                            }>;
-                                            person_for_countries?: Array<{
-                                                wk_id?: string;
-                                                country_region_id: string;
-                                                gender?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                religion?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                marital_status?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                ethnicity_race?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                marital_status_date?: string;
-                                            }>;
-                                            preferred_name_v2?: {
-                                                local_primary?: string;
-                                                local_first_name?: string;
-                                                country_region_id: string;
-                                                name_type: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                local_first_name_2?: string;
-                                                local_primary_2?: string;
-                                                additional_name?: string;
-                                                additional_name_type?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                first_name?: string;
-                                                full_name?: string;
-                                                hereditary?: string;
-                                                custom_name?: string;
-                                                custom_local_name?: string;
-                                                middle_name?: string;
-                                                name_primary?: string;
-                                                secondary?: string;
-                                                tertiary?: string;
-                                                social?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                title?: {
-                                                    enum_name: string;
-                                                    display?: Array<{
-                                                        lang: string;
-                                                        value: string;
-                                                    }>;
-                                                };
-                                                local_middle_name?: string;
-                                                local_secondary?: string;
-                                                display_name_local_and_western_script?: string;
-                                                display_name_local_script?: string;
-                                                display_name_western_script?: string;
-                                                wk_id?: string;
-                                            };
-                                            mother_name?: string;
-                                            city_of_birth?: string;
-                                            region_of_birth?: string;
-                                            tax_info_mys?: {
-                                                epf_ee_tp3?: string;
-                                                fresh_graduate?: boolean;
-                                                monthly_gross?: string;
-                                                mtd?: string;
-                                                previous_income_in_the_current_year?: boolean;
-                                                socso?: string;
-                                                tax_relief_1?: string;
-                                                tax_relief_2?: string;
-                                                tax_relief_3?: string;
-                                                tax_relief_4?: string;
-                                                tax_relief_5?: string;
-                                            };
+                                            city_of_birth_text?: string;
                                         };
                                         employment_info?: {
                                             department_id?: string;
@@ -34601,6 +33550,7 @@ export default abstract class Client extends contract {
                                                     | "completed";
                                                 operator_id?: string;
                                                 task_code?: string;
+                                                rejection_reason?: string;
                                             }>;
                                             onboarding_address?: {
                                                 full_address_local_script?: string;
@@ -34670,11 +33620,25 @@ export default abstract class Client extends contract {
                                                 }>;
                                             };
                                             withdrawn_reason?: string;
+                                            flow_type?: {
+                                                enum_name: string;
+                                                display?: Array<{
+                                                    lang: string;
+                                                    value: string;
+                                                }>;
+                                            };
                                         };
                                         probation_info?: {
                                             probation_start_date?: string;
                                             probation_end_date?: string;
                                             probation_period?: number;
+                                            probation_unit?: {
+                                                enum_name: string;
+                                                display?: Array<{
+                                                    lang: string;
+                                                    value: string;
+                                                }>;
+                                            };
                                         };
                                         contract_info?: {
                                             contract_start_date?: string;
@@ -34694,6 +33658,56 @@ export default abstract class Client extends contract {
                         >({
                             url: fillApiPath(
                                 `${this.domain}/open-apis/corehr/v2/pre_hires/search`,
+                                path
+                            ),
+                            method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=corehr&resource=pre_hire&apiName=add_or_remove_approver&version=v2 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=add_or_remove_approver&project=corehr&resource=pre_hire&version=v2 document }
+                 *
+                 * 加签/减签审批人
+                 *
+                 * 在员工入职流程的审批流转环节中，支持对当前审批节点执行添加审批人、移除已有审批人操作。
+                 */
+                addOrRemoveApprover: async (
+                    payload?: {
+                        data: {
+                            approve_type: string;
+                            task_id: string;
+                            add_approver_reasons?: Array<string>;
+                            approver_employment_ids: Array<string>;
+                            note?: string;
+                        };
+                        path: { pre_hire_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: { success?: boolean };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/corehr/v2/pre_hires/:pre_hire_id/add_or_remove_approver`,
                                 path
                             ),
                             method: "POST",
@@ -37727,6 +36741,7 @@ export default abstract class Client extends contract {
                                 | "open_id"
                                 | "people_corehr_id";
                             select_sign_url?: boolean;
+                            select_using_fields?: boolean;
                         };
                     },
                     options?: IRequestOptions
@@ -37762,6 +36777,17 @@ export default abstract class Client extends contract {
                                         effective_date?: string;
                                         template_id?: string;
                                         sign_url?: string;
+                                        using_fields?: Array<{
+                                            source: {
+                                                enum_name: string;
+                                                display?: Array<{
+                                                    lang: string;
+                                                    value: string;
+                                                }>;
+                                            };
+                                            apiname: string;
+                                            formula?: string;
+                                        }>;
                                     }>;
                                     batch_sign_url?: string;
                                 };
@@ -37933,6 +36959,7 @@ export default abstract class Client extends contract {
                                 | "open_id"
                                 | "people_corehr_id";
                             select_sign_url?: boolean;
+                            select_using_fields?: boolean;
                         };
                     },
                     options?: IRequestOptions
@@ -38017,6 +37044,17 @@ export default abstract class Client extends contract {
                                                         effective_date?: string;
                                                         template_id?: string;
                                                         sign_url?: string;
+                                                        using_fields?: Array<{
+                                                            source: {
+                                                                enum_name: string;
+                                                                display?: Array<{
+                                                                    lang: string;
+                                                                    value: string;
+                                                                }>;
+                                                            };
+                                                            apiname: string;
+                                                            formula?: string;
+                                                        }>;
                                                     }>;
                                                     page_token?: string;
                                                     has_more?: boolean;
@@ -38065,6 +37103,7 @@ export default abstract class Client extends contract {
                                 | "open_id"
                                 | "people_corehr_id";
                             select_sign_url?: boolean;
+                            select_using_fields?: boolean;
                         };
                     },
                     options?: IRequestOptions
@@ -38100,6 +37139,17 @@ export default abstract class Client extends contract {
                                         effective_date?: string;
                                         template_id?: string;
                                         sign_url?: string;
+                                        using_fields?: Array<{
+                                            source: {
+                                                enum_name: string;
+                                                display?: Array<{
+                                                    lang: string;
+                                                    value: string;
+                                                }>;
+                                            };
+                                            apiname: string;
+                                            formula?: string;
+                                        }>;
                                     }>;
                                     page_token?: string;
                                     has_more?: boolean;
@@ -38138,6 +37188,7 @@ export default abstract class Client extends contract {
                                 | "people_corehr_id";
                             template_ids?: string;
                             select_sign_url?: boolean;
+                            select_using_fields?: boolean;
                         };
                     },
                     options?: IRequestOptions
@@ -38222,6 +37273,17 @@ export default abstract class Client extends contract {
                                                         effective_date?: string;
                                                         template_id?: string;
                                                         sign_url?: string;
+                                                        using_fields?: Array<{
+                                                            source: {
+                                                                enum_name: string;
+                                                                display?: Array<{
+                                                                    lang: string;
+                                                                    value: string;
+                                                                }>;
+                                                            };
+                                                            apiname: string;
+                                                            formula?: string;
+                                                        }>;
                                                     }>;
                                                     page_token?: string;
                                                     has_more?: boolean;
@@ -38268,6 +37330,7 @@ export default abstract class Client extends contract {
                                 | "people_corehr_id";
                             template_ids?: string;
                             select_sign_url?: boolean;
+                            select_using_fields?: boolean;
                         };
                     },
                     options?: IRequestOptions
@@ -38303,6 +37366,17 @@ export default abstract class Client extends contract {
                                         effective_date?: string;
                                         template_id?: string;
                                         sign_url?: string;
+                                        using_fields?: Array<{
+                                            source: {
+                                                enum_name: string;
+                                                display?: Array<{
+                                                    lang: string;
+                                                    value: string;
+                                                }>;
+                                            };
+                                            apiname: string;
+                                            formula?: string;
+                                        }>;
                                     }>;
                                     page_token?: string;
                                     has_more?: boolean;
@@ -40108,7 +39182,7 @@ export default abstract class Client extends contract {
                                                     page_token?: string;
                                                     has_more?: boolean;
                                                     reject_export?: boolean;
-                                                    total_count?: string;
+                                                    total_count?: number;
                                                 };
                                             }
                                         )?.data || {};
@@ -40235,7 +39309,7 @@ export default abstract class Client extends contract {
                                     page_token?: string;
                                     has_more?: boolean;
                                     reject_export?: boolean;
-                                    total_count?: string;
+                                    total_count?: number;
                                 };
                             }
                         >({
@@ -40548,7 +39622,7 @@ export default abstract class Client extends contract {
                  *
                  * 根据流程 ID 查询组织架构调整记录
                  *
-                 * 用户通过『飞书人事-我的团队-组织架构』 发起一个组织架构调整会根据 审批流配置发起 一个或多个审批。  之后用户可通过流程的单据 ID， 查询到该审批进行的状态， 以及该流程中涉及到的 组织架构信息（包括部门变更、人员变更记录 ID、岗位变更记录 ID）。;如需查询具体变更详情可按需调用以下独立的接口：;;- 部门变更：[批量查询部门变更接口](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/approval_groups/open_query_position_change_list_by_ids);;- 岗位变更：[批量查询岗位调整内容](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/approval_groups/open_query_department_change_list_by_ids);;- 员工变更：[批量查询员工变更接口](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/approval_groups/open_query_job_change_list_by_ids)
+                 * 用户通过『飞书人事-我的团队-组织架构』 发起一个组织架构调整会根据 审批流配置发起 一个或多个审批。 之后用户可通过流程的单据 ID， 查询到该审批进行的状态， 以及该流程中涉及到的 组织架构信息（包括部门变更、人员变更记录 ID、岗位变更记录 ID）。;如需查询具体变更详情可按需调用以下独立的接口：;;- 部门变更：[批量查询部门变更接口](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/approval_groups/open_query_position_change_list_by_ids);;- 岗位变更：[批量查询岗位调整内容](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/approval_groups/open_query_department_change_list_by_ids);;- 员工变更：[批量查询员工变更接口](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/approval_groups/open_query_job_change_list_by_ids)
                  *
                  * - 用户使用该接口前需提前获取 组织架构调整流程信息 权限;- 延迟说明：数据库主从延迟2s以内，即：用户接收到流程状态变更消息后2s内调用此接口可能查询不到数据。
                  */
@@ -41048,6 +40122,7 @@ export default abstract class Client extends contract {
                                                 zh_cn?: string;
                                                 en_us?: string;
                                             }>;
+                                            job_requirement_id?: string;
                                         };
                                         employment_name?: {
                                             id?: string;
@@ -41842,6 +40917,10 @@ export default abstract class Client extends contract {
                             locale?: { enum_name: string };
                             time_zone_id?: string;
                             display_language_id?: string;
+                            custom_fields?: Array<{
+                                field_name: string;
+                                value: string;
+                            }>;
                             is_prefer_manual_encoding?: boolean;
                         };
                         params?: { client_token?: string };
@@ -42005,7 +41084,7 @@ export default abstract class Client extends contract {
                             country_region_id: string;
                             region_id: string;
                             city_id: string;
-                            distinct_id: string;
+                            distinct_id?: string;
                             address_line1?: string;
                             address_line2?: string;
                             address_line3?: string;
@@ -43382,7 +42461,7 @@ export default abstract class Client extends contract {
                  *
                  * 根据流程实例 id（process_id）获取单个流程详情（此功能不受数据权限范围控制）。比如流程状态、流程发起人、流程发起时间、流程摘要、流程里的所有待办、已办、抄送任务等。
                  *
-                 * 休假类型流程的“撤销”的实例状态，以及是否属于“更正流程”需要去休假的[批量查询员工请假记录](https://open.feishu.cn/document/server-docs/corehr-v1/leave/leave_request_history) 接口查询
+                 * 休假类型流程的“撤销”的实例状态，以及是否属于“更正流程”需要去休假的[批量查询员工请假记录](https://open.larkoffice.com/document/server-docs/corehr-v1/leave/leave_request_history) 接口查询
                  */
                 get: async (
                     payload?: {
@@ -45705,7 +44784,7 @@ export default abstract class Client extends contract {
                  *
                  * 获取流程表单数据
                  *
-                 * 根据流程实例 id（process_id）获取流程表单字段数据，包括表单里的业务字段和自定义字段。仅支持飞书人事、假勤相关业务流程。;;注：[旧版 API](https://open.feishu.cn/document/server-docs/corehr-v1/process-form_variable_data/get) 文档已移动到【历史版本】目录。
+                 * 根据流程实例 id（process_id）获取流程表单字段数据，包括表单里的业务字段和自定义字段。仅支持飞书人事、假勤相关业务流程。;;注：[旧版 API](https://open.larkoffice.com/document/server-docs/corehr-v1/process-form_variable_data/get) 文档已移动到【历史版本】目录。
                  *
                  * 此接口会返回表单配置的数据，包括下钻数据。BPM 业务会调用主数据接口获取对应信息并返回。但表单未配置的数据不会返回，即便后续配置也不会补充。
                  */
@@ -46222,6 +45301,8 @@ export default abstract class Client extends contract {
                  * 查询成本分摊
                  *
                  * 查询成本分摊
+                 *
+                 * 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
                  */
                 batchQuery: async (
                     payload?: {
@@ -46288,6 +45369,8 @@ export default abstract class Client extends contract {
                  * 更新成本分摊
                  *
                  * 更新成本分摊
+                 *
+                 * 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
                  */
                 updateVersion: async (
                     payload?: {
@@ -46347,6 +45430,8 @@ export default abstract class Client extends contract {
                  * 创建成本分摊
                  *
                  * 创建成本分摊
+                 *
+                 * 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
                  */
                 createVersion: async (
                     payload?: {
@@ -46409,6 +45494,8 @@ export default abstract class Client extends contract {
                  * 删除成本分摊
                  *
                  * 删除成本分摊
+                 *
+                 * 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
                  */
                 removeVersion: async (
                     payload?: {
@@ -46803,6 +45890,8 @@ export default abstract class Client extends contract {
                  * 添加默认成本中心
                  *
                  * 添加默认成本中心
+                 *
+                 * 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
                  */
                 createVersion: async (
                     payload?: {
@@ -46863,6 +45952,8 @@ export default abstract class Client extends contract {
                  * 查询默认成本中心
                  *
                  * 查询默认成本中心
+                 *
+                 * 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
                  */
                 batchQuery: async (
                     payload?: {
@@ -46934,6 +46025,8 @@ export default abstract class Client extends contract {
                  * 删除默认成本中心
                  *
                  * 删除默认成本中心
+                 *
+                 * 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
                  */
                 removeVersion: async (
                     payload?: {
@@ -46988,6 +46081,8 @@ export default abstract class Client extends contract {
                  * 更新默认成本中心
                  *
                  * 更新默认成本中心
+                 *
+                 * 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
                  */
                 updateVersion: async (
                     payload?: {
@@ -47233,6 +46328,13 @@ export default abstract class Client extends contract {
                                                             country_region_subdivision_ids?: Array<string>;
                                                             subregion_l3_ids?: Array<string>;
                                                         };
+                                                        template_source?: {
+                                                            enum_name: string;
+                                                            display?: Array<{
+                                                                lang: string;
+                                                                value: string;
+                                                            }>;
+                                                        };
                                                     }>;
                                                     page_token?: number;
                                                     count?: number;
@@ -47343,6 +46445,13 @@ export default abstract class Client extends contract {
                                             country_region_ids?: Array<string>;
                                             country_region_subdivision_ids?: Array<string>;
                                             subregion_l3_ids?: Array<string>;
+                                        };
+                                        template_source?: {
+                                            enum_name: string;
+                                            display?: Array<{
+                                                lang: string;
+                                                value: string;
+                                            }>;
                                         };
                                     }>;
                                     page_token?: number;
@@ -47511,6 +46620,7 @@ export default abstract class Client extends contract {
                                 target_allocation_expiration_time?: string;
                                 target_default_cost_center?: string;
                                 target_is_default_cost_center_inherited?: boolean;
+                                job_requirement_id?: string;
                             };
                             transfer_key?: string;
                             initiator_id?: string;
@@ -48044,6 +47154,7 @@ export default abstract class Client extends contract {
                                             zh_cn?: string;
                                             en_us?: string;
                                         }>;
+                                        job_requirement_id?: string;
                                     };
                                     is_adjust_salary?: boolean;
                                     custom_fields?: Array<{
@@ -48703,6 +47814,7 @@ export default abstract class Client extends contract {
                                                                 zh_cn?: string;
                                                                 en_us?: string;
                                                             }>;
+                                                            job_requirement_id?: string;
                                                         };
                                                         is_adjust_salary?: boolean;
                                                         custom_fields?: Array<{
@@ -49326,6 +48438,7 @@ export default abstract class Client extends contract {
                                                 zh_cn?: string;
                                                 en_us?: string;
                                             }>;
+                                            job_requirement_id?: string;
                                         };
                                         is_adjust_salary?: boolean;
                                         custom_fields?: Array<{
@@ -50292,6 +49405,9 @@ export default abstract class Client extends contract {
                                         phone_number?: string;
                                     };
                                     user_geo?: string;
+                                    digital_worker_brand?: "dot" | "doubao_tag";
+                                    digital_worker_identity_id?: string;
+                                    digital_worker_geo?: string;
                                     custom_fields?: Array<{
                                         field_name: string;
                                         value?: string;
@@ -51880,7 +50996,14 @@ export default abstract class Client extends contract {
                                                 tax_relief_3?: string;
                                                 tax_relief_4?: string;
                                                 tax_relief_5?: string;
+                                                custom_fields?: Array<{
+                                                    field_name: string;
+                                                    value: string;
+                                                }>;
+                                                accumulated_skbbk?: string;
+                                                wk_id?: string;
                                             };
+                                            city_of_birth_text?: string;
                                         };
                                         custom_fields?: Array<{
                                             custom_api_name: string;
@@ -52045,6 +51168,8 @@ export default abstract class Client extends contract {
                                         is_direct_leader?: boolean;
                                         is_dotted_leader?: boolean;
                                         company_talent_pool_ids?: Array<string>;
+                                        whether_returnee?: boolean;
+                                        whether_to_pay_social_security_elsewhere?: boolean;
                                     }>;
                                 };
                             }
@@ -53536,7 +52661,14 @@ export default abstract class Client extends contract {
                                                                 tax_relief_3?: string;
                                                                 tax_relief_4?: string;
                                                                 tax_relief_5?: string;
+                                                                custom_fields?: Array<{
+                                                                    field_name: string;
+                                                                    value: string;
+                                                                }>;
+                                                                accumulated_skbbk?: string;
+                                                                wk_id?: string;
                                                             };
+                                                            city_of_birth_text?: string;
                                                         };
                                                         custom_fields?: Array<{
                                                             custom_api_name: string;
@@ -53701,6 +52833,8 @@ export default abstract class Client extends contract {
                                                         is_direct_leader?: boolean;
                                                         is_dotted_leader?: boolean;
                                                         company_talent_pool_ids?: Array<string>;
+                                                        whether_returnee?: boolean;
+                                                        whether_to_pay_social_security_elsewhere?: boolean;
                                                     }>;
                                                     page_token?: string;
                                                     has_more?: boolean;
@@ -55155,7 +54289,14 @@ export default abstract class Client extends contract {
                                                 tax_relief_3?: string;
                                                 tax_relief_4?: string;
                                                 tax_relief_5?: string;
+                                                custom_fields?: Array<{
+                                                    field_name: string;
+                                                    value: string;
+                                                }>;
+                                                accumulated_skbbk?: string;
+                                                wk_id?: string;
                                             };
+                                            city_of_birth_text?: string;
                                         };
                                         custom_fields?: Array<{
                                             custom_api_name: string;
@@ -55320,6 +54461,8 @@ export default abstract class Client extends contract {
                                         is_direct_leader?: boolean;
                                         is_dotted_leader?: boolean;
                                         company_talent_pool_ids?: Array<string>;
+                                        whether_returnee?: boolean;
+                                        whether_to_pay_social_security_elsewhere?: boolean;
                                     }>;
                                     page_token?: string;
                                     has_more?: boolean;
@@ -56481,7 +55624,14 @@ export default abstract class Client extends contract {
                                 tax_relief_3?: string;
                                 tax_relief_4?: string;
                                 tax_relief_5?: string;
+                                custom_fields?: Array<{
+                                    field_name: string;
+                                    value: string;
+                                }>;
+                                accumulated_skbbk?: string;
+                                wk_id?: string;
                             };
+                            city_of_birth_text?: string;
                         };
                         params?: {
                             client_token?: string;
@@ -57638,7 +56788,14 @@ export default abstract class Client extends contract {
                                             tax_relief_3?: string;
                                             tax_relief_4?: string;
                                             tax_relief_5?: string;
+                                            custom_fields?: Array<{
+                                                field_name: string;
+                                                value: string;
+                                            }>;
+                                            accumulated_skbbk?: string;
+                                            wk_id?: string;
                                         };
+                                        city_of_birth_text?: string;
                                     };
                                 };
                             }
@@ -57667,6 +56824,8 @@ export default abstract class Client extends contract {
                  * 创建个人信息
                  *
                  * 创建员工的个人信息，包括姓名、个人电话、邮箱、联系地址、政治面貌、户口信息等
+                 *
+                 * - 该接口已不再维护，推荐使用[添加人员](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/create);;- 非必填字段，不传时默认为空
                  */
                 create: async (
                     payload?: {
@@ -58188,7 +57347,14 @@ export default abstract class Client extends contract {
                                 tax_relief_3?: string;
                                 tax_relief_4?: string;
                                 tax_relief_5?: string;
+                                custom_fields?: Array<{
+                                    field_name: string;
+                                    value: string;
+                                }>;
+                                accumulated_skbbk?: string;
+                                wk_id?: string;
                             };
+                            city_of_birth_text?: string;
                         };
                         params?: { client_token?: string };
                     },
@@ -59342,7 +58508,14 @@ export default abstract class Client extends contract {
                                             tax_relief_3?: string;
                                             tax_relief_4?: string;
                                             tax_relief_5?: string;
+                                            custom_fields?: Array<{
+                                                field_name: string;
+                                                value: string;
+                                            }>;
+                                            accumulated_skbbk?: string;
+                                            wk_id?: string;
                                         };
+                                        city_of_birth_text?: string;
                                     };
                                 };
                             }
@@ -59544,6 +58717,874 @@ export default abstract class Client extends contract {
                                 path
                             ),
                             method: "GET",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+            },
+            /**
+             * onboarding_flow
+             */
+            onboardingFlow: {
+                listWithIterator: async (
+                    payload?: {
+                        params?: { page_token?: string; page_size?: number };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    const sendRequest = async (innerPayload: {
+                        headers: any;
+                        params: any;
+                        data: any;
+                    }) => {
+                        const res = await this.httpInstance
+                            .request<any, any>({
+                                url: fillApiPath(
+                                    `${this.domain}/open-apis/corehr/v2/onboarding_flows`,
+                                    path
+                                ),
+                                method: "GET",
+                                headers: pickBy(innerPayload.headers, identity),
+                                params: pickBy(innerPayload.params, identity),
+                                data,
+                                paramsSerializer: (params) =>
+                                    stringify(params, {
+                                        arrayFormat: "repeat",
+                                    }),
+                            })
+                            .catch((e) => {
+                                this.logger.error(formatErrors(e));
+                            });
+                        return res;
+                    };
+
+                    const Iterable = {
+                        async *[Symbol.asyncIterator]() {
+                            let hasMore = true;
+                            let pageToken;
+
+                            while (hasMore) {
+                                try {
+                                    const res = await sendRequest({
+                                        headers,
+                                        params: {
+                                            ...params,
+                                            page_token: pageToken,
+                                        },
+                                        data,
+                                    });
+
+                                    const {
+                                        // @ts-ignore
+                                        has_more,
+                                        // @ts-ignore
+                                        page_token,
+                                        // @ts-ignore
+                                        next_page_token,
+                                        ...rest
+                                    } =
+                                        (
+                                            res as {
+                                                code?: number;
+                                                msg?: string;
+                                                data?: {
+                                                    flow_list?: Array<{
+                                                        id?: string;
+                                                        name?: {
+                                                            zh_cn?: string;
+                                                            en_us?: string;
+                                                        };
+                                                    }>;
+                                                };
+                                            }
+                                        )?.data || {};
+
+                                    yield rest;
+
+                                    hasMore = Boolean(has_more);
+                                    pageToken = page_token || next_page_token;
+                                } catch (e) {
+                                    yield null;
+                                    break;
+                                }
+                            }
+                        },
+                    };
+
+                    return Iterable;
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=corehr&resource=onboarding_flow&apiName=list&version=v2 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=corehr&resource=onboarding_flow&version=v2 document }
+                 *
+                 * 获取入职流程列表
+                 *
+                 * 入职系统配置好流程后，通过此接口获取所有流程列表
+                 */
+                list: async (
+                    payload?: {
+                        params?: { page_token?: string; page_size?: number };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    flow_list?: Array<{
+                                        id?: string;
+                                        name?: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
+                                    }>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/corehr/v2/onboarding_flows`,
+                                path
+                            ),
+                            method: "GET",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+            },
+            /**
+             * severance_pay
+             */
+            severancePay: {
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=corehr&resource=severance_pay&apiName=revoke&version=v2 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=revoke&project=corehr&resource=severance_pay&version=v2 document }
+                 *
+                 * 撤销被动解除补偿金业务单
+                 *
+                 * 撤销指定的被动解除补偿金业务单，将单据状态更新为已撤销（`withdrawn`）。每次调用处理一张单据。
+                 */
+                revoke: async (
+                    payload?: {
+                        data: {
+                            severance_pay_id: string;
+                            operator_id?: string;
+                            withdrawn_reason?: string;
+                        };
+                        params?: {
+                            user_id_type?:
+                                | "user_id"
+                                | "user_key"
+                                | "union_id"
+                                | "open_id"
+                                | "people_corehr_id";
+                        };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            { code?: number; msg?: string; data?: {} }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/corehr/v2/severance_pays/revoke`,
+                                path
+                            ),
+                            method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=corehr&resource=severance_pay&apiName=edit&version=v2 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=edit&project=corehr&resource=severance_pay&version=v2 document }
+                 *
+                 * 编辑被动解除补偿金信息
+                 *
+                 * 该接口用于编辑已创建的被动解除补偿金记录。调用方需要传入补偿金记录 ID 和待更新字段列表，字段名使用补偿金对象字段 APIName。
+                 */
+                edit: async (
+                    payload?: {
+                        data: {
+                            severance_pay_id: string;
+                            operator_id?: string;
+                            update_data: Array<{
+                                field_name: string;
+                                value: string;
+                            }>;
+                        };
+                        params?: {
+                            user_id_type?:
+                                | "user_id"
+                                | "union_id"
+                                | "open_id"
+                                | "people_corehr_id";
+                        };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    data: Array<{
+                                        field_name: string;
+                                        value: string;
+                                    }>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/corehr/v2/severance_pays/edit`,
+                                path
+                            ),
+                            method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                queryWithIterator: async (
+                    payload?: {
+                        data?: {
+                            employment_ids?: Array<string>;
+                            severance_pay_ids?: Array<string>;
+                            statuses?: Array<
+                                | "approving"
+                                | "approved"
+                                | "rejected"
+                                | "withdrawn"
+                            >;
+                            calculate_statuses?: Array<
+                                | "invalid"
+                                | "success"
+                                | "in_progress"
+                                | "anti_begin"
+                                | "interrupted"
+                            >;
+                            apply_initiating_time_start?: string;
+                            apply_initiating_time_end?: string;
+                            offboarding_date_start?: string;
+                            offboarding_date_end?: string;
+                            select_fields?: Array<string>;
+                        };
+                        params: {
+                            page_size: number;
+                            page_token?: string;
+                            user_id_type?:
+                                | "user_id"
+                                | "union_id"
+                                | "open_id"
+                                | "people_corehr_id";
+                            department_id_type?:
+                                | "open_department_id"
+                                | "department_id"
+                                | "people_corehr_department_id";
+                        };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    const sendRequest = async (innerPayload: {
+                        headers: any;
+                        params: any;
+                        data: any;
+                    }) => {
+                        const res = await this.httpInstance
+                            .request<any, any>({
+                                url: fillApiPath(
+                                    `${this.domain}/open-apis/corehr/v2/severance_pays/query`,
+                                    path
+                                ),
+                                method: "POST",
+                                headers: pickBy(innerPayload.headers, identity),
+                                params: pickBy(innerPayload.params, identity),
+                                data,
+                                paramsSerializer: (params) =>
+                                    stringify(params, {
+                                        arrayFormat: "repeat",
+                                    }),
+                            })
+                            .catch((e) => {
+                                this.logger.error(formatErrors(e));
+                            });
+                        return res;
+                    };
+
+                    const Iterable = {
+                        async *[Symbol.asyncIterator]() {
+                            let hasMore = true;
+                            let pageToken;
+
+                            while (hasMore) {
+                                try {
+                                    const res = await sendRequest({
+                                        headers,
+                                        params: {
+                                            ...params,
+                                            page_token: pageToken,
+                                        },
+                                        data,
+                                    });
+
+                                    const {
+                                        // @ts-ignore
+                                        has_more,
+                                        // @ts-ignore
+                                        page_token,
+                                        // @ts-ignore
+                                        next_page_token,
+                                        ...rest
+                                    } =
+                                        (
+                                            res as {
+                                                code?: number;
+                                                msg?: string;
+                                                data?: {
+                                                    items?: Array<{
+                                                        severance_pay_id?: string;
+                                                        offboarding_id?: string;
+                                                        employment_id?: string;
+                                                        status?: {
+                                                            enum_name: string;
+                                                            display?: Array<{
+                                                                lang: string;
+                                                                value: string;
+                                                            }>;
+                                                        };
+                                                        calculate_status?: {
+                                                            enum_name: string;
+                                                            display?: Array<{
+                                                                lang: string;
+                                                                value: string;
+                                                            }>;
+                                                        };
+                                                        offboarding_date?: string;
+                                                        severance_pay_info?: {
+                                                            severance_pay_type?: {
+                                                                enum_name: string;
+                                                                display?: Array<{
+                                                                    lang: string;
+                                                                    value: string;
+                                                                }>;
+                                                            };
+                                                            standard_severance_pay_amount?: string;
+                                                            exceeding_severance_pay_amount?: string;
+                                                            currency?: string;
+                                                            reason_explanation?: string;
+                                                            standard_compensation_start_month?: string;
+                                                            standard_compensation_end_month?: string;
+                                                            standard_compensation_base?: string;
+                                                            standard_compensation_coefficient?: string;
+                                                            actual_standard_amount?: string;
+                                                            other_compensation_start_month?: string;
+                                                            other_compensation_end_month?: string;
+                                                            other_compensation_base?: string;
+                                                            other_compensation_coefficient?: string;
+                                                            other_compensation_amount?: string;
+                                                            actual_notice_payment_amount?: string;
+                                                            exceeding_base_start_month?: string;
+                                                            exceeding_base_end_month?: string;
+                                                            exceeding_compensation_base?: string;
+                                                            exceeding_compensation_coefficient?: string;
+                                                            actual_excess_amount?: string;
+                                                            other_floating_base_start_month?: string;
+                                                            other_floating_base_end_month?: string;
+                                                            other_floating_base?: string;
+                                                            other_floating_coefficient?: string;
+                                                            other_floating_amount?: string;
+                                                            actual_other_floating_amount?: string;
+                                                            expect_severance_pay_amount?: string;
+                                                            severance_pay_amount?: string;
+                                                            severance_pay_upper_limit?: string;
+                                                            severance_pay_calculate_explanation?: string;
+                                                            standard_compensation_unit?: {
+                                                                enum_name: string;
+                                                                display?: Array<{
+                                                                    lang: string;
+                                                                    value: string;
+                                                                }>;
+                                                            };
+                                                            other_compensation_unit?: {
+                                                                enum_name: string;
+                                                                display?: Array<{
+                                                                    lang: string;
+                                                                    value: string;
+                                                                }>;
+                                                            };
+                                                            exceeding_compensation_unit?: {
+                                                                enum_name: string;
+                                                                display?: Array<{
+                                                                    lang: string;
+                                                                    value: string;
+                                                                }>;
+                                                            };
+                                                            other_floating_unit?: {
+                                                                enum_name: string;
+                                                                display?: Array<{
+                                                                    lang: string;
+                                                                    value: string;
+                                                                }>;
+                                                            };
+                                                        };
+                                                        apply_initiating_time?: string;
+                                                        process_id?: string;
+                                                        reason?: {
+                                                            enum_name: string;
+                                                            display?: Array<{
+                                                                lang: string;
+                                                                value: string;
+                                                            }>;
+                                                        };
+                                                        reason_explanation?: string;
+                                                        initiator_id?: string;
+                                                        apply_finish_time?: string;
+                                                        sign_type?: {
+                                                            enum_name: string;
+                                                            display?: Array<{
+                                                                lang: string;
+                                                                value: string;
+                                                            }>;
+                                                        };
+                                                        social_insurance_end_date?: string;
+                                                        provident_fund_end_date?: string;
+                                                        evaluation_result?: {
+                                                            enum_name: string;
+                                                            display?: Array<{
+                                                                lang: string;
+                                                                value: string;
+                                                            }>;
+                                                        };
+                                                        withdrawn_reason?: string;
+                                                        followers?: Array<string>;
+                                                        created_time?: string;
+                                                        updated_time?: string;
+                                                        custom_fields?: Array<{
+                                                            custom_api_name: string;
+                                                            name?: {
+                                                                zh_cn?: string;
+                                                                en_us?: string;
+                                                            };
+                                                            type?: number;
+                                                            value: string;
+                                                        }>;
+                                                        signature_file_ids?: Array<string>;
+                                                        reason_chain?: Array<string>;
+                                                    }>;
+                                                    page_token?: string;
+                                                    has_more?: boolean;
+                                                    total?: string;
+                                                };
+                                            }
+                                        )?.data || {};
+
+                                    yield rest;
+
+                                    hasMore = Boolean(has_more);
+                                    pageToken = page_token || next_page_token;
+                                } catch (e) {
+                                    yield null;
+                                    break;
+                                }
+                            }
+                        },
+                    };
+
+                    return Iterable;
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=corehr&resource=severance_pay&apiName=query&version=v2 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=query&project=corehr&resource=severance_pay&version=v2 document }
+                 *
+                 * 搜索被动解除补偿金信息
+                 *
+                 * 该接口用于按员工、补偿金记录 ID、状态、测算状态、时间范围和返回字段搜索被动解除补偿金记录。
+                 */
+                query: async (
+                    payload?: {
+                        data?: {
+                            employment_ids?: Array<string>;
+                            severance_pay_ids?: Array<string>;
+                            statuses?: Array<
+                                | "approving"
+                                | "approved"
+                                | "rejected"
+                                | "withdrawn"
+                            >;
+                            calculate_statuses?: Array<
+                                | "invalid"
+                                | "success"
+                                | "in_progress"
+                                | "anti_begin"
+                                | "interrupted"
+                            >;
+                            apply_initiating_time_start?: string;
+                            apply_initiating_time_end?: string;
+                            offboarding_date_start?: string;
+                            offboarding_date_end?: string;
+                            select_fields?: Array<string>;
+                        };
+                        params: {
+                            page_size: number;
+                            page_token?: string;
+                            user_id_type?:
+                                | "user_id"
+                                | "union_id"
+                                | "open_id"
+                                | "people_corehr_id";
+                            department_id_type?:
+                                | "open_department_id"
+                                | "department_id"
+                                | "people_corehr_department_id";
+                        };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    items?: Array<{
+                                        severance_pay_id?: string;
+                                        offboarding_id?: string;
+                                        employment_id?: string;
+                                        status?: {
+                                            enum_name: string;
+                                            display?: Array<{
+                                                lang: string;
+                                                value: string;
+                                            }>;
+                                        };
+                                        calculate_status?: {
+                                            enum_name: string;
+                                            display?: Array<{
+                                                lang: string;
+                                                value: string;
+                                            }>;
+                                        };
+                                        offboarding_date?: string;
+                                        severance_pay_info?: {
+                                            severance_pay_type?: {
+                                                enum_name: string;
+                                                display?: Array<{
+                                                    lang: string;
+                                                    value: string;
+                                                }>;
+                                            };
+                                            standard_severance_pay_amount?: string;
+                                            exceeding_severance_pay_amount?: string;
+                                            currency?: string;
+                                            reason_explanation?: string;
+                                            standard_compensation_start_month?: string;
+                                            standard_compensation_end_month?: string;
+                                            standard_compensation_base?: string;
+                                            standard_compensation_coefficient?: string;
+                                            actual_standard_amount?: string;
+                                            other_compensation_start_month?: string;
+                                            other_compensation_end_month?: string;
+                                            other_compensation_base?: string;
+                                            other_compensation_coefficient?: string;
+                                            other_compensation_amount?: string;
+                                            actual_notice_payment_amount?: string;
+                                            exceeding_base_start_month?: string;
+                                            exceeding_base_end_month?: string;
+                                            exceeding_compensation_base?: string;
+                                            exceeding_compensation_coefficient?: string;
+                                            actual_excess_amount?: string;
+                                            other_floating_base_start_month?: string;
+                                            other_floating_base_end_month?: string;
+                                            other_floating_base?: string;
+                                            other_floating_coefficient?: string;
+                                            other_floating_amount?: string;
+                                            actual_other_floating_amount?: string;
+                                            expect_severance_pay_amount?: string;
+                                            severance_pay_amount?: string;
+                                            severance_pay_upper_limit?: string;
+                                            severance_pay_calculate_explanation?: string;
+                                            standard_compensation_unit?: {
+                                                enum_name: string;
+                                                display?: Array<{
+                                                    lang: string;
+                                                    value: string;
+                                                }>;
+                                            };
+                                            other_compensation_unit?: {
+                                                enum_name: string;
+                                                display?: Array<{
+                                                    lang: string;
+                                                    value: string;
+                                                }>;
+                                            };
+                                            exceeding_compensation_unit?: {
+                                                enum_name: string;
+                                                display?: Array<{
+                                                    lang: string;
+                                                    value: string;
+                                                }>;
+                                            };
+                                            other_floating_unit?: {
+                                                enum_name: string;
+                                                display?: Array<{
+                                                    lang: string;
+                                                    value: string;
+                                                }>;
+                                            };
+                                        };
+                                        apply_initiating_time?: string;
+                                        process_id?: string;
+                                        reason?: {
+                                            enum_name: string;
+                                            display?: Array<{
+                                                lang: string;
+                                                value: string;
+                                            }>;
+                                        };
+                                        reason_explanation?: string;
+                                        initiator_id?: string;
+                                        apply_finish_time?: string;
+                                        sign_type?: {
+                                            enum_name: string;
+                                            display?: Array<{
+                                                lang: string;
+                                                value: string;
+                                            }>;
+                                        };
+                                        social_insurance_end_date?: string;
+                                        provident_fund_end_date?: string;
+                                        evaluation_result?: {
+                                            enum_name: string;
+                                            display?: Array<{
+                                                lang: string;
+                                                value: string;
+                                            }>;
+                                        };
+                                        withdrawn_reason?: string;
+                                        followers?: Array<string>;
+                                        created_time?: string;
+                                        updated_time?: string;
+                                        custom_fields?: Array<{
+                                            custom_api_name: string;
+                                            name?: {
+                                                zh_cn?: string;
+                                                en_us?: string;
+                                            };
+                                            type?: number;
+                                            value: string;
+                                        }>;
+                                        signature_file_ids?: Array<string>;
+                                        reason_chain?: Array<string>;
+                                    }>;
+                                    page_token?: string;
+                                    has_more?: boolean;
+                                    total?: string;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/corehr/v2/severance_pays/query`,
+                                path
+                            ),
+                            method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=corehr&resource=severance_pay&apiName=submit&version=v2 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=submit&project=corehr&resource=severance_pay&version=v2 document }
+                 *
+                 * 发起被动解除补偿金流程
+                 *
+                 * 该接口用于为指定员工发起被动解除补偿金流程，并返回补偿金记录 ID、流程实例 ID 和当前状态。
+                 */
+                submit: async (
+                    payload?: {
+                        data: {
+                            employment_id: string;
+                            offboarding_date?: string;
+                            offboarding_reason_unique_identifier?: string;
+                            initiator_id?: string;
+                            severance_pay_info?: {
+                                severance_pay_type?: {
+                                    enum_name: string;
+                                    display?: Array<{
+                                        lang: string;
+                                        value: string;
+                                    }>;
+                                };
+                                standard_severance_pay_amount?: string;
+                                exceeding_severance_pay_amount?: string;
+                                currency?: string;
+                                reason_explanation?: string;
+                                standard_compensation_start_month?: string;
+                                standard_compensation_end_month?: string;
+                                standard_compensation_base?: string;
+                                standard_compensation_coefficient?: string;
+                                actual_standard_amount?: string;
+                                other_compensation_start_month?: string;
+                                other_compensation_end_month?: string;
+                                other_compensation_base?: string;
+                                other_compensation_coefficient?: string;
+                                other_compensation_amount?: string;
+                                actual_notice_payment_amount?: string;
+                                exceeding_base_start_month?: string;
+                                exceeding_base_end_month?: string;
+                                exceeding_compensation_base?: string;
+                                exceeding_compensation_coefficient?: string;
+                                actual_excess_amount?: string;
+                                other_floating_base_start_month?: string;
+                                other_floating_base_end_month?: string;
+                                other_floating_base?: string;
+                                other_floating_coefficient?: string;
+                                other_floating_amount?: string;
+                                actual_other_floating_amount?: string;
+                                expect_severance_pay_amount?: string;
+                                severance_pay_amount?: string;
+                                severance_pay_upper_limit?: string;
+                                severance_pay_calculate_explanation?: string;
+                                standard_compensation_unit?: {
+                                    enum_name: string;
+                                    display?: Array<{
+                                        lang: string;
+                                        value: string;
+                                    }>;
+                                };
+                                other_compensation_unit?: {
+                                    enum_name: string;
+                                    display?: Array<{
+                                        lang: string;
+                                        value: string;
+                                    }>;
+                                };
+                                exceeding_compensation_unit?: {
+                                    enum_name: string;
+                                    display?: Array<{
+                                        lang: string;
+                                        value: string;
+                                    }>;
+                                };
+                                other_floating_unit?: {
+                                    enum_name: string;
+                                    display?: Array<{
+                                        lang: string;
+                                        value: string;
+                                    }>;
+                                };
+                            };
+                            custom_fields?: Array<{
+                                field_name: string;
+                                value: string;
+                            }>;
+                        };
+                        params?: {
+                            user_id_type?:
+                                | "user_id"
+                                | "union_id"
+                                | "open_id"
+                                | "people_admin_id"
+                                | "people_corehr_id";
+                            department_id_type?:
+                                | "open_department_id"
+                                | "department_id"
+                                | "people_corehr_department_id";
+                        };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    severance_pay_id?: string;
+                                    employment_id?: string;
+                                    status?: {
+                                        enum_name: string;
+                                        display?: Array<{
+                                            lang: string;
+                                            value: string;
+                                        }>;
+                                    };
+                                    process_id?: string;
+                                    created_time?: string;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/corehr/v2/severance_pays/submit`,
+                                path
+                            ),
+                            method: "POST",
                             data,
                             params,
                             headers,

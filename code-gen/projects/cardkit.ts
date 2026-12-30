@@ -325,7 +325,7 @@ export default abstract class Client extends calendar {
                  *
                  * 对卡片中的普通文本元素（tag 为 plain_text 的元素）或富文本组件（tag 为 markdown 的组件）传入全量文本内容，以实现“打字机”式的文字输出效果。
                  *
-                 * ## 输出效果说明;;若旧文本为传入的新文本的前缀子串，新增文本将在旧文本末尾继续以打字机效果输出；若新旧文本前缀不同，全量文本将直接上屏输出，无打字机效果。参考[流式更新卡片](https://open.feishu.cn/document/uAjLw4CM/ukzMukzMukzM/feishu-cards/streaming-updates-openapi-overview)，了解流式更新文本的效果和完整流程。;;## 使用限制;;- 调用该接口时，不支持将卡片设置为独享卡片模式。即不支持将卡片 JSON 数据中的 `update_multi` 属性设置为 `false`。;- 对于搭建工具中的卡片，仅支持对富文本组件中的内容进行流式更新，不支持对普通文本元素进行文本流式更新。;- 调用该接口的应用身份（tenant_access_token）需与创建目标卡片实体的应用身份一致。;;## 前提条件;;调用该接口时，需确保已开启卡片的流式更新模式：;- 在卡片 JSON 中，将 `streaming_mode` 设为 `true`;- 或在卡片搭建工具中，在设置中开启流式更新模式：;;     ![image.png](//sf3-cn.feishucdn.com/obj/open-platform-opendoc/6051c2a7d1df743858d11d2ae89d96a2_pTDWhbUysD.png?maxWidth=400)
+                 * ## 输出效果说明;;若旧文本为传入的新文本的前缀子串，新增文本将在旧文本末尾继续以打字机效果输出；若新旧文本前缀不同，全量文本将直接上屏输出，无打字机效果。参考[流式更新卡片](https://open.feishu.cn/document/uAjLw4CM/ukzMukzMukzM/feishu-cards/streaming-updates-openapi-overview)，了解流式更新文本的效果和完整流程。;;## 使用限制;;- 调用该接口时，不支持将卡片设置为独享卡片模式。即不支持将卡片 JSON 数据中的 `update_multi` 属性设置为 `false`。;- 对于搭建工具中的卡片，仅支持对富文本组件中的内容进行流式更新，不支持对普通文本元素进行文本流式更新。;- 调用该接口的应用身份（tenant_access_token）需与创建目标卡片实体的应用身份一致。;;## 前提条件;;调用该接口时，需确保已开启卡片的流式更新模式：;- 在卡片 JSON 中，将 `streaming_mode` 设为 `true`;- 或在卡片搭建工具中，在设置中开启流式更新模式：;; ![image.png](//sf3-cn.feishucdn.com/obj/open-platform-opendoc/6051c2a7d1df743858d11d2ae89d96a2_pTDWhbUysD.png?maxWidth=400)
                  */
                 content: async (
                     payload?: {

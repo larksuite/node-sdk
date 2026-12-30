@@ -2191,6 +2191,7 @@ export default abstract class Client extends llpp {
                                         | "USER_PRIMARY"
                                         | "USER_ALIAS"
                                         | "PUBLIC_MAILBOX_ALIAS";
+                                    is_selectable_in_lark_mail_client?: boolean;
                                 }>;
                             };
                         }
@@ -2275,6 +2276,7 @@ export default abstract class Client extends llpp {
                                 start_time?: string;
                                 end_time?: string;
                             };
+                            include_app_link?: boolean;
                         };
                     };
                     params?: { page_size?: number; page_token?: string };
@@ -2351,6 +2353,7 @@ export default abstract class Client extends llpp {
                                                             mail_address: string;
                                                             name?: string;
                                                         };
+                                                        app_link?: string;
                                                     };
                                                 }>;
                                                 total?: number;
@@ -2402,6 +2405,7 @@ export default abstract class Client extends llpp {
                                 start_time?: string;
                                 end_time?: string;
                             };
+                            include_app_link?: boolean;
                         };
                     };
                     params?: { page_size?: number; page_token?: string };
@@ -2431,6 +2435,7 @@ export default abstract class Client extends llpp {
                                             mail_address: string;
                                             name?: string;
                                         };
+                                        app_link?: string;
                                     };
                                 }>;
                                 total?: number;
@@ -3482,6 +3487,7 @@ export default abstract class Client extends llpp {
                         }>;
                         dedupe_key?: string;
                         head_from?: { name?: string };
+                        headers?: { message_id?: string };
                     };
                     path: { user_mailbox_id: string };
                 },
@@ -3741,6 +3747,7 @@ export default abstract class Client extends llpp {
                 payload?: {
                     params?: {
                         format?: "full" | "plain_text_full" | "metadata";
+                        include_applink?: boolean;
                     };
                     path: { user_mailbox_id: string; message_id: string };
                 },
@@ -3824,6 +3831,7 @@ export default abstract class Client extends llpp {
                                     };
                                     references?: string;
                                     body_calendar?: string;
+                                    applink?: string;
                                 };
                             };
                         }
@@ -3952,6 +3960,7 @@ export default abstract class Client extends llpp {
                                         };
                                         references?: string;
                                         body_calendar?: string;
+                                        applink?: string;
                                     };
                                 }>;
                             };
@@ -3989,6 +3998,7 @@ export default abstract class Client extends llpp {
                     data?: {
                         format?: "full" | "plain_text_full" | "metadata";
                         message_ids?: Array<string>;
+                        include_applink?: boolean;
                     };
                     path: { user_mailbox_id: string };
                 },
@@ -4074,6 +4084,7 @@ export default abstract class Client extends llpp {
                                     };
                                     references?: string;
                                     body_calendar?: string;
+                                    applink?: string;
                                 }>;
                             };
                         }
@@ -4657,6 +4668,7 @@ export default abstract class Client extends llpp {
                                         };
                                         references?: string;
                                         body_calendar?: string;
+                                        applink?: string;
                                     }>;
                                 };
                             };
@@ -5033,6 +5045,7 @@ export default abstract class Client extends llpp {
                                                 }>;
                                                 page_token?: string;
                                                 has_more?: boolean;
+                                                hint?: string;
                                             };
                                         }
                                     )?.data || {};
@@ -5092,6 +5105,7 @@ export default abstract class Client extends llpp {
                                 }>;
                                 page_token?: string;
                                 has_more?: boolean;
+                                hint?: string;
                             };
                         }
                     >({
@@ -5720,6 +5734,7 @@ export default abstract class Client extends llpp {
                                         };
                                         references?: string;
                                         body_calendar?: string;
+                                        applink?: string;
                                     };
                                 };
                             };
@@ -5839,6 +5854,7 @@ export default abstract class Client extends llpp {
                                         };
                                         references?: string;
                                         body_calendar?: string;
+                                        applink?: string;
                                     };
                                 };
                                 reference?: string;
@@ -5959,6 +5975,7 @@ export default abstract class Client extends llpp {
                                         };
                                         references?: string;
                                         body_calendar?: string;
+                                        applink?: string;
                                     };
                                 };
                                 reference?: string;
@@ -6302,6 +6319,7 @@ export default abstract class Client extends llpp {
                                         | "USER_ALIAS"
                                         | "PUBLIC_MAILBOX_ALIAS";
                                     name?: string;
+                                    is_selectable_in_lark_mail_client?: boolean;
                                 }>;
                             };
                         }
@@ -6381,6 +6399,189 @@ export default abstract class Client extends llpp {
                     >({
                         url: fillApiPath(
                             `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/signatures`,
+                            path
+                        ),
+                        method: "GET",
+                        data,
+                        params,
+                        headers,
+                        paramsSerializer: (params) =>
+                            stringify(params, { arrayFormat: "repeat" }),
+                    })
+                    .catch((e) => {
+                        this.logger.error(formatErrors(e));
+                        throw e;
+                    });
+            },
+            /**
+             * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.setting&apiName=get_auto_reply&version=v1 click to debug }
+             *
+             * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get_auto_reply&project=mail&resource=user_mailbox.setting&version=v1 document }
+             *
+             * 获取自动回复
+             *
+             * 获取指定用户邮箱的自动回复设置及回复内容。
+             */
+            getAutoReply: async (
+                payload?: {
+                    path: { user_mailbox_id: string };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                return this.httpInstance
+                    .request<
+                        any,
+                        {
+                            code?: number;
+                            msg?: string;
+                            data?: {
+                                enabled?: boolean;
+                                content_html?: string;
+                                content_summary?: string;
+                                start_time?: string;
+                                end_time?: string;
+                                time_zone?: string;
+                                only_send_to_tenant?: boolean;
+                                last_updated_time?: string;
+                                images?: Array<{
+                                    image_name?: string;
+                                    file_key?: string;
+                                    cid?: string;
+                                    file_size?: string;
+                                }>;
+                            };
+                        }
+                    >({
+                        url: fillApiPath(
+                            `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply`,
+                            path
+                        ),
+                        method: "GET",
+                        data,
+                        params,
+                        headers,
+                        paramsSerializer: (params) =>
+                            stringify(params, { arrayFormat: "repeat" }),
+                    })
+                    .catch((e) => {
+                        this.logger.error(formatErrors(e));
+                        throw e;
+                    });
+            },
+            /**
+             * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.setting&apiName=update_auto_reply&version=v1 click to debug }
+             *
+             * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_auto_reply&project=mail&resource=user_mailbox.setting&version=v1 document }
+             *
+             * 更新自动回复
+             *
+             * 更新指定用户邮箱的自动回复设置，包括启用状态、回复时段与回复内容。
+             */
+            updateAutoReply: async (
+                payload?: {
+                    data?: {
+                        enabled?: boolean;
+                        content_html?: string;
+                        images?: Array<{
+                            image_name?: string;
+                            file_key?: string;
+                            cid?: string;
+                            file_size?: string;
+                        }>;
+                        start_time?: string;
+                        end_time?: string;
+                        time_zone?: string;
+                        only_send_to_tenant?: boolean;
+                    };
+                    path: { user_mailbox_id: string };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                return this.httpInstance
+                    .request<
+                        any,
+                        {
+                            code?: number;
+                            msg?: string;
+                            data?: {
+                                enabled?: boolean;
+                                content_html?: string;
+                                content_summary?: string;
+                                start_time?: string;
+                                end_time?: string;
+                                time_zone?: string;
+                                only_send_to_tenant?: boolean;
+                                last_updated_time?: string;
+                                images?: Array<{
+                                    image_name?: string;
+                                    file_key?: string;
+                                    cid?: string;
+                                    file_size?: string;
+                                }>;
+                            };
+                        }
+                    >({
+                        url: fillApiPath(
+                            `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply`,
+                            path
+                        ),
+                        method: "PUT",
+                        data,
+                        params,
+                        headers,
+                        paramsSerializer: (params) =>
+                            stringify(params, { arrayFormat: "repeat" }),
+                    })
+                    .catch((e) => {
+                        this.logger.error(formatErrors(e));
+                        throw e;
+                    });
+            },
+            /**
+             * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.setting&apiName=download_url_auto_reply_image&version=v1 click to debug }
+             *
+             * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=download_url_auto_reply_image&project=mail&resource=user_mailbox.setting&version=v1 document }
+             *
+             * 获取自动回复图片下载链接
+             *
+             * 获取指定用户邮箱自动回复图片的临时下载链接。请先调用「获取自动回复」接口，从自动回复图片附件中获取 file_key，再调用本接口批量获取下载链接。
+             */
+            downloadUrlAutoReplyImage: async (
+                payload?: {
+                    params: { file_keys: Array<string> };
+                    path: { user_mailbox_id: string };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                return this.httpInstance
+                    .request<
+                        any,
+                        {
+                            code?: number;
+                            msg?: string;
+                            data?: {
+                                download_urls?: Array<{
+                                    attachment_id?: string;
+                                    download_url?: string;
+                                }>;
+                                failed_reasons?: Array<{
+                                    attachment_id?: string;
+                                    reason?: string;
+                                }>;
+                            };
+                        }
+                    >({
+                        url: fillApiPath(
+                            `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply/images/download_url`,
                             path
                         ),
                         method: "GET",
@@ -9506,6 +9707,7 @@ export default abstract class Client extends llpp {
                                             | "USER_PRIMARY"
                                             | "USER_ALIAS"
                                             | "PUBLIC_MAILBOX_ALIAS";
+                                        is_selectable_in_lark_mail_client?: boolean;
                                     }>;
                                 };
                             }
@@ -9590,6 +9792,7 @@ export default abstract class Client extends llpp {
                                     start_time?: string;
                                     end_time?: string;
                                 };
+                                include_app_link?: boolean;
                             };
                         };
                         params?: { page_size?: number; page_token?: string };
@@ -9668,6 +9871,7 @@ export default abstract class Client extends llpp {
                                                                 mail_address: string;
                                                                 name?: string;
                                                             };
+                                                            app_link?: string;
                                                         };
                                                     }>;
                                                     total?: number;
@@ -9719,6 +9923,7 @@ export default abstract class Client extends llpp {
                                     start_time?: string;
                                     end_time?: string;
                                 };
+                                include_app_link?: boolean;
                             };
                         };
                         params?: { page_size?: number; page_token?: string };
@@ -9748,6 +9953,7 @@ export default abstract class Client extends llpp {
                                                 mail_address: string;
                                                 name?: string;
                                             };
+                                            app_link?: string;
                                         };
                                     }>;
                                     total?: number;
@@ -10827,6 +11033,7 @@ export default abstract class Client extends llpp {
                             }>;
                             dedupe_key?: string;
                             head_from?: { name?: string };
+                            headers?: { message_id?: string };
                         };
                         path: { user_mailbox_id: string };
                     },
@@ -11101,6 +11308,7 @@ export default abstract class Client extends llpp {
                     payload?: {
                         params?: {
                             format?: "full" | "plain_text_full" | "metadata";
+                            include_applink?: boolean;
                         };
                         path: { user_mailbox_id: string; message_id: string };
                     },
@@ -11184,6 +11392,7 @@ export default abstract class Client extends llpp {
                                         };
                                         references?: string;
                                         body_calendar?: string;
+                                        applink?: string;
                                     };
                                 };
                             }
@@ -11316,6 +11525,7 @@ export default abstract class Client extends llpp {
                                             };
                                             references?: string;
                                             body_calendar?: string;
+                                            applink?: string;
                                         };
                                     }>;
                                 };
@@ -11353,6 +11563,7 @@ export default abstract class Client extends llpp {
                         data?: {
                             format?: "full" | "plain_text_full" | "metadata";
                             message_ids?: Array<string>;
+                            include_applink?: boolean;
                         };
                         path: { user_mailbox_id: string };
                     },
@@ -11438,6 +11649,7 @@ export default abstract class Client extends llpp {
                                         };
                                         references?: string;
                                         body_calendar?: string;
+                                        applink?: string;
                                     }>;
                                 };
                             }
@@ -12041,6 +12253,7 @@ export default abstract class Client extends llpp {
                                             };
                                             references?: string;
                                             body_calendar?: string;
+                                            applink?: string;
                                         }>;
                                     };
                                 };
@@ -12437,6 +12650,7 @@ export default abstract class Client extends llpp {
                                                     }>;
                                                     page_token?: string;
                                                     has_more?: boolean;
+                                                    hint?: string;
                                                 };
                                             }
                                         )?.data || {};
@@ -12496,6 +12710,7 @@ export default abstract class Client extends llpp {
                                     }>;
                                     page_token?: string;
                                     has_more?: boolean;
+                                    hint?: string;
                                 };
                             }
                         >({
@@ -13141,6 +13356,7 @@ export default abstract class Client extends llpp {
                                             };
                                             references?: string;
                                             body_calendar?: string;
+                                            applink?: string;
                                         };
                                     };
                                 };
@@ -13264,6 +13480,7 @@ export default abstract class Client extends llpp {
                                             };
                                             references?: string;
                                             body_calendar?: string;
+                                            applink?: string;
                                         };
                                     };
                                     reference?: string;
@@ -13388,6 +13605,7 @@ export default abstract class Client extends llpp {
                                             };
                                             references?: string;
                                             body_calendar?: string;
+                                            applink?: string;
                                         };
                                     };
                                     reference?: string;
@@ -13740,6 +13958,7 @@ export default abstract class Client extends llpp {
                                             | "USER_ALIAS"
                                             | "PUBLIC_MAILBOX_ALIAS";
                                         name?: string;
+                                        is_selectable_in_lark_mail_client?: boolean;
                                     }>;
                                 };
                             }
@@ -13822,6 +14041,189 @@ export default abstract class Client extends llpp {
                         >({
                             url: fillApiPath(
                                 `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/signatures`,
+                                path
+                            ),
+                            method: "GET",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.setting&apiName=get_auto_reply&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get_auto_reply&project=mail&resource=user_mailbox.setting&version=v1 document }
+                 *
+                 * 获取自动回复
+                 *
+                 * 获取指定用户邮箱的自动回复设置及回复内容。
+                 */
+                getAutoReply: async (
+                    payload?: {
+                        path: { user_mailbox_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    enabled?: boolean;
+                                    content_html?: string;
+                                    content_summary?: string;
+                                    start_time?: string;
+                                    end_time?: string;
+                                    time_zone?: string;
+                                    only_send_to_tenant?: boolean;
+                                    last_updated_time?: string;
+                                    images?: Array<{
+                                        image_name?: string;
+                                        file_key?: string;
+                                        cid?: string;
+                                        file_size?: string;
+                                    }>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply`,
+                                path
+                            ),
+                            method: "GET",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.setting&apiName=update_auto_reply&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_auto_reply&project=mail&resource=user_mailbox.setting&version=v1 document }
+                 *
+                 * 更新自动回复
+                 *
+                 * 更新指定用户邮箱的自动回复设置，包括启用状态、回复时段与回复内容。
+                 */
+                updateAutoReply: async (
+                    payload?: {
+                        data?: {
+                            enabled?: boolean;
+                            content_html?: string;
+                            images?: Array<{
+                                image_name?: string;
+                                file_key?: string;
+                                cid?: string;
+                                file_size?: string;
+                            }>;
+                            start_time?: string;
+                            end_time?: string;
+                            time_zone?: string;
+                            only_send_to_tenant?: boolean;
+                        };
+                        path: { user_mailbox_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    enabled?: boolean;
+                                    content_html?: string;
+                                    content_summary?: string;
+                                    start_time?: string;
+                                    end_time?: string;
+                                    time_zone?: string;
+                                    only_send_to_tenant?: boolean;
+                                    last_updated_time?: string;
+                                    images?: Array<{
+                                        image_name?: string;
+                                        file_key?: string;
+                                        cid?: string;
+                                        file_size?: string;
+                                    }>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply`,
+                                path
+                            ),
+                            method: "PUT",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.setting&apiName=download_url_auto_reply_image&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=download_url_auto_reply_image&project=mail&resource=user_mailbox.setting&version=v1 document }
+                 *
+                 * 获取自动回复图片下载链接
+                 *
+                 * 获取指定用户邮箱自动回复图片的临时下载链接。请先调用「获取自动回复」接口，从自动回复图片附件中获取 file_key，再调用本接口批量获取下载链接。
+                 */
+                downloadUrlAutoReplyImage: async (
+                    payload?: {
+                        params: { file_keys: Array<string> };
+                        path: { user_mailbox_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    download_urls?: Array<{
+                                        attachment_id?: string;
+                                        download_url?: string;
+                                    }>;
+                                    failed_reasons?: Array<{
+                                        attachment_id?: string;
+                                        reason?: string;
+                                    }>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply/images/download_url`,
                                 path
                             ),
                             method: "GET",
@@ -14748,6 +15150,1008 @@ export default abstract class Client extends llpp {
                             throw e;
                         });
                 },
+            },
+            /**
+             * user_mailbox.blocked_sender
+             */
+            userMailboxBlockedSender: {
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.blocked_sender&apiName=batch_create&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_create&project=mail&resource=user_mailbox.blocked_sender&version=v1 document }
+                 *
+                 * 批量创建拦截发件人
+                 *
+                 * 批量将发件人加入指定用户邮箱的拦截发件人名单。支持按完整邮箱地址或邮箱域名添加，单次最多 100 项。
+                 */
+                batchCreate: async (
+                    payload?: {
+                        data: {
+                            items: Array<{
+                                sender?: string;
+                                sender_type?: number;
+                            }>;
+                        };
+                        path: { user_mailbox_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    failed_items?: Array<{
+                                        sender?: string;
+                                        reason_code?: string;
+                                    }>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/blocked_senders/batch_create`,
+                                path
+                            ),
+                            method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.blocked_sender&apiName=batch_remove&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_remove&project=mail&resource=user_mailbox.blocked_sender&version=v1 document }
+                 *
+                 * 批量删除拦截发件人
+                 *
+                 * 批量从指定用户邮箱的拦截发件人名单中移除发件人。支持按完整邮箱地址或邮箱域名删除，单次最多 100 项。
+                 */
+                batchRemove: async (
+                    payload?: {
+                        data: { senders: Array<string> };
+                        path: { user_mailbox_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    failed_items?: Array<{
+                                        sender?: string;
+                                        reason_code?: string;
+                                    }>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/blocked_senders/batch_remove`,
+                                path
+                            ),
+                            method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                listWithIterator: async (
+                    payload?: {
+                        params?: {
+                            keyword?: string;
+                            page_size?: number;
+                            page_token?: string;
+                        };
+                        path: { user_mailbox_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    const sendRequest = async (innerPayload: {
+                        headers: any;
+                        params: any;
+                        data: any;
+                    }) => {
+                        const res = await this.httpInstance
+                            .request<any, any>({
+                                url: fillApiPath(
+                                    `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/blocked_senders`,
+                                    path
+                                ),
+                                method: "GET",
+                                headers: pickBy(innerPayload.headers, identity),
+                                params: pickBy(innerPayload.params, identity),
+                                data,
+                                paramsSerializer: (params) =>
+                                    stringify(params, {
+                                        arrayFormat: "repeat",
+                                    }),
+                            })
+                            .catch((e) => {
+                                this.logger.error(formatErrors(e));
+                            });
+                        return res;
+                    };
+
+                    const Iterable = {
+                        async *[Symbol.asyncIterator]() {
+                            let hasMore = true;
+                            let pageToken;
+
+                            while (hasMore) {
+                                try {
+                                    const res = await sendRequest({
+                                        headers,
+                                        params: {
+                                            ...params,
+                                            page_token: pageToken,
+                                        },
+                                        data,
+                                    });
+
+                                    const {
+                                        // @ts-ignore
+                                        has_more,
+                                        // @ts-ignore
+                                        page_token,
+                                        // @ts-ignore
+                                        next_page_token,
+                                        ...rest
+                                    } =
+                                        (
+                                            res as {
+                                                code?: number;
+                                                msg?: string;
+                                                data?: {
+                                                    has_more?: boolean;
+                                                    page_token?: string;
+                                                    items?: Array<{
+                                                        sender?: string;
+                                                    }>;
+                                                };
+                                            }
+                                        )?.data || {};
+
+                                    yield rest;
+
+                                    hasMore = Boolean(has_more);
+                                    pageToken = page_token || next_page_token;
+                                } catch (e) {
+                                    yield null;
+                                    break;
+                                }
+                            }
+                        },
+                    };
+
+                    return Iterable;
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.blocked_sender&apiName=list&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=mail&resource=user_mailbox.blocked_sender&version=v1 document }
+                 *
+                 * 获取拦截发件人列表
+                 *
+                 * 获取指定用户邮箱的拦截发件人名单，支持分页查询。
+                 */
+                list: async (
+                    payload?: {
+                        params?: {
+                            keyword?: string;
+                            page_size?: number;
+                            page_token?: string;
+                        };
+                        path: { user_mailbox_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    has_more?: boolean;
+                                    page_token?: string;
+                                    items?: Array<{ sender?: string }>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/blocked_senders`,
+                                path
+                            ),
+                            method: "GET",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+            },
+            /**
+             * user_mailbox.allow_sender
+             */
+            userMailboxAllowSender: {
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.allow_sender&apiName=batch_create&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_create&project=mail&resource=user_mailbox.allow_sender&version=v1 document }
+                 *
+                 * 批量创建信任发件人
+                 *
+                 * 批量将发件人加入指定用户邮箱的信任发件人名单。支持按完整邮箱地址或邮箱域名添加，单次最多 100 项。
+                 */
+                batchCreate: async (
+                    payload?: {
+                        data: {
+                            items: Array<{
+                                sender?: string;
+                                sender_type?: number;
+                            }>;
+                        };
+                        path: { user_mailbox_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    failed_items?: Array<{
+                                        sender?: string;
+                                        reason_code?: string;
+                                    }>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/allow_senders/batch_create`,
+                                path
+                            ),
+                            method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.allow_sender&apiName=batch_remove&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_remove&project=mail&resource=user_mailbox.allow_sender&version=v1 document }
+                 *
+                 * 批量删除信任发件人
+                 *
+                 * 批量从指定用户邮箱的信任发件人名单中移除发件人。支持按完整邮箱地址或邮箱域名删除，单次最多 100 项。
+                 */
+                batchRemove: async (
+                    payload?: {
+                        data: { senders: Array<string> };
+                        path: { user_mailbox_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    failed_items?: Array<{
+                                        sender?: string;
+                                        reason_code?: string;
+                                    }>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/allow_senders/batch_remove`,
+                                path
+                            ),
+                            method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                listWithIterator: async (
+                    payload?: {
+                        params?: {
+                            keyword?: string;
+                            page_size?: number;
+                            page_token?: string;
+                        };
+                        path: { user_mailbox_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    const sendRequest = async (innerPayload: {
+                        headers: any;
+                        params: any;
+                        data: any;
+                    }) => {
+                        const res = await this.httpInstance
+                            .request<any, any>({
+                                url: fillApiPath(
+                                    `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/allow_senders`,
+                                    path
+                                ),
+                                method: "GET",
+                                headers: pickBy(innerPayload.headers, identity),
+                                params: pickBy(innerPayload.params, identity),
+                                data,
+                                paramsSerializer: (params) =>
+                                    stringify(params, {
+                                        arrayFormat: "repeat",
+                                    }),
+                            })
+                            .catch((e) => {
+                                this.logger.error(formatErrors(e));
+                            });
+                        return res;
+                    };
+
+                    const Iterable = {
+                        async *[Symbol.asyncIterator]() {
+                            let hasMore = true;
+                            let pageToken;
+
+                            while (hasMore) {
+                                try {
+                                    const res = await sendRequest({
+                                        headers,
+                                        params: {
+                                            ...params,
+                                            page_token: pageToken,
+                                        },
+                                        data,
+                                    });
+
+                                    const {
+                                        // @ts-ignore
+                                        has_more,
+                                        // @ts-ignore
+                                        page_token,
+                                        // @ts-ignore
+                                        next_page_token,
+                                        ...rest
+                                    } =
+                                        (
+                                            res as {
+                                                code?: number;
+                                                msg?: string;
+                                                data?: {
+                                                    has_more?: boolean;
+                                                    page_token?: string;
+                                                    items?: Array<{
+                                                        sender?: string;
+                                                    }>;
+                                                };
+                                            }
+                                        )?.data || {};
+
+                                    yield rest;
+
+                                    hasMore = Boolean(has_more);
+                                    pageToken = page_token || next_page_token;
+                                } catch (e) {
+                                    yield null;
+                                    break;
+                                }
+                            }
+                        },
+                    };
+
+                    return Iterable;
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.allow_sender&apiName=list&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=mail&resource=user_mailbox.allow_sender&version=v1 document }
+                 *
+                 * 获取信任发件人列表
+                 *
+                 * 获取指定用户邮箱的信任发件人名单，支持分页查询。
+                 */
+                list: async (
+                    payload?: {
+                        params?: {
+                            keyword?: string;
+                            page_size?: number;
+                            page_token?: string;
+                        };
+                        path: { user_mailbox_id: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    has_more?: boolean;
+                                    page_token?: string;
+                                    items?: Array<{ sender?: string }>;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/allow_senders`,
+                                path
+                            ),
+                            method: "GET",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+            },
+        },
+        /**
+         * user_mailbox.blocked_sender
+         */
+        userMailboxBlockedSender: {
+            /**
+             * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.blocked_sender&apiName=batch_create&version=v1 click to debug }
+             *
+             * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_create&project=mail&resource=user_mailbox.blocked_sender&version=v1 document }
+             *
+             * 批量创建拦截发件人
+             *
+             * 批量将发件人加入指定用户邮箱的拦截发件人名单。支持按完整邮箱地址或邮箱域名添加，单次最多 100 项。
+             */
+            batchCreate: async (
+                payload?: {
+                    data: {
+                        items: Array<{ sender?: string; sender_type?: number }>;
+                    };
+                    path: { user_mailbox_id: string };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                return this.httpInstance
+                    .request<
+                        any,
+                        {
+                            code?: number;
+                            msg?: string;
+                            data?: {
+                                failed_items?: Array<{
+                                    sender?: string;
+                                    reason_code?: string;
+                                }>;
+                            };
+                        }
+                    >({
+                        url: fillApiPath(
+                            `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/blocked_senders/batch_create`,
+                            path
+                        ),
+                        method: "POST",
+                        data,
+                        params,
+                        headers,
+                        paramsSerializer: (params) =>
+                            stringify(params, { arrayFormat: "repeat" }),
+                    })
+                    .catch((e) => {
+                        this.logger.error(formatErrors(e));
+                        throw e;
+                    });
+            },
+            /**
+             * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.blocked_sender&apiName=batch_remove&version=v1 click to debug }
+             *
+             * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_remove&project=mail&resource=user_mailbox.blocked_sender&version=v1 document }
+             *
+             * 批量删除拦截发件人
+             *
+             * 批量从指定用户邮箱的拦截发件人名单中移除发件人。支持按完整邮箱地址或邮箱域名删除，单次最多 100 项。
+             */
+            batchRemove: async (
+                payload?: {
+                    data: { senders: Array<string> };
+                    path: { user_mailbox_id: string };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                return this.httpInstance
+                    .request<
+                        any,
+                        {
+                            code?: number;
+                            msg?: string;
+                            data?: {
+                                failed_items?: Array<{
+                                    sender?: string;
+                                    reason_code?: string;
+                                }>;
+                            };
+                        }
+                    >({
+                        url: fillApiPath(
+                            `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/blocked_senders/batch_remove`,
+                            path
+                        ),
+                        method: "POST",
+                        data,
+                        params,
+                        headers,
+                        paramsSerializer: (params) =>
+                            stringify(params, { arrayFormat: "repeat" }),
+                    })
+                    .catch((e) => {
+                        this.logger.error(formatErrors(e));
+                        throw e;
+                    });
+            },
+            listWithIterator: async (
+                payload?: {
+                    params?: {
+                        keyword?: string;
+                        page_size?: number;
+                        page_token?: string;
+                    };
+                    path: { user_mailbox_id: string };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                const sendRequest = async (innerPayload: {
+                    headers: any;
+                    params: any;
+                    data: any;
+                }) => {
+                    const res = await this.httpInstance
+                        .request<any, any>({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/blocked_senders`,
+                                path
+                            ),
+                            method: "GET",
+                            headers: pickBy(innerPayload.headers, identity),
+                            params: pickBy(innerPayload.params, identity),
+                            data,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                        });
+                    return res;
+                };
+
+                const Iterable = {
+                    async *[Symbol.asyncIterator]() {
+                        let hasMore = true;
+                        let pageToken;
+
+                        while (hasMore) {
+                            try {
+                                const res = await sendRequest({
+                                    headers,
+                                    params: {
+                                        ...params,
+                                        page_token: pageToken,
+                                    },
+                                    data,
+                                });
+
+                                const {
+                                    // @ts-ignore
+                                    has_more,
+                                    // @ts-ignore
+                                    page_token,
+                                    // @ts-ignore
+                                    next_page_token,
+                                    ...rest
+                                } =
+                                    (
+                                        res as {
+                                            code?: number;
+                                            msg?: string;
+                                            data?: {
+                                                has_more?: boolean;
+                                                page_token?: string;
+                                                items?: Array<{
+                                                    sender?: string;
+                                                }>;
+                                            };
+                                        }
+                                    )?.data || {};
+
+                                yield rest;
+
+                                hasMore = Boolean(has_more);
+                                pageToken = page_token || next_page_token;
+                            } catch (e) {
+                                yield null;
+                                break;
+                            }
+                        }
+                    },
+                };
+
+                return Iterable;
+            },
+            /**
+             * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.blocked_sender&apiName=list&version=v1 click to debug }
+             *
+             * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=mail&resource=user_mailbox.blocked_sender&version=v1 document }
+             *
+             * 获取拦截发件人列表
+             *
+             * 获取指定用户邮箱的拦截发件人名单，支持分页查询。
+             */
+            list: async (
+                payload?: {
+                    params?: {
+                        keyword?: string;
+                        page_size?: number;
+                        page_token?: string;
+                    };
+                    path: { user_mailbox_id: string };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                return this.httpInstance
+                    .request<
+                        any,
+                        {
+                            code?: number;
+                            msg?: string;
+                            data?: {
+                                has_more?: boolean;
+                                page_token?: string;
+                                items?: Array<{ sender?: string }>;
+                            };
+                        }
+                    >({
+                        url: fillApiPath(
+                            `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/blocked_senders`,
+                            path
+                        ),
+                        method: "GET",
+                        data,
+                        params,
+                        headers,
+                        paramsSerializer: (params) =>
+                            stringify(params, { arrayFormat: "repeat" }),
+                    })
+                    .catch((e) => {
+                        this.logger.error(formatErrors(e));
+                        throw e;
+                    });
+            },
+        },
+        /**
+         * user_mailbox.allow_sender
+         */
+        userMailboxAllowSender: {
+            /**
+             * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.allow_sender&apiName=batch_create&version=v1 click to debug }
+             *
+             * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_create&project=mail&resource=user_mailbox.allow_sender&version=v1 document }
+             *
+             * 批量创建信任发件人
+             *
+             * 批量将发件人加入指定用户邮箱的信任发件人名单。支持按完整邮箱地址或邮箱域名添加，单次最多 100 项。
+             */
+            batchCreate: async (
+                payload?: {
+                    data: {
+                        items: Array<{ sender?: string; sender_type?: number }>;
+                    };
+                    path: { user_mailbox_id: string };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                return this.httpInstance
+                    .request<
+                        any,
+                        {
+                            code?: number;
+                            msg?: string;
+                            data?: {
+                                failed_items?: Array<{
+                                    sender?: string;
+                                    reason_code?: string;
+                                }>;
+                            };
+                        }
+                    >({
+                        url: fillApiPath(
+                            `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/allow_senders/batch_create`,
+                            path
+                        ),
+                        method: "POST",
+                        data,
+                        params,
+                        headers,
+                        paramsSerializer: (params) =>
+                            stringify(params, { arrayFormat: "repeat" }),
+                    })
+                    .catch((e) => {
+                        this.logger.error(formatErrors(e));
+                        throw e;
+                    });
+            },
+            /**
+             * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.allow_sender&apiName=batch_remove&version=v1 click to debug }
+             *
+             * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_remove&project=mail&resource=user_mailbox.allow_sender&version=v1 document }
+             *
+             * 批量删除信任发件人
+             *
+             * 批量从指定用户邮箱的信任发件人名单中移除发件人。支持按完整邮箱地址或邮箱域名删除，单次最多 100 项。
+             */
+            batchRemove: async (
+                payload?: {
+                    data: { senders: Array<string> };
+                    path: { user_mailbox_id: string };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                return this.httpInstance
+                    .request<
+                        any,
+                        {
+                            code?: number;
+                            msg?: string;
+                            data?: {
+                                failed_items?: Array<{
+                                    sender?: string;
+                                    reason_code?: string;
+                                }>;
+                            };
+                        }
+                    >({
+                        url: fillApiPath(
+                            `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/allow_senders/batch_remove`,
+                            path
+                        ),
+                        method: "POST",
+                        data,
+                        params,
+                        headers,
+                        paramsSerializer: (params) =>
+                            stringify(params, { arrayFormat: "repeat" }),
+                    })
+                    .catch((e) => {
+                        this.logger.error(formatErrors(e));
+                        throw e;
+                    });
+            },
+            listWithIterator: async (
+                payload?: {
+                    params?: {
+                        keyword?: string;
+                        page_size?: number;
+                        page_token?: string;
+                    };
+                    path: { user_mailbox_id: string };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                const sendRequest = async (innerPayload: {
+                    headers: any;
+                    params: any;
+                    data: any;
+                }) => {
+                    const res = await this.httpInstance
+                        .request<any, any>({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/allow_senders`,
+                                path
+                            ),
+                            method: "GET",
+                            headers: pickBy(innerPayload.headers, identity),
+                            params: pickBy(innerPayload.params, identity),
+                            data,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                        });
+                    return res;
+                };
+
+                const Iterable = {
+                    async *[Symbol.asyncIterator]() {
+                        let hasMore = true;
+                        let pageToken;
+
+                        while (hasMore) {
+                            try {
+                                const res = await sendRequest({
+                                    headers,
+                                    params: {
+                                        ...params,
+                                        page_token: pageToken,
+                                    },
+                                    data,
+                                });
+
+                                const {
+                                    // @ts-ignore
+                                    has_more,
+                                    // @ts-ignore
+                                    page_token,
+                                    // @ts-ignore
+                                    next_page_token,
+                                    ...rest
+                                } =
+                                    (
+                                        res as {
+                                            code?: number;
+                                            msg?: string;
+                                            data?: {
+                                                has_more?: boolean;
+                                                page_token?: string;
+                                                items?: Array<{
+                                                    sender?: string;
+                                                }>;
+                                            };
+                                        }
+                                    )?.data || {};
+
+                                yield rest;
+
+                                hasMore = Boolean(has_more);
+                                pageToken = page_token || next_page_token;
+                            } catch (e) {
+                                yield null;
+                                break;
+                            }
+                        }
+                    },
+                };
+
+                return Iterable;
+            },
+            /**
+             * {@link https://open.feishu.cn/api-explorer?project=mail&resource=user_mailbox.allow_sender&apiName=list&version=v1 click to debug }
+             *
+             * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=mail&resource=user_mailbox.allow_sender&version=v1 document }
+             *
+             * 获取信任发件人列表
+             *
+             * 获取指定用户邮箱的信任发件人名单，支持分页查询。
+             */
+            list: async (
+                payload?: {
+                    params?: {
+                        keyword?: string;
+                        page_size?: number;
+                        page_token?: string;
+                    };
+                    path: { user_mailbox_id: string };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                return this.httpInstance
+                    .request<
+                        any,
+                        {
+                            code?: number;
+                            msg?: string;
+                            data?: {
+                                has_more?: boolean;
+                                page_token?: string;
+                                items?: Array<{ sender?: string }>;
+                            };
+                        }
+                    >({
+                        url: fillApiPath(
+                            `${this.domain}/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/allow_senders`,
+                            path
+                        ),
+                        method: "GET",
+                        data,
+                        params,
+                        headers,
+                        paramsSerializer: (params) =>
+                            stringify(params, { arrayFormat: "repeat" }),
+                    })
+                    .catch((e) => {
+                        this.logger.error(formatErrors(e));
+                        throw e;
+                    });
             },
         },
     };

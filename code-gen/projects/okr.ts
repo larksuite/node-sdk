@@ -2269,6 +2269,7 @@ export default abstract class Client extends myai {
                  */
                 delete: async (
                     payload?: {
+                        params?: { apply_to_draft?: boolean };
                         path: { alignment_id: string };
                     },
                     options?: IRequestOptions
@@ -2317,6 +2318,7 @@ export default abstract class Client extends myai {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            prefer_draft?: boolean;
                         };
                         path: { alignment_id: string };
                     },
@@ -2348,6 +2350,7 @@ export default abstract class Client extends myai {
                                         from_entity_id: string;
                                         to_entity_type: number;
                                         to_entity_id: string;
+                                        is_draft?: boolean;
                                     };
                                 };
                             }
@@ -2427,7 +2430,10 @@ export default abstract class Client extends myai {
                  */
                 keyResultsPosition: async (
                     payload?: {
-                        data: { key_result_ids: Array<string> };
+                        data: {
+                            key_result_ids: Array<string>;
+                            apply_to_draft?: boolean;
+                        };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
                             department_id_type?:
@@ -2525,6 +2531,7 @@ export default abstract class Client extends myai {
                                         score?: number;
                                         weight?: number;
                                         deadline?: string;
+                                        is_draft?: boolean;
                                     }>;
                                 };
                             }
@@ -2680,6 +2687,7 @@ export default abstract class Client extends myai {
                             };
                             deadline?: string;
                             category_id?: string;
+                            apply_to_draft?: boolean;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -2843,6 +2851,7 @@ export default abstract class Client extends myai {
                                         weight?: number;
                                         deadline?: string;
                                         category_id?: string;
+                                        is_draft?: boolean;
                                     };
                                 };
                             }
@@ -2879,6 +2888,7 @@ export default abstract class Client extends myai {
                                 key_result_id: string;
                                 weight: number;
                             }>;
+                            apply_to_draft?: boolean;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -2977,6 +2987,7 @@ export default abstract class Client extends myai {
                                         score?: number;
                                         weight?: number;
                                         deadline?: string;
+                                        is_draft?: boolean;
                                     }>;
                                 };
                             }
@@ -3013,6 +3024,7 @@ export default abstract class Client extends myai {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            prefer_draft?: boolean;
                         };
                         path: { objective_id: string };
                     },
@@ -3170,6 +3182,7 @@ export default abstract class Client extends myai {
                                         weight?: number;
                                         deadline?: string;
                                         category_id?: string;
+                                        is_draft?: boolean;
                                     };
                                 };
                             }
@@ -3206,6 +3219,7 @@ export default abstract class Client extends myai {
                  */
                 delete: async (
                     payload?: {
+                        params?: { apply_to_draft?: boolean };
                         path: { key_result_id: string };
                     },
                     options?: IRequestOptions
@@ -3254,6 +3268,7 @@ export default abstract class Client extends myai {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            prefer_draft?: boolean;
                         };
                         path: { key_result_id: string };
                     },
@@ -3346,6 +3361,7 @@ export default abstract class Client extends myai {
                                         score?: number;
                                         weight?: number;
                                         deadline?: string;
+                                        is_draft?: boolean;
                                     };
                                 };
                             }
@@ -3440,6 +3456,7 @@ export default abstract class Client extends myai {
                             };
                             score?: number;
                             deadline?: string;
+                            apply_to_draft?: boolean;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -3538,6 +3555,7 @@ export default abstract class Client extends myai {
                                         score?: number;
                                         weight?: number;
                                         deadline?: string;
+                                        is_draft?: boolean;
                                     };
                                 };
                             }
@@ -3574,7 +3592,11 @@ export default abstract class Client extends myai {
                  */
                 create: async (
                     payload?: {
-                        data: { to_entity_type: number; to_entity_id: string };
+                        data: {
+                            to_entity_type: number;
+                            to_entity_id: string;
+                            apply_to_draft?: boolean;
+                        };
                         path: { objective_id: string };
                     },
                     options?: IRequestOptions
@@ -3617,6 +3639,7 @@ export default abstract class Client extends myai {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            prefer_draft?: boolean;
                         };
                         path: { objective_id: string };
                     },
@@ -3699,6 +3722,7 @@ export default abstract class Client extends myai {
                                                         from_entity_id: string;
                                                         to_entity_type: number;
                                                         to_entity_id: string;
+                                                        is_draft?: boolean;
                                                     }>;
                                                 };
                                             }
@@ -3737,6 +3761,7 @@ export default abstract class Client extends myai {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            prefer_draft?: boolean;
                         };
                         path: { objective_id: string };
                     },
@@ -3770,6 +3795,7 @@ export default abstract class Client extends myai {
                                         from_entity_id: string;
                                         to_entity_type: number;
                                         to_entity_id: string;
+                                        is_draft?: boolean;
                                     }>;
                                 };
                             }
@@ -4327,6 +4353,7 @@ export default abstract class Client extends myai {
                                         weight?: number;
                                         deadline?: string;
                                         category_id?: string;
+                                        is_draft?: boolean;
                                     }>;
                                 };
                             }
@@ -4521,6 +4548,7 @@ export default abstract class Client extends myai {
                                         weight?: number;
                                         deadline?: string;
                                         category_id?: string;
+                                        is_draft?: boolean;
                                     }>;
                                 };
                             }
@@ -4555,6 +4583,7 @@ export default abstract class Client extends myai {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            prefer_draft?: boolean;
                         };
                         path: { objective_id: string };
                     },
@@ -4698,6 +4727,7 @@ export default abstract class Client extends myai {
                                                         score?: number;
                                                         weight?: number;
                                                         deadline?: string;
+                                                        is_draft?: boolean;
                                                     }>;
                                                 };
                                             }
@@ -4735,6 +4765,7 @@ export default abstract class Client extends myai {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            prefer_draft?: boolean;
                         };
                         path: { objective_id: string };
                     },
@@ -4829,6 +4860,7 @@ export default abstract class Client extends myai {
                                         score?: number;
                                         weight?: number;
                                         deadline?: string;
+                                        is_draft?: boolean;
                                     }>;
                                 };
                             }
@@ -4923,6 +4955,7 @@ export default abstract class Client extends myai {
                             };
                             deadline?: string;
                             score?: number;
+                            apply_to_draft?: boolean;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -4983,6 +5016,7 @@ export default abstract class Client extends myai {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            prefer_draft?: boolean;
                         };
                         path: { key_result_id: string };
                     },
@@ -5018,6 +5052,7 @@ export default abstract class Client extends myai {
                                             unit_type: number;
                                             unit_value: string;
                                         };
+                                        is_draft?: boolean;
                                     };
                                 };
                             }
@@ -5059,6 +5094,7 @@ export default abstract class Client extends myai {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            prefer_draft?: boolean;
                         };
                         path: { objective_id: string };
                     },
@@ -5094,6 +5130,7 @@ export default abstract class Client extends myai {
                                             unit_type: number;
                                             unit_value: string;
                                         };
+                                        is_draft?: boolean;
                                     };
                                 };
                             }
@@ -5255,6 +5292,7 @@ export default abstract class Client extends myai {
                             weight?: number;
                             category_id?: string;
                             score?: number;
+                            apply_to_draft?: boolean;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -5303,6 +5341,7 @@ export default abstract class Client extends myai {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            prefer_draft?: boolean;
                         };
                         path: { cycle_id: string };
                     },
@@ -5511,6 +5550,7 @@ export default abstract class Client extends myai {
                                                         weight?: number;
                                                         deadline?: string;
                                                         category_id?: string;
+                                                        is_draft?: boolean;
                                                     }>;
                                                 };
                                             }
@@ -5548,6 +5588,7 @@ export default abstract class Client extends myai {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            prefer_draft?: boolean;
                         };
                         path: { cycle_id: string };
                     },
@@ -5707,6 +5748,7 @@ export default abstract class Client extends myai {
                                         weight?: number;
                                         deadline?: string;
                                         category_id?: string;
+                                        is_draft?: boolean;
                                     }>;
                                 };
                             }
@@ -5751,6 +5793,7 @@ export default abstract class Client extends myai {
                             current_value?: number;
                             unit?: { unit_type: number; unit_value: string };
                             indicator_status?: number;
+                            apply_to_draft?: boolean;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -5792,6 +5835,7 @@ export default abstract class Client extends myai {
                                             unit_type: number;
                                             unit_value: string;
                                         };
+                                        is_draft?: boolean;
                                     };
                                 };
                             }

@@ -1093,6 +1093,8 @@ export default abstract class Client extends vault {
                                         use_pstn?: boolean;
                                     };
                                     note_id?: string;
+                                    app_link?: string;
+                                    calendar_event_id?: string;
                                 };
                             };
                         }
@@ -2180,7 +2182,7 @@ export default abstract class Client extends vault {
              *
              * 邀请参会人进入会议。
              *
-             * 发起邀请的操作者必须具有相应的权限（如果操作者为用户，则必须在会中），如果会议被锁定、或参会人数如果达到上限，则会邀请失败
+             * 发起邀请的操作者必须具有相应的权限并处于会中状态。发起批量邀请时，操作者还须为会议主持人或联席主持人；会议被锁定时，仅主持人可邀请；参会人数达到上限时，邀请失败。
              */
             invite: async (
                 payload?: {
@@ -2362,6 +2364,8 @@ export default abstract class Client extends vault {
                                                     password?: string;
                                                     meeting_connect?: boolean;
                                                     note_id?: string;
+                                                    app_link?: string;
+                                                    calendar_event_id?: string;
                                                 }>;
                                             };
                                         }
@@ -2424,6 +2428,8 @@ export default abstract class Client extends vault {
                                     password?: string;
                                     meeting_connect?: boolean;
                                     note_id?: string;
+                                    app_link?: string;
+                                    calendar_event_id?: string;
                                 }>;
                             };
                         }
@@ -2514,6 +2520,10 @@ export default abstract class Client extends vault {
                                         use_pstn?: boolean;
                                     };
                                     note_id?: string;
+                                    app_link?: string;
+                                    calendar_event_id?: string;
+                                    chat_id?: string;
+                                    is_external_to_operator?: boolean;
                                 };
                                 related_artifacts?: {
                                     note_doc_token?: string;
@@ -8493,7 +8503,9 @@ export default abstract class Client extends vault {
              *
              * 离开会议
              *
-             * 通过会议 ID 将智能体离开指定的视频会议。调用成功后会返回离会用户信息。
+             * 机器人可通过会议 ID 主动离开指定的视频会议。调用成功后，将返回该机器人对应的用户信息。
+             *
+             * 会议 ID 来源：请使用[加入会议](https://open.feishu.cn/document/server-docs/vc-v1/bot/join)接口调用成功后返回的长数字 `meeting_id`，而不是 9 位会议号。
              */
             leave: async (
                 payload?: {
@@ -8541,7 +8553,9 @@ export default abstract class Client extends vault {
              *
              * 发送会中消息
              *
-             * 向指定的视频会议发送会中消息。智能体需已加入目标会议。
+             * 向指定的视频会议发送会中消息。
+             *
+             * 调用前提：机器人需已加入目标会议。请先调用[加入会议](https://open.feishu.cn/document/server-docs/vc-v1/bot/join)接口。
              */
             message: async (
                 payload?: {
@@ -8590,8 +8604,6 @@ export default abstract class Client extends vault {
              * 获取用户活跃会议列表
              *
              * 查询指定用户当前正在参与的所有会议，返回该用户处于活跃状态的会议列表，包含会议号、会议 ID 及会议标题等核心信息。;;
-             *
-             * 返回结果仅包含用户当前处于活跃状态的会议，已结束或尚未开始的会议不会被返回。
              */
             userActiveMeeting: async (
                 payload?: {
@@ -8643,9 +8655,7 @@ export default abstract class Client extends vault {
              *
              * 加入会议
              *
-             * 通过会议号将智能体加入指定的视频会议。调用成功后会返回会议 ID，该 ID 可用于后续的智能体离会、发送会中消息等操作。
-             *
-             * 目前智能体入离会能力灰度中
+             * 通过会议号将机器人加入指定的视频会议。调用成功后会返回会议 ID，该 ID 可用于后续的[离开会议](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/leave)、[发送会中消息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/message)等操作。
              */
             join: async (
                 payload?: {
@@ -8654,6 +8664,8 @@ export default abstract class Client extends vault {
                         join_identify: { meeting_no?: string };
                         password?: string;
                         call_id?: string;
+                        action?: number;
+                        enable_lobby?: boolean;
                     };
                 },
                 options?: IRequestOptions
@@ -8675,6 +8687,8 @@ export default abstract class Client extends vault {
                                     topic?: string;
                                 };
                                 join_user?: { id?: string; user_type?: number };
+                                join_status?: number;
+                                lobby_meeting?: { meeting_id?: string };
                             };
                         }
                     >({
@@ -8828,6 +8842,8 @@ export default abstract class Client extends vault {
                                                             message_type?: number;
                                                             content?: string;
                                                             send_time?: string;
+                                                            count?: number;
+                                                            emoji_summary?: string;
                                                         }>;
                                                         magic_share_started_items?: Array<{
                                                             operator?: {
@@ -8842,6 +8858,7 @@ export default abstract class Client extends vault {
                                                                 title?: string;
                                                             };
                                                             time?: string;
+                                                            start_reason?: string;
                                                         }>;
                                                         magic_share_ended_items?: Array<{
                                                             operator?: {
@@ -8881,6 +8898,61 @@ export default abstract class Client extends vault {
                                                                 element_token?: string;
                                                                 block_id?: string;
                                                             };
+                                                            position?: {
+                                                                block_id?: string;
+                                                                block_y_ratio?: number;
+                                                                updated_at?: number;
+                                                            };
+                                                            bitable_context?: {
+                                                                table_id: string;
+                                                                view_id?: string;
+                                                                open_status?:
+                                                                    | "open"
+                                                                    | "close";
+                                                                record_id?: string;
+                                                                scroll_x?: number;
+                                                                scroll_y?: number;
+                                                                scroll_x_ratio?: number;
+                                                                change_type?:
+                                                                    | "switch_view"
+                                                                    | "record_panel"
+                                                                    | "scroll";
+                                                            };
+                                                            sheet_context?: {
+                                                                change_type:
+                                                                    | "switch_sheet"
+                                                                    | "select_cell"
+                                                                    | "scroll"
+                                                                    | "zoom";
+                                                                sheet_id: string;
+                                                                row?: number;
+                                                                col?: number;
+                                                                scroll_x?: number;
+                                                                scroll_y?: number;
+                                                                zoom?: number;
+                                                                target_range?: {
+                                                                    start_row: number;
+                                                                    start_col: number;
+                                                                    end_row?: number;
+                                                                    end_col?: number;
+                                                                };
+                                                            };
+                                                        }>;
+                                                        countdown_items?: Array<{
+                                                            action?: string;
+                                                            operator?: {
+                                                                id?: string;
+                                                                user_type?: number;
+                                                                user_role?: number;
+                                                                user_name?: string;
+                                                            };
+                                                            end_time?: string;
+                                                            event_time?: string;
+                                                            need_play_audio_at_end?: boolean;
+                                                            reminders_before_end_in_second?: Array<number>;
+                                                            seq_id?: string;
+                                                            countdown_set_time?: string;
+                                                            remain_minutes?: number;
                                                         }>;
                                                     };
                                                 }>;
@@ -8909,7 +8981,7 @@ export default abstract class Client extends vault {
              *
              * 获取会议事件列表
              *
-             * 获取会议中的事件列表，包括参会人加入或离开、发言、聊天、共享等事件
+             * 获取会议中的事件列表，包括参会人加入或离开、发言、聊天、共享等事件。调用前请根据鉴权身份完成准备：使用 user_access_token 时，授权用户需已在目标会议中，并通过[获取用户活跃会议列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/user_active_meeting)获取 meeting_id；使用 tenant_access_token 时，应用 Bot 需先通过[加入会议](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/join)接口进入目标会议，并使用入会接口返回的 meeting_id。
              */
             events: async (
                 payload?: {
@@ -8998,6 +9070,8 @@ export default abstract class Client extends vault {
                                             message_type?: number;
                                             content?: string;
                                             send_time?: string;
+                                            count?: number;
+                                            emoji_summary?: string;
                                         }>;
                                         magic_share_started_items?: Array<{
                                             operator?: {
@@ -9012,6 +9086,7 @@ export default abstract class Client extends vault {
                                                 title?: string;
                                             };
                                             time?: string;
+                                            start_reason?: string;
                                         }>;
                                         magic_share_ended_items?: Array<{
                                             operator?: {
@@ -9051,6 +9126,59 @@ export default abstract class Client extends vault {
                                                 element_token?: string;
                                                 block_id?: string;
                                             };
+                                            position?: {
+                                                block_id?: string;
+                                                block_y_ratio?: number;
+                                                updated_at?: number;
+                                            };
+                                            bitable_context?: {
+                                                table_id: string;
+                                                view_id?: string;
+                                                open_status?: "open" | "close";
+                                                record_id?: string;
+                                                scroll_x?: number;
+                                                scroll_y?: number;
+                                                scroll_x_ratio?: number;
+                                                change_type?:
+                                                    | "switch_view"
+                                                    | "record_panel"
+                                                    | "scroll";
+                                            };
+                                            sheet_context?: {
+                                                change_type:
+                                                    | "switch_sheet"
+                                                    | "select_cell"
+                                                    | "scroll"
+                                                    | "zoom";
+                                                sheet_id: string;
+                                                row?: number;
+                                                col?: number;
+                                                scroll_x?: number;
+                                                scroll_y?: number;
+                                                zoom?: number;
+                                                target_range?: {
+                                                    start_row: number;
+                                                    start_col: number;
+                                                    end_row?: number;
+                                                    end_col?: number;
+                                                };
+                                            };
+                                        }>;
+                                        countdown_items?: Array<{
+                                            action?: string;
+                                            operator?: {
+                                                id?: string;
+                                                user_type?: number;
+                                                user_role?: number;
+                                                user_name?: string;
+                                            };
+                                            end_time?: string;
+                                            event_time?: string;
+                                            need_play_audio_at_end?: boolean;
+                                            reminders_before_end_in_second?: Array<number>;
+                                            seq_id?: string;
+                                            countdown_set_time?: string;
+                                            remain_minutes?: number;
                                         }>;
                                     };
                                 }>;
@@ -9062,6 +9190,73 @@ export default abstract class Client extends vault {
                             path
                         ),
                         method: "GET",
+                        data,
+                        params,
+                        headers,
+                        paramsSerializer: (params) =>
+                            stringify(params, { arrayFormat: "repeat" }),
+                    })
+                    .catch((e) => {
+                        this.logger.error(formatErrors(e));
+                        throw e;
+                    });
+            },
+            /**
+             * {@link https://open.feishu.cn/api-explorer?project=vc&resource=bot&apiName=countdown&version=v1 click to debug }
+             *
+             * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=countdown&project=vc&resource=bot&version=v1 document }
+             *
+             * 操作会议倒计时
+             *
+             * 该接口用于会中操作倒计时，支持自定义时长、设置/延长/提前结束倒计时、关闭倒计时窗口。适用于会议控场场景
+             */
+            countdown: async (
+                payload?: {
+                    data: {
+                        meeting_id: string;
+                        action: string;
+                        duration?: string;
+                        need_play_audio_at_end?: boolean;
+                        reminder_before_end?: string;
+                    };
+                    params?: {
+                        user_id_type?: "user_id" | "union_id" | "open_id";
+                    };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                return this.httpInstance
+                    .request<
+                        any,
+                        {
+                            code?: number;
+                            msg?: string;
+                            data?: {
+                                countdown?: {
+                                    end_time?: string;
+                                    seq_id?: string;
+                                    last_action?: string;
+                                    need_play_audio_at_end?: boolean;
+                                    operator?: {
+                                        id?: string;
+                                        user_type?: number;
+                                        user_role?: number;
+                                        user_name?: string;
+                                    };
+                                    reminders_before_end_in_seconds?: Array<number>;
+                                    countdown_set_time?: string;
+                                };
+                            };
+                        }
+                    >({
+                        url: fillApiPath(
+                            `${this.domain}/open-apis/vc/v1/bots/countdown`,
+                            path
+                        ),
+                        method: "POST",
                         data,
                         params,
                         headers,
@@ -10157,6 +10352,8 @@ export default abstract class Client extends vault {
                                             use_pstn?: boolean;
                                         };
                                         note_id?: string;
+                                        app_link?: string;
+                                        calendar_event_id?: string;
                                     };
                                 };
                             }
@@ -11255,7 +11452,7 @@ export default abstract class Client extends vault {
                  *
                  * 邀请参会人进入会议。
                  *
-                 * 发起邀请的操作者必须具有相应的权限（如果操作者为用户，则必须在会中），如果会议被锁定、或参会人数如果达到上限，则会邀请失败
+                 * 发起邀请的操作者必须具有相应的权限并处于会中状态。发起批量邀请时，操作者还须为会议主持人或联席主持人；会议被锁定时，仅主持人可邀请；参会人数达到上限时，邀请失败。
                  */
                 invite: async (
                     payload?: {
@@ -11442,6 +11639,8 @@ export default abstract class Client extends vault {
                                                         password?: string;
                                                         meeting_connect?: boolean;
                                                         note_id?: string;
+                                                        app_link?: string;
+                                                        calendar_event_id?: string;
                                                     }>;
                                                 };
                                             }
@@ -11504,6 +11703,8 @@ export default abstract class Client extends vault {
                                         password?: string;
                                         meeting_connect?: boolean;
                                         note_id?: string;
+                                        app_link?: string;
+                                        calendar_event_id?: string;
                                     }>;
                                 };
                             }
@@ -11594,6 +11795,10 @@ export default abstract class Client extends vault {
                                             use_pstn?: boolean;
                                         };
                                         note_id?: string;
+                                        app_link?: string;
+                                        calendar_event_id?: string;
+                                        chat_id?: string;
+                                        is_external_to_operator?: boolean;
                                     };
                                     related_artifacts?: {
                                         note_doc_token?: string;
@@ -17656,7 +17861,9 @@ export default abstract class Client extends vault {
                  *
                  * 离开会议
                  *
-                 * 通过会议 ID 将智能体离开指定的视频会议。调用成功后会返回离会用户信息。
+                 * 机器人可通过会议 ID 主动离开指定的视频会议。调用成功后，将返回该机器人对应的用户信息。
+                 *
+                 * 会议 ID 来源：请使用[加入会议](https://open.feishu.cn/document/server-docs/vc-v1/bot/join)接口调用成功后返回的长数字 `meeting_id`，而不是 9 位会议号。
                  */
                 leave: async (
                     payload?: {
@@ -17704,7 +17911,9 @@ export default abstract class Client extends vault {
                  *
                  * 发送会中消息
                  *
-                 * 向指定的视频会议发送会中消息。智能体需已加入目标会议。
+                 * 向指定的视频会议发送会中消息。
+                 *
+                 * 调用前提：机器人需已加入目标会议。请先调用[加入会议](https://open.feishu.cn/document/server-docs/vc-v1/bot/join)接口。
                  */
                 message: async (
                     payload?: {
@@ -17753,8 +17962,6 @@ export default abstract class Client extends vault {
                  * 获取用户活跃会议列表
                  *
                  * 查询指定用户当前正在参与的所有会议，返回该用户处于活跃状态的会议列表，包含会议号、会议 ID 及会议标题等核心信息。;;
-                 *
-                 * 返回结果仅包含用户当前处于活跃状态的会议，已结束或尚未开始的会议不会被返回。
                  */
                 userActiveMeeting: async (
                     payload?: {
@@ -17806,9 +18013,7 @@ export default abstract class Client extends vault {
                  *
                  * 加入会议
                  *
-                 * 通过会议号将智能体加入指定的视频会议。调用成功后会返回会议 ID，该 ID 可用于后续的智能体离会、发送会中消息等操作。
-                 *
-                 * 目前智能体入离会能力灰度中
+                 * 通过会议号将机器人加入指定的视频会议。调用成功后会返回会议 ID，该 ID 可用于后续的[离开会议](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/leave)、[发送会中消息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/message)等操作。
                  */
                 join: async (
                     payload?: {
@@ -17817,6 +18022,8 @@ export default abstract class Client extends vault {
                             join_identify: { meeting_no?: string };
                             password?: string;
                             call_id?: string;
+                            action?: number;
+                            enable_lobby?: boolean;
                         };
                     },
                     options?: IRequestOptions
@@ -17841,6 +18048,8 @@ export default abstract class Client extends vault {
                                         id?: string;
                                         user_type?: number;
                                     };
+                                    join_status?: number;
+                                    lobby_meeting?: { meeting_id?: string };
                                 };
                             }
                         >({
@@ -17996,6 +18205,8 @@ export default abstract class Client extends vault {
                                                                 message_type?: number;
                                                                 content?: string;
                                                                 send_time?: string;
+                                                                count?: number;
+                                                                emoji_summary?: string;
                                                             }>;
                                                             magic_share_started_items?: Array<{
                                                                 operator?: {
@@ -18010,6 +18221,7 @@ export default abstract class Client extends vault {
                                                                     title?: string;
                                                                 };
                                                                 time?: string;
+                                                                start_reason?: string;
                                                             }>;
                                                             magic_share_ended_items?: Array<{
                                                                 operator?: {
@@ -18049,6 +18261,61 @@ export default abstract class Client extends vault {
                                                                     element_token?: string;
                                                                     block_id?: string;
                                                                 };
+                                                                position?: {
+                                                                    block_id?: string;
+                                                                    block_y_ratio?: number;
+                                                                    updated_at?: number;
+                                                                };
+                                                                bitable_context?: {
+                                                                    table_id: string;
+                                                                    view_id?: string;
+                                                                    open_status?:
+                                                                        | "open"
+                                                                        | "close";
+                                                                    record_id?: string;
+                                                                    scroll_x?: number;
+                                                                    scroll_y?: number;
+                                                                    scroll_x_ratio?: number;
+                                                                    change_type?:
+                                                                        | "switch_view"
+                                                                        | "record_panel"
+                                                                        | "scroll";
+                                                                };
+                                                                sheet_context?: {
+                                                                    change_type:
+                                                                        | "switch_sheet"
+                                                                        | "select_cell"
+                                                                        | "scroll"
+                                                                        | "zoom";
+                                                                    sheet_id: string;
+                                                                    row?: number;
+                                                                    col?: number;
+                                                                    scroll_x?: number;
+                                                                    scroll_y?: number;
+                                                                    zoom?: number;
+                                                                    target_range?: {
+                                                                        start_row: number;
+                                                                        start_col: number;
+                                                                        end_row?: number;
+                                                                        end_col?: number;
+                                                                    };
+                                                                };
+                                                            }>;
+                                                            countdown_items?: Array<{
+                                                                action?: string;
+                                                                operator?: {
+                                                                    id?: string;
+                                                                    user_type?: number;
+                                                                    user_role?: number;
+                                                                    user_name?: string;
+                                                                };
+                                                                end_time?: string;
+                                                                event_time?: string;
+                                                                need_play_audio_at_end?: boolean;
+                                                                reminders_before_end_in_second?: Array<number>;
+                                                                seq_id?: string;
+                                                                countdown_set_time?: string;
+                                                                remain_minutes?: number;
                                                             }>;
                                                         };
                                                     }>;
@@ -18077,7 +18344,7 @@ export default abstract class Client extends vault {
                  *
                  * 获取会议事件列表
                  *
-                 * 获取会议中的事件列表，包括参会人加入或离开、发言、聊天、共享等事件
+                 * 获取会议中的事件列表，包括参会人加入或离开、发言、聊天、共享等事件。调用前请根据鉴权身份完成准备：使用 user_access_token 时，授权用户需已在目标会议中，并通过[获取用户活跃会议列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/user_active_meeting)获取 meeting_id；使用 tenant_access_token 时，应用 Bot 需先通过[加入会议](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/join)接口进入目标会议，并使用入会接口返回的 meeting_id。
                  */
                 events: async (
                     payload?: {
@@ -18166,6 +18433,8 @@ export default abstract class Client extends vault {
                                                 message_type?: number;
                                                 content?: string;
                                                 send_time?: string;
+                                                count?: number;
+                                                emoji_summary?: string;
                                             }>;
                                             magic_share_started_items?: Array<{
                                                 operator?: {
@@ -18180,6 +18449,7 @@ export default abstract class Client extends vault {
                                                     title?: string;
                                                 };
                                                 time?: string;
+                                                start_reason?: string;
                                             }>;
                                             magic_share_ended_items?: Array<{
                                                 operator?: {
@@ -18219,6 +18489,61 @@ export default abstract class Client extends vault {
                                                     element_token?: string;
                                                     block_id?: string;
                                                 };
+                                                position?: {
+                                                    block_id?: string;
+                                                    block_y_ratio?: number;
+                                                    updated_at?: number;
+                                                };
+                                                bitable_context?: {
+                                                    table_id: string;
+                                                    view_id?: string;
+                                                    open_status?:
+                                                        | "open"
+                                                        | "close";
+                                                    record_id?: string;
+                                                    scroll_x?: number;
+                                                    scroll_y?: number;
+                                                    scroll_x_ratio?: number;
+                                                    change_type?:
+                                                        | "switch_view"
+                                                        | "record_panel"
+                                                        | "scroll";
+                                                };
+                                                sheet_context?: {
+                                                    change_type:
+                                                        | "switch_sheet"
+                                                        | "select_cell"
+                                                        | "scroll"
+                                                        | "zoom";
+                                                    sheet_id: string;
+                                                    row?: number;
+                                                    col?: number;
+                                                    scroll_x?: number;
+                                                    scroll_y?: number;
+                                                    zoom?: number;
+                                                    target_range?: {
+                                                        start_row: number;
+                                                        start_col: number;
+                                                        end_row?: number;
+                                                        end_col?: number;
+                                                    };
+                                                };
+                                            }>;
+                                            countdown_items?: Array<{
+                                                action?: string;
+                                                operator?: {
+                                                    id?: string;
+                                                    user_type?: number;
+                                                    user_role?: number;
+                                                    user_name?: string;
+                                                };
+                                                end_time?: string;
+                                                event_time?: string;
+                                                need_play_audio_at_end?: boolean;
+                                                reminders_before_end_in_second?: Array<number>;
+                                                seq_id?: string;
+                                                countdown_set_time?: string;
+                                                remain_minutes?: number;
                                             }>;
                                         };
                                     }>;
@@ -18230,6 +18555,73 @@ export default abstract class Client extends vault {
                                 path
                             ),
                             method: "GET",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=vc&resource=bot&apiName=countdown&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=countdown&project=vc&resource=bot&version=v1 document }
+                 *
+                 * 操作会议倒计时
+                 *
+                 * 该接口用于会中操作倒计时，支持自定义时长、设置/延长/提前结束倒计时、关闭倒计时窗口。适用于会议控场场景
+                 */
+                countdown: async (
+                    payload?: {
+                        data: {
+                            meeting_id: string;
+                            action: string;
+                            duration?: string;
+                            need_play_audio_at_end?: boolean;
+                            reminder_before_end?: string;
+                        };
+                        params?: {
+                            user_id_type?: "user_id" | "union_id" | "open_id";
+                        };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    countdown?: {
+                                        end_time?: string;
+                                        seq_id?: string;
+                                        last_action?: string;
+                                        need_play_audio_at_end?: boolean;
+                                        operator?: {
+                                            id?: string;
+                                            user_type?: number;
+                                            user_role?: number;
+                                            user_name?: string;
+                                        };
+                                        reminders_before_end_in_seconds?: Array<number>;
+                                        countdown_set_time?: string;
+                                    };
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/vc/v1/bots/countdown`,
+                                path
+                            ),
+                            method: "POST",
                             data,
                             params,
                             headers,

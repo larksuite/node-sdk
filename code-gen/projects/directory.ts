@@ -46,7 +46,7 @@ export default abstract class Client extends device {
                  *
                  * 该接口用于恢复已离职的成员，恢复已离职成员至在职状态。
                  *
-                 * 注意：;- 恢复离职员工为在职，需要企业的版本在商业专业版及以上，可通过管理后台>设置>版本信息查看企业当前版本，且员工需要在离职 30 天内。恢复后，部分用户数据仍不可恢复，请谨慎调用。;- 待恢复成员的用户 ID 不能被企业内其他成员使用，可通过[批量获取员工列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/filter)接口查询用户ID是否存在。如有重复，请先离职对应的成员，否则接口会报错。;- 待恢复成员的手机号和邮箱不能被企业内其他成员使用，可通过[批量获取员工列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/filter)接口查询手机号/邮箱是否存在。如有重复，请先修改对应成员的信息，否则接口会报错。;- 本接口支持tenant_access_token和user_access_token，两种token的获取方式可参照[获取访问凭证](https://open.feishu.cn/document/ukTMukTMukTM/uMTNz4yM1MjLzUzM)。;  - 使用tenant_access_token时，只能在将离职员工恢复到当前应用通讯录授权范围内的部门之下。;  - 使用user_access_token 时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可恢复离职员工时，管理员管理范围取最大集。
+                 * 注意：;- 恢复离职员工为在职，需要企业的版本在商业专业版及以上，可通过管理后台>设置>版本信息查看企业当前版本，且员工需要在离职 30 天内。恢复后，部分用户数据仍不可恢复，请谨慎调用。;- 待恢复成员的用户 ID 不能被企业内其他成员使用，可通过[批量获取员工列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/filter)接口查询用户ID是否存在。如有重复，请先离职对应的成员，否则接口会报错。;- 待恢复成员的手机号和邮箱不能被企业内其他成员使用，可通过[批量获取员工列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/filter)接口查询手机号/邮箱是否存在。如有重复，请先修改对应成员的信息，否则接口会报错。;- 本接口支持tenant_access_token和user_access_token，两种token的获取方式可参照[获取访问凭证](https://open.feishu.cn/document/ukTMukTMukTM/uMTNz4yM1MjLzUzM)。; - 使用tenant_access_token时，只能在将离职员工恢复到当前应用通讯录授权范围内的部门之下。; - 使用user_access_token 时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可恢复离职员工时，管理员管理范围取最大集。
                  */
                 resurrect: async (
                     payload?: {
@@ -122,6 +122,9 @@ export default abstract class Client extends device {
                                 org_dimension_id_type?: string;
                                 group_id_type?: string;
                                 group_set_id_type?: string;
+                                user_auth_type?: "user" | "admin_user";
+                                with_agent?: boolean;
+                                with_agent_department?: boolean;
                             };
                         };
                         params?: {
@@ -253,7 +256,7 @@ export default abstract class Client extends device {
                  *
                  * 本接口用于离职员工。
                  *
-                 * 注意：;- 本接口支持tenant_access_token和user_access_token。;  - 使用tenant_access_token时，只能在当前应用的通讯录授权范围内离职员工。;    - 若员工归属于多个部门，应用需要有员工所有所属部门的权限，才能离职成功。;  - 使用user_access_token 时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可离职员工时，管理员管理范围取最大集。
+                 * 注意：;- 本接口支持tenant_access_token和user_access_token。; - 使用tenant_access_token时，只能在当前应用的通讯录授权范围内离职员工。; - 若员工归属于多个部门，应用需要有员工所有所属部门的权限，才能离职成功。; - 使用user_access_token 时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可离职员工时，管理员管理范围取最大集。
                  */
                 delete: async (
                     payload?: {
@@ -271,6 +274,7 @@ export default abstract class Client extends device {
                                     minutes_acceptor_employee_id?: string;
                                     survey_acceptor_employee_id?: string;
                                     anycross_acceptor_employee_id?: string;
+                                    agent_employee_acceptor_employee_id?: string;
                                 };
                             };
                         };
@@ -338,7 +342,7 @@ export default abstract class Client extends device {
                                         i18n_value?: Record<string, string>;
                                         default_locale?: string;
                                     };
-                                    name: {
+                                    name?: {
                                         default_value: string;
                                         i18n_value?: Record<string, string>;
                                         default_locale?: string;
@@ -487,7 +491,7 @@ export default abstract class Client extends device {
                  *
                  * 本接口用于更新在职/离职员工的信息、冻结/恢复员工。未传递的参数不会进行更新。;员工指飞书企业内身份为「Employee」的成员，等同于通讯录OpenAPI中的「User」。
                  *
-                 * - 员工状态的修改遵循生命周期流转的规则，具体规则详见 [Directory-员工管理-资源介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/resources-introduction) 。;- 本接口支持tenant_access_token和user_access_token，接口获取方式参考[获取访问凭证](https://open.feishu.cn/document/ukTMukTMukTM/uMTNz4yM1MjLzUzM);。;  - 使用tenant_access_token时，只能在当前应用的通讯录授权范围内更新员工信息。可在开发者后台 > 权限管理 > 通讯录权限 中查看。;    - 当变更员工的部门信息时，应用需要有变更前后的部门权限，才能变更成功。;  - 使用user_access_token 时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可更新员工信息时，管理员管理范围取最大集。管理员权限可查看帮助中心文档：[管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90#tabs0|lineguid-dU31C);- 变更「未加入」、「未激活」状态的员工的联系手机号、工作邮箱，会修改员工的登录凭证，并将员工重置为「未加入」状态，并发送邀请短信/邮件。其他状态的员工修改联系方式不影响登录凭证。;- 修改员工ID（employee_id）需要悉知以下影响：;  - 员工ID（employee_id）是员工在企业内的唯一ID，可能会被应用引用来实现各种内部逻辑，唯一ID修改之后可能会导致引用失败，导致所有引用且保存了‘被修改 ID 员工’的业务全部受影响。;- 更新离职状态的员工信息时，以下字段不可更新：;  - email、mobile、department_ids、leader_id、is_frozen、work_city_id
+                 * - 本接口支持 tenant_access_token 和 user_access_token，接口获取方式参考[获取访问凭证](https://open.feishu.cn/document/ukTMukTMukTM/uMTNz4yM1MjLzUzM);。; - 使用 tenant_access_token（应用身份）时，仅可在应用的授权范围内更新员工信息，可在「开发者后台 > 权限管理」查看授权范围。; - 使用 user_access_token（用户身份）时，通过 user_auth_type 指定鉴权身份，缺省为 admin_user ：; - admin_user （管理员身份）：按当前管理员的管理范围、分级分权及字段权限校验；同一用户拥有多个管理员身份时，管理范围取最大集。参考：[管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90) 。; - user （员工身份）：仅可更新自己的信息，可更新的字段按成员可自行修改字段的范围鉴权。参考[管理员允许成员自行修改信息](https://www.feishu.cn/hc/zh-CN/articles/360042994534-%E7%AE%A1%E7%90%86%E5%91%98%E5%85%81%E8%AE%B8%E6%88%90%E5%91%98%E8%87%AA%E8%A1%8C%E4%BF%AE%E6%94%B9%E4%BF%A1%E6%81%AF)。;- 当变更员工的部门信息时，应用需要有变更前后的部门权限，才能变更成功。;- 变更「未加入」、「未激活」状态的员工的联系手机号、工作邮箱，会修改员工的登录凭证，并将员工重置为「未加入」状态，并发送邀请短信/邮件。其他状态的员工修改联系方式不影响登录凭证。;- 修改员工ID（employee_id）需要悉知以下影响：; - 员工ID（employee_id）是员工在企业内的唯一ID，可能会被应用引用来实现各种内部逻辑，唯一ID修改之后可能会导致引用失败，导致所有引用且保存了‘被修改 ID 员工’的业务全部受影响。;- 更新离职状态的员工信息时，以下字段不可更新：email、mobile、department_ids、leader_id、is_frozen、work_city_id
                  */
                 patch: async (
                     payload?: {
@@ -504,7 +508,7 @@ export default abstract class Client extends device {
                                         i18n_value?: Record<string, string>;
                                         default_locale?: string;
                                     };
-                                    name: {
+                                    name?: {
                                         default_value: string;
                                         i18n_value?: Record<string, string>;
                                         default_locale?: string;
@@ -638,6 +642,7 @@ export default abstract class Client extends device {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            user_auth_type?: "user" | "admin_user";
                         };
                         path: { employee_id: string };
                     },
@@ -676,7 +681,7 @@ export default abstract class Client extends device {
                  *
                  * 本接口用于依据指定条件，批量获取符合条件的员工详情列表。;员工指飞书企业内身份为「Employee」的成员，等同于通讯录OpenAPI中的「User」
                  *
-                 * 注意：;- 本接口支持tenant_access_token和user_access_token;  - 使用tenant_access_token时，数据权限遵循应用的通讯录权限范围，返回的字段数据为应用有权限的字段。可通过[获取应用通讯录权限范围配置](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/application-v6/application/contacts_range_configuration)确定应用的通讯录权限范围。;  - 使用user_access_token时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可查看员工信息时，管理员管理范围取最大集。管理员权限可查看帮助中心文档： [管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90#tabs0|lineguid-dU31C)
+                 * 注意：;- 本接口支持tenant_access_token和user_access_token; - 使用tenant_access_token时，数据权限遵循应用的通讯录权限范围，返回的字段数据为应用有权限的字段。可通过[获取应用通讯录权限范围配置](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/application-v6/application/contacts_range_configuration)确定应用的通讯录权限范围。; - 使用user_access_token时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可查看员工信息时，管理员管理范围取最大集。管理员权限可查看帮助中心文档： [管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90#tabs0|lineguid-dU31C)
                  */
                 filter: async (
                     payload?: {
@@ -704,6 +709,8 @@ export default abstract class Client extends device {
                                 | "open_department_id";
                             is_admin_role?: boolean;
                             tenant_id?: string;
+                            with_agent?: boolean;
+                            user_auth_type?: "user" | "admin_user";
                         };
                     },
                     options?: IRequestOptions
@@ -1019,6 +1026,7 @@ export default abstract class Client extends device {
                                                 leaders?: Array<string>;
                                             }>;
                                             is_forbidden_delete_employee?: boolean;
+                                            is_agent?: boolean;
                                         };
                                         work_info?: {
                                             work_country_or_region?: string;
@@ -1169,7 +1177,7 @@ export default abstract class Client extends device {
                  *
                  * 本接口用于搜索员工信息，如通过关键词搜索员工的名称、手机号、邮箱等信息。;员工指飞书企业内身份为「Employee」的成员，等同于通讯录OpenAPI中的「User」。
                  *
-                 * 注意：;- 本接口支持tenant_access_token和user_access_token。;  - 使用tenant_access_token时，数据权限遵循应用的通讯录权限范围，返回的字段数据为应用有权限的字段。可通过[获取应用通讯录权限范围配置](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/application-v6/application/contacts_range_configuration)确定应用的通讯录权限范围。;  - 使用user_access_token时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可查看员工信息时，管理员管理范围取最大集。管理员权限可查看帮助中心文档：[管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90#tabs0|lineguid-dU31C);- 本接口无法搜索到外部企业或已离职的用户。
+                 * - 本接口支持 tenant_access_token 和 user_access_token，接口获取方式参考[获取访问凭证](https://open.feishu.cn/document/ukTMukTMukTM/uMTNz4yM1MjLzUzM);。; - 使用 tenant_access_token 时，仅可在应用的授权范围内搜索员工，可在「开发者后台 > 权限管理」查看授权范围。; - 使用 user_access_token 时，通过 user_auth_type 指定鉴权身份，缺省为 admin_user ：; - admin_user ：按当前管理员的管理范围、分级分权及字段权限校验；同一用户拥有多个管理员身份时，管理范围取最大集。参考：[管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90) 。; - user ：普通员工身份。按管理后台“安全合规 > 成员权限”中的搜索权限鉴权。详见[管理员设置搜索权限](https://www.feishu.cn/hc/zh-CN/articles/405946781714-%E7%AE%A1%E7%90%86%E5%91%98%E8%AE%BE%E7%BD%AE%E6%90%9C%E7%B4%A2%E6%9D%83%E9%99%90)。;- 本接口无法搜索到外部企业或已离职的用户。
                  */
                 search: async (
                     payload?: {
@@ -1198,6 +1206,7 @@ export default abstract class Client extends device {
                                 | "department_id";
                             is_admin_role?: boolean;
                             tenant_id?: string;
+                            user_auth_type?: "user" | "admin_user";
                         };
                     },
                     options?: IRequestOptions
@@ -1513,6 +1522,7 @@ export default abstract class Client extends device {
                                                 leaders?: Array<string>;
                                             }>;
                                             is_forbidden_delete_employee?: boolean;
+                                            is_agent?: boolean;
                                         };
                                         work_info?: {
                                             work_country_or_region?: string;
@@ -1663,7 +1673,7 @@ export default abstract class Client extends device {
                  *
                  * 本接口用于批量根据员工的ID查询员工的详情，比如员工姓名，手机号，邮箱，部门等信息。;员工指飞书企业内身份为「Employee」的成员，等同于通讯录OpenAPI中的「User」
                  *
-                 * 注意：;- 本接口支持tenant_access_token和user_access_token。;  - 使用tenant_access_token时，数据权限遵循应用的通讯录权限范围，返回的字段数据为应用有权限的字段。可通过[获取应用通讯录权限范围配置](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/application-v6/application/contacts_range_configuration)确定应用的通讯录权限范围。;  - 使用user_access_token时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可查看员工信息时，管理员管理范围取最大集。管理员权限可查看帮助中心文档： [管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90#tabs0|lineguid-dU31C)
+                 * - 本接口支持 tenant_access_token 和 user_access_token，接口获取方式参考[获取访问凭证](https://open.feishu.cn/document/ukTMukTMukTM/uMTNz4yM1MjLzUzM);。; - 使用 tenant_access_token 时，仅可在应用的授权范围内获取员工信息，可在「开发者后台 > 权限管理」查看授权范围。; - 使用 user_access_token 时，通过 user_auth_type 指定鉴权身份，缺省为 admin_user ：; - admin_user （管理员身份）：按当前管理员的管理范围、分级分权及字段权限校验；同一用户拥有多个管理员身份时，管理范围取最大集。参考：[管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90) 。; - user （员工身份）：普通员工身份。查询指定员工信息时，可查询的字段按管理后台“安全合规 > 成员权限”中的成员字段可见范围内该员工有权限的字段。参考[管理员设置成员字段可见范围](https://www.feishu.cn/hc/zh-CN/articles/360049067481-%E7%AE%A1%E7%90%86%E5%91%98%E8%AE%BE%E7%BD%AE%E6%88%90%E5%91%98%E5%AD%97%E6%AE%B5%E5%8F%AF%E8%A7%81%E8%8C%83%E5%9B%B4)。
                  */
                 mget: async (
                     payload?: {
@@ -1680,6 +1690,7 @@ export default abstract class Client extends device {
                             department_id_type?:
                                 | "department_id"
                                 | "open_department_id";
+                            user_auth_type?: "user" | "admin_user";
                         };
                     },
                     options?: IRequestOptions
@@ -1995,6 +2006,7 @@ export default abstract class Client extends device {
                                                 leaders?: Array<string>;
                                             }>;
                                             is_forbidden_delete_employee?: boolean;
+                                            is_agent?: boolean;
                                         };
                                         work_info?: {
                                             work_country_or_region?: string;
@@ -3052,7 +3064,7 @@ export default abstract class Client extends device {
                  *
                  * 本接口用于搜索部门信息，通过部门名称等关键词搜索部门信息，返回符合条件的部门列表。
                  *
-                 * 注意：;- 本接口支持tenant_access_token和user_access_token。;  - 使用tenant_access_token时，数据权限遵循应用的通讯录权限范围，返回的字段数据为应用有权限的字段。**考虑到数据安全仅返回最多前100条匹配项**，若需精准结果需要更准确的输入。;  - 使用user_access_token时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可查看员工信息时，管理员管理范围取最大集。
+                 * 注意：;- 本接口支持tenant_access_token和user_access_token。; - 使用tenant_access_token时，数据权限遵循应用的通讯录权限范围，返回的字段数据为应用有权限的字段。**考虑到数据安全仅返回最多前100条匹配项**，若需精准结果需要更准确的输入。; - 使用user_access_token时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可查看员工信息时，管理员管理范围取最大集。
                  */
                 search: async (
                     payload?: {
@@ -3211,7 +3223,7 @@ export default abstract class Client extends device {
                  *
                  * 该接口支持传入多个部门ID，返回每个部门的详细信息（如名称、负责人、子部门等）。
                  *
-                 * **注意**：;- 本接口支持tenant_access_token和user_access_token。;  - 使用tenant_access_token时，数据权限遵循应用的通讯录权限范围，返回的字段数据为应用有权限的字段。可通过[获取应用通讯录权限范围配置](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/application-v6/application/contacts_range_configuration)确定应用的通讯录权限范围。;  - 使用user_access_token时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可查看部门信息时，管理员管理范围取最大集。管理员权限可查看帮助中心文档： [管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90#tabs0|lineguid-dU31C);- 为增强飞书组织架构 OpenAPI 的灵活性，于 **2024 年 10 月 21 日**对该 API 接口做出了更新升级，升级内容包括：优化查询已删除部门信息的返回数据结构。;  - 升级前，查询已删除部门的信息时，不会返回部门负责人信息；升级后，查询已删除部门的信息时，返回数据中将包括部门负责人信息。
+                 * **注意**：;- 本接口支持tenant_access_token和user_access_token。; - 使用tenant_access_token时，数据权限遵循应用的通讯录权限范围，返回的字段数据为应用有权限的字段。可通过[获取应用通讯录权限范围配置](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/application-v6/application/contacts_range_configuration)确定应用的通讯录权限范围。; - 使用user_access_token时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可查看部门信息时，管理员管理范围取最大集。管理员权限可查看帮助中心文档： [管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90#tabs0|lineguid-dU31C);- 为增强飞书组织架构 OpenAPI 的灵活性，于 **2024 年 10 月 21 日**对该 API 接口做出了更新升级，升级内容包括：优化查询已删除部门信息的返回数据结构。; - 升级前，查询已删除部门的信息时，不会返回部门负责人信息；升级后，查询已删除部门的信息时，返回数据中将包括部门负责人信息。
                  */
                 mget: async (
                     payload?: {
@@ -3462,7 +3474,7 @@ export default abstract class Client extends device {
                  *
                  * 本接口用于依据指定条件，批量获取符合条件的部门详情列表。
                  *
-                 * 注意：;- 本接口支持tenant_access_token和user_access_token。;  - 使用tenant_access_token时，数据权限遵循应用的通讯录权限范围，返回的字段数据为应用有权限的字段。可以在开发者后台-应用详情-权限管理中查看通讯录授权范围。;  - 使用user_access_token时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可查看部门信息时，管理员管理范围取最大集。管理员权限可查看帮助中心文档： [管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90#tabs0|lineguid-dU31C)
+                 * 注意：;- 本接口支持tenant_access_token和user_access_token。; - 使用tenant_access_token时，数据权限遵循应用的通讯录权限范围，返回的字段数据为应用有权限的字段。可以在开发者后台-应用详情-权限管理中查看通讯录授权范围。; - 使用user_access_token时，默认为管理员用户，将校验管理员管理范围。当用户有多个管理员身份均可查看部门信息时，管理员管理范围取最大集。管理员权限可查看帮助中心文档： [管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90#tabs0|lineguid-dU31C)
                  */
                 filter: async (
                     payload?: {
@@ -3490,6 +3502,7 @@ export default abstract class Client extends device {
                                 | "department_id";
                             is_admin_role?: boolean;
                             tenant_id?: string;
+                            with_agent_department?: boolean;
                         };
                     },
                     options?: IRequestOptions

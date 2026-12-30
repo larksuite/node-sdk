@@ -83,7 +83,7 @@ export default abstract class Client extends human_authentication {
              *
              * 调用该接口在最新一条消息下方添加气泡样式的内容，当消息接收者点击气泡或者新消息到达后，气泡消失。
              *
-             * ![image.png](//sf3-cn.feishucdn.com/obj/open-platform-opendoc/05f992f251e9949661370b6c73aa6eda_DseiZlt09t.png?height=278&maxWidth=450&width=1383);;## 前提条件;;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 跟随气泡的效果在飞书客户端 v7.20 及以上版本生效。;- 仅支持在当前机器人与用户单聊的消息上添加跟随气泡，且消息需要符合：;;    - 消息是机器人发送的。;    - 消息是会话内最新的消息。;    - 消息发送后未超过 600 秒。;;## 注意事项;;添加跟随气泡后，会话内的用户点击气泡会自动转换为该用户发送的一条消息，你可以为应用订阅[接收消息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/events/receive)事件，接收用户发送的消息并判断是否为跟随气泡的内容。
+             * ![image.png](//sf3-cn.feishucdn.com/obj/open-platform-opendoc/05f992f251e9949661370b6c73aa6eda_DseiZlt09t.png?height=278&maxWidth=450&width=1383);;## 前提条件;;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 跟随气泡的效果在飞书客户端 v7.20 及以上版本生效。;- 仅支持在当前机器人与用户单聊的消息上添加跟随气泡，且消息需要符合：;; - 消息是机器人发送的。; - 消息是会话内最新的消息。; - 消息发送后未超过 600 秒。;;## 注意事项;;添加跟随气泡后，会话内的用户点击气泡会自动转换为该用户发送的一条消息，你可以为应用订阅[接收消息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/events/receive)事件，接收用户发送的消息并判断是否为跟随气泡的内容。
              */
             pushFollowUp: async (
                 payload?: {
@@ -242,7 +242,7 @@ export default abstract class Client extends human_authentication {
              *
              * 调用该接口把指定消息加急给目标用户，加急将通过飞书客户端和短信进行通知。了解加急可参见[加急功能](https://www.feishu.cn/hc/zh-CN/articles/360024757913)。
              *
-             * **注意**：短信加急将消耗企业的加急额度（可通过[管理后台](https://admin.feishu.cn/) > **费用中心** >  **权益数据** > **短信/电话加急** 查看当前额度），请慎重调用。;;## 前提条件;;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability) 。;- 确保机器人在被加急消息所属会话中。如果是群组，还需要确保群管理中设置了 **所有群成员可以加急**，或者设置了 **仅群主或管理员可以加急** 且机器人是管理员。;;## 使用限制;;- 只能加急当前机器人自己发送的消息。;- 加急用户的未读加急总数不能超过 200 条。;- 不支持加急[批量发送的消息](https://open.feishu.cn/document/ukTMukTMukTM/ucDO1EjL3gTNx4yN4UTM)。;- 加急[折叠会话](https://www.feishu.cn/hc/zh-CN/articles/360025267393)内的消息时，仅会在应用内推送提醒通知。
+             * **注意**：短信加急将消耗企业的加急额度（可通过[管理后台](https://admin.feishu.cn/) > **费用中心** > **权益数据** > **短信/电话加急** 查看当前额度），请慎重调用。;;## 前提条件;;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability) 。;- 确保机器人在被加急消息所属会话中。如果是群组，还需要确保群管理中设置了 **所有群成员可以加急**，或者设置了 **仅群主或管理员可以加急** 且机器人是管理员。;;## 使用限制;;- 只能加急当前机器人自己发送的消息。;- 加急用户的未读加急总数不能超过 200 条。;- 不支持加急[批量发送的消息](https://open.feishu.cn/document/ukTMukTMukTM/ucDO1EjL3gTNx4yN4UTM)。;- 加急[折叠会话](https://www.feishu.cn/hc/zh-CN/articles/360025267393)内的消息时，仅会在应用内推送提醒通知。
              */
             urgentSms: async (
                 payload?: {
@@ -593,7 +593,7 @@ export default abstract class Client extends human_authentication {
              *
              * 调用该接口回复指定消息。回复的内容支持文本、富文本、卡片、群名片、个人名片、图片、视频、文件等多种类型。
              *
-             * ## 前提条件;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。  ;- 回复用户消息（即单聊消息）时，用户需要在机器人的[可用范围](https://open.feishu.cn/document/home/introduction-to-scope-and-authorization/availability)内。;- 回复群消息时，机器人需要在群中，且拥有发言权限。;;## 使用限制;为避免消息发送频繁对用户造成打扰，向同一用户发送消息的限频为 ==5 QPS==、向同一群组发送消息的限频为群内机器人共享 ==5 QPS==。
+             * ## 前提条件;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。 ;- 回复用户消息（即单聊消息）时，用户需要在机器人的[可用范围](https://open.feishu.cn/document/home/introduction-to-scope-and-authorization/availability)内。;- 回复群消息时，机器人需要在群中，且拥有发言权限。;;## 使用限制;为避免消息发送频繁对用户造成打扰，向同一用户发送消息的限频为 ==5 QPS==、向同一群组发送消息的限频为群内机器人共享 ==5 QPS==。
              */
             reply: async (
                 payload?: {
@@ -602,6 +602,7 @@ export default abstract class Client extends human_authentication {
                         msg_type: string;
                         reply_in_thread?: boolean;
                         uuid?: string;
+                        send_mode?: string;
                     };
                     path: { message_id: string };
                 },
@@ -639,6 +640,7 @@ export default abstract class Client extends human_authentication {
                                         en_us?: string;
                                         ja_jp?: string;
                                     };
+                                    is_agent?: boolean;
                                 };
                                 body?: { content: string };
                                 mentions?: Array<{
@@ -652,6 +654,13 @@ export default abstract class Client extends human_authentication {
                                 message_app_link?: string;
                                 message_position?: string;
                                 thread_message_position?: string;
+                                sync_to_chat_info?: {
+                                    type: number;
+                                    thread_id?: string;
+                                    related_message_id: string;
+                                };
+                                chat_type?: string;
+                                chat_default_name?: string;
                             };
                         }
                     >({
@@ -770,6 +779,7 @@ export default abstract class Client extends human_authentication {
                                                             en_us?: string;
                                                             ja_jp?: string;
                                                         };
+                                                        is_agent?: boolean;
                                                     };
                                                     body?: { content: string };
                                                     mentions?: Array<{
@@ -783,6 +793,13 @@ export default abstract class Client extends human_authentication {
                                                     message_app_link?: string;
                                                     message_position?: string;
                                                     thread_message_position?: string;
+                                                    sync_to_chat_info?: {
+                                                        type: number;
+                                                        thread_id?: string;
+                                                        related_message_id: string;
+                                                    };
+                                                    chat_type?: string;
+                                                    chat_default_name?: string;
                                                 }>;
                                             };
                                         }
@@ -863,6 +880,7 @@ export default abstract class Client extends human_authentication {
                                             en_us?: string;
                                             ja_jp?: string;
                                         };
+                                        is_agent?: boolean;
                                     };
                                     body?: { content: string };
                                     mentions?: Array<{
@@ -876,6 +894,13 @@ export default abstract class Client extends human_authentication {
                                     message_app_link?: string;
                                     message_position?: string;
                                     thread_message_position?: string;
+                                    sync_to_chat_info?: {
+                                        type: number;
+                                        thread_id?: string;
+                                        related_message_id: string;
+                                    };
+                                    chat_type?: string;
+                                    chat_default_name?: string;
                                 }>;
                             };
                         }
@@ -910,6 +935,7 @@ export default abstract class Client extends human_authentication {
                     data: {
                         receive_id: string;
                         message_id_list: Array<string>;
+                        send_mode?: string;
                     };
                     params: {
                         receive_id_type:
@@ -957,6 +983,7 @@ export default abstract class Client extends human_authentication {
                                             en_us?: string;
                                             ja_jp?: string;
                                         };
+                                        is_agent?: boolean;
                                     };
                                     body?: { content: string };
                                     mentions?: Array<{
@@ -970,6 +997,13 @@ export default abstract class Client extends human_authentication {
                                     message_app_link?: string;
                                     message_position?: string;
                                     thread_message_position?: string;
+                                    sync_to_chat_info?: {
+                                        type: number;
+                                        thread_id?: string;
+                                        related_message_id: string;
+                                    };
+                                    chat_type?: string;
+                                    chat_default_name?: string;
                                 };
                                 invalid_message_id_list?: Array<string>;
                             };
@@ -1046,6 +1080,7 @@ export default abstract class Client extends human_authentication {
                                             en_us?: string;
                                             ja_jp?: string;
                                         };
+                                        is_agent?: boolean;
                                     };
                                     body?: { content: string };
                                     mentions?: Array<{
@@ -1059,6 +1094,13 @@ export default abstract class Client extends human_authentication {
                                     message_app_link?: string;
                                     message_position?: string;
                                     thread_message_position?: string;
+                                    sync_to_chat_info?: {
+                                        type: number;
+                                        thread_id?: string;
+                                        related_message_id: string;
+                                    };
+                                    chat_type?: string;
+                                    chat_default_name?: string;
                                 }>;
                             };
                         }
@@ -1095,6 +1137,7 @@ export default abstract class Client extends human_authentication {
                         msg_type: string;
                         content: string;
                         uuid?: string;
+                        send_mode?: string;
                     };
                     params: {
                         receive_id_type:
@@ -1139,6 +1182,7 @@ export default abstract class Client extends human_authentication {
                                         en_us?: string;
                                         ja_jp?: string;
                                     };
+                                    is_agent?: boolean;
                                 };
                                 body?: { content: string };
                                 mentions?: Array<{
@@ -1152,6 +1196,13 @@ export default abstract class Client extends human_authentication {
                                 message_app_link?: string;
                                 message_position?: string;
                                 thread_message_position?: string;
+                                sync_to_chat_info?: {
+                                    type: number;
+                                    thread_id?: string;
+                                    related_message_id: string;
+                                };
+                                chat_type?: string;
+                                chat_default_name?: string;
                             };
                         }
                     >({
@@ -1182,7 +1233,7 @@ export default abstract class Client extends human_authentication {
              */
             forward: async (
                 payload?: {
-                    data: { receive_id: string };
+                    data: { receive_id: string; send_mode?: string };
                     params: {
                         receive_id_type:
                             | "open_id"
@@ -1229,6 +1280,7 @@ export default abstract class Client extends human_authentication {
                                         en_us?: string;
                                         ja_jp?: string;
                                     };
+                                    is_agent?: boolean;
                                 };
                                 body?: { content: string };
                                 mentions?: Array<{
@@ -1242,6 +1294,13 @@ export default abstract class Client extends human_authentication {
                                 message_app_link?: string;
                                 message_position?: string;
                                 thread_message_position?: string;
+                                sync_to_chat_info?: {
+                                    type: number;
+                                    thread_id?: string;
+                                    related_message_id: string;
+                                };
+                                chat_type?: string;
+                                chat_default_name?: string;
                             };
                         }
                     >({
@@ -1309,6 +1368,7 @@ export default abstract class Client extends human_authentication {
                                         en_us?: string;
                                         ja_jp?: string;
                                     };
+                                    is_agent?: boolean;
                                 };
                                 body?: { content: string };
                                 mentions?: Array<{
@@ -1322,6 +1382,13 @@ export default abstract class Client extends human_authentication {
                                 message_app_link?: string;
                                 message_position?: string;
                                 thread_message_position?: string;
+                                sync_to_chat_info?: {
+                                    type: number;
+                                    thread_id?: string;
+                                    related_message_id: string;
+                                };
+                                chat_type?: string;
+                                chat_default_name?: string;
                             };
                         }
                     >({
@@ -1350,7 +1417,7 @@ export default abstract class Client extends human_authentication {
              *
              * 作为消息发送者，查询指定消息是否已读。接口只返回已读用户的信息，不返回未读用户的信息。
              *
-             * ## 前提条件;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)  。;- 查询消息已读信息时，机器人需要在待查询消息所在的会话内。;;## 使用限制;- 只能查询由当前机器人自己发送的、发送时间不超过 7 天的消息已读信息。;- 一次请求只能查询一条消息，不支持批量查询。
+             * ## 前提条件;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability) 。;- 查询消息已读信息时，机器人需要在待查询消息所在的会话内。;;## 使用限制;- 只能查询由当前机器人自己发送的、发送时间不超过 7 天的消息已读信息。;- 一次请求只能查询一条消息，不支持批量查询。
              */
             readUsers: async (
                 payload?: {
@@ -1407,13 +1474,14 @@ export default abstract class Client extends human_authentication {
              *
              * 通过模版消息卡片回复消息
              *
-             * ## 前提条件;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。  ;- 回复用户消息（即单聊消息）时，用户需要在机器人的[可用范围](https://open.feishu.cn/document/home/introduction-to-scope-and-authorization/availability)内。;- 回复群消息时，机器人需要在群中，且拥有发言权限。;;## 使用限制;为避免消息发送频繁对用户造成打扰，向同一用户发送消息的限频为 ==5 QPS==、向同一群组发送消息的限频为群内机器人共享 ==5 QPS==。
+             * ## 前提条件;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。 ;- 回复用户消息（即单聊消息）时，用户需要在机器人的[可用范围](https://open.feishu.cn/document/home/introduction-to-scope-and-authorization/availability)内。;- 回复群消息时，机器人需要在群中，且拥有发言权限。;;## 使用限制;为避免消息发送频繁对用户造成打扰，向同一用户发送消息的限频为 ==5 QPS==、向同一群组发送消息的限频为群内机器人共享 ==5 QPS==。
              */
             replyByCard: async (
                 payload?: {
                     data: {
                         reply_in_thread?: boolean;
                         uuid?: string;
+                        send_mode?: string;
                         template_id: string;
                         template_variable?: Record<string, any>;
                     };
@@ -1466,6 +1534,7 @@ export default abstract class Client extends human_authentication {
                                         en_us?: string;
                                         ja_jp?: string;
                                     };
+                                    is_agent?: boolean;
                                 };
                                 body?: { content: string };
                                 mentions?: Array<{
@@ -1479,6 +1548,13 @@ export default abstract class Client extends human_authentication {
                                 message_app_link?: string;
                                 message_position?: string;
                                 thread_message_position?: string;
+                                sync_to_chat_info?: {
+                                    type: number;
+                                    thread_id?: string;
+                                    related_message_id: string;
+                                };
+                                chat_type?: string;
+                                chat_default_name?: string;
                             };
                         }
                     >({
@@ -1510,6 +1586,7 @@ export default abstract class Client extends human_authentication {
                     data: {
                         receive_id: string;
                         uuid?: string;
+                        send_mode?: string;
                         template_id: string;
                         template_variable?: Record<string, any>;
                     };
@@ -1569,6 +1646,7 @@ export default abstract class Client extends human_authentication {
                                         en_us?: string;
                                         ja_jp?: string;
                                     };
+                                    is_agent?: boolean;
                                 };
                                 body?: { content: string };
                                 mentions?: Array<{
@@ -1582,6 +1660,13 @@ export default abstract class Client extends human_authentication {
                                 message_app_link?: string;
                                 message_position?: string;
                                 thread_message_position?: string;
+                                sync_to_chat_info?: {
+                                    type: number;
+                                    thread_id?: string;
+                                    related_message_id: string;
+                                };
+                                chat_type?: string;
+                                chat_default_name?: string;
                             };
                         }
                     >({
@@ -1663,6 +1748,7 @@ export default abstract class Client extends human_authentication {
                                         en_us?: string;
                                         ja_jp?: string;
                                     };
+                                    is_agent?: boolean;
                                 };
                                 body?: { content: string };
                                 mentions?: Array<{
@@ -1676,6 +1762,13 @@ export default abstract class Client extends human_authentication {
                                 message_app_link?: string;
                                 message_position?: string;
                                 thread_message_position?: string;
+                                sync_to_chat_info?: {
+                                    type: number;
+                                    thread_id?: string;
+                                    related_message_id: string;
+                                };
+                                chat_type?: string;
+                                chat_default_name?: string;
                             };
                         }
                     >({
@@ -2011,7 +2104,7 @@ export default abstract class Client extends human_authentication {
              *
              * 将当前调用接口的操作者（用户或机器人）加入指定群聊。
              *
-             * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 使用限制;;- 调用该接口仅支持加入公开群。;;    公开群是指的群类型，你可以调用[获取群信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat/get)接口，在返回结果中查看 `chat_type ` 参数取值是否为 `public`。;;- 操作内部群时，操作者必须与相应的群组在同一租户内。;;    内部群是指的群标签，你可以调用[获取群信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat/get)接口，在返回结果中查看 `chat_tag ` 参数取值是否为 `inner `。
+             * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 使用限制;;- 调用该接口仅支持加入公开群。;; 公开群是指的群类型，你可以调用[获取群信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat/get)接口，在返回结果中查看 `chat_type ` 参数取值是否为 `public`。;;- 操作内部群时，操作者必须与相应的群组在同一租户内。;; 内部群是指的群标签，你可以调用[获取群信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat/get)接口，在返回结果中查看 `chat_tag ` 参数取值是否为 `inner `。
              */
             meJoin: async (
                 payload?: {
@@ -2114,6 +2207,7 @@ export default abstract class Client extends human_authentication {
                                                     member_id?: string;
                                                     name?: string;
                                                     tenant_key?: string;
+                                                    is_agent?: boolean;
                                                 }>;
                                                 page_token?: string;
                                                 has_more?: boolean;
@@ -2176,6 +2270,7 @@ export default abstract class Client extends human_authentication {
                                     member_id?: string;
                                     name?: string;
                                     tenant_key?: string;
+                                    is_agent?: boolean;
                                 }>;
                                 page_token?: string;
                                 has_more?: boolean;
@@ -2462,7 +2557,7 @@ export default abstract class Client extends human_authentication {
              *
              * 通过 chat_id 解散指定群组。通过 API 解散群组后，群聊天记录将不会保存。
              *
-             * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 使用限制;;- 如果以应用身份（tenant_access_token）解散群，则应用机器人需要符合以下任一情况。;;    - 应用机器人是群主。;    - 应用机器人是群的创建者，且应用已开通 **更新应用所创建群的群信息**（im:chat:operate_as_owner）权限。;;- 如果以用户身份（user_access_token）解散群，需要该用户是群主。;;
+             * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 使用限制;;- 如果以应用身份（tenant_access_token）解散群，则应用机器人需要符合以下任一情况。;; - 应用机器人是群主。; - 应用机器人是群的创建者，且应用已开通 **更新应用所创建群的群信息**（im:chat:operate_as_owner）权限。;;- 如果以用户身份（user_access_token）解散群，需要该用户是群主。;;
              */
             delete: async (
                 payload?: {
@@ -2584,6 +2679,16 @@ export default abstract class Client extends human_authentication {
                             message_has_permission_setting?:
                                 | "all_members"
                                 | "not_anyone";
+                            white_list_setting?: {
+                                level?:
+                                    | "no_member"
+                                    | "only_admin_and_owner"
+                                    | "member_list";
+                                add_user_ids?: Array<string>;
+                                del_user_ids?: Array<string>;
+                                add_bot_ids?: Array<string>;
+                                del_bot_ids?: Array<string>;
+                            };
                         };
                         chat_type?: string;
                         group_message_type?: "chat" | "thread";
@@ -2821,6 +2926,7 @@ export default abstract class Client extends human_authentication {
                                 tenant_key?: string;
                                 user_count?: string;
                                 bot_count?: string;
+                                agent_count?: string;
                                 labels?: Array<string>;
                                 toolkit_ids?: Array<string>;
                                 restricted_mode_setting?: {
@@ -2834,6 +2940,21 @@ export default abstract class Client extends human_authentication {
                                     message_has_permission_setting?:
                                         | "all_members"
                                         | "not_anyone";
+                                    white_list_setting?: {
+                                        level?:
+                                            | "no_member"
+                                            | "only_admin_and_owner"
+                                            | "member_list";
+                                        users?: Array<{
+                                            user_id_type?: string;
+                                            user_id?: string;
+                                        }>;
+                                        bots?: Array<{
+                                            bot_id_type?: "app_id";
+                                            bot_id?: string;
+                                        }>;
+                                        hit_whitelist?: boolean;
+                                    };
                                 };
                                 urgent_setting?: "only_owner" | "all_members";
                                 video_conference_setting?:
@@ -3171,7 +3292,7 @@ export default abstract class Client extends human_authentication {
              *
              * 获取 [access_token](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-choose-which-type-of-token-to-use) 所代表的用户或者机器人所在的群列表。
              *
-             * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 注意事项;;- 请注意区分本接口和[获取群信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat/get)的请求 URL。;- 获取到的群列表中，不包含单聊（群模式为 `p2p`）。;- 查询参数  **user_id_type** 用于控制响应体中 owner_id 的类型，如果是获取机器人所在群列表该值可以不填。;
+             * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 注意事项;;- 请注意区分本接口和[获取群信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat/get)的请求 URL。;- 获取到的群列表中，不包含单聊（群模式为 `p2p`）。;- 查询参数 **user_id_type** 用于控制响应体中 owner_id 的类型，如果是获取机器人所在群列表该值可以不填。;
              */
             list: async (
                 payload?: {
@@ -3401,7 +3522,7 @@ export default abstract class Client extends human_authentication {
              *
              * 更新指定群组的发言权限，可设置为所有群成员可发言、仅群主或管理员可发言、指定群成员可发言。
              *
-             * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 使用限制;;- 如果以用户身份（user_access_token）调用本接口，则该用户必须是群组的群主，才可以更新群发言权限。;- 如果以应用身份（tenant_access_token）调用本接口，则该应用机器人需要符合以下任一情况才可以更新群发言权限。;    - 机器人是群组的群主。;    - 机器人是群组的创建者、具备==更新应用所创建群的群信息（im:chat:operate_as_owner）== 权限，且仍在群组内。
+             * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 使用限制;;- 如果以用户身份（user_access_token）调用本接口，则该用户必须是群组的群主，才可以更新群发言权限。;- 如果以应用身份（tenant_access_token）调用本接口，则该应用机器人需要符合以下任一情况才可以更新群发言权限。; - 机器人是群组的群主。; - 机器人是群组的创建者、具备==更新应用所创建群的群信息（im:chat:operate_as_owner）== 权限，且仍在群组内。
              */
             update: async (
                 payload?: {
@@ -5306,7 +5427,7 @@ export default abstract class Client extends human_authentication {
              *
              * 获取指定消息内包含的资源文件，包括音频、视频、图片和文件。成功调用后，返回二进制文件流下载文件。
              *
-             * ## 前提条件; ;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 机器人和待操作的消息需要在同一会话内。;;## 使用限制;- 仅支持下载 100 MB 以内的资源文件。;- 暂不支持获取表情包资源。;- 暂不支持获取合并转发消息中的子消息、卡片消息中的资源文件。如果请求时传入了合并转发消息或子消息的 ID、卡片消息 ID，则会返回错误码 234043。;- 不支持在当前接口内调整文件格式，你可以获取资源文件后，在本地自行调整。
+             * ## 前提条件; ;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 机器人和待操作的消息需要在同一会话内。;;## 使用限制;- 当 `type=file` 时，未使用 Range 分片下载仅支持下载小于 100 MB 的资源文件。对于 100 MB 及以上的文件，请在请求头中设置 `Range: bytes=<start>-<end>` 分片下载，并在本地合并；单次请求的分片大小不得超过 32 MB。;- 当 `type=image` 时，不支持 Range 分片下载，仅支持完整下载小于 100 MB 的图片资源。;- 暂不支持获取表情包资源。;- 不支持在当前接口内调整文件格式，你可以获取资源文件后，在本地自行调整。
              */
             get: async (
                 payload?: {
@@ -5385,7 +5506,7 @@ export default abstract class Client extends human_authentication {
              */
             forward: async (
                 payload?: {
-                    data: { receive_id: string };
+                    data: { receive_id: string; send_mode?: string };
                     params: {
                         receive_id_type:
                             | "open_id"
@@ -5432,6 +5553,7 @@ export default abstract class Client extends human_authentication {
                                         en_us?: string;
                                         ja_jp?: string;
                                     };
+                                    is_agent?: boolean;
                                 };
                                 body?: { content: string };
                                 mentions?: Array<{
@@ -5445,6 +5567,13 @@ export default abstract class Client extends human_authentication {
                                 message_app_link?: string;
                                 message_position?: string;
                                 thread_message_position?: string;
+                                sync_to_chat_info?: {
+                                    type: number;
+                                    thread_id?: string;
+                                    related_message_id: string;
+                                };
+                                chat_type?: string;
+                                chat_default_name?: string;
                             };
                         }
                     >({
@@ -5520,7 +5649,7 @@ export default abstract class Client extends human_authentication {
                  *
                  * 调用该接口在最新一条消息下方添加气泡样式的内容，当消息接收者点击气泡或者新消息到达后，气泡消失。
                  *
-                 * ![image.png](//sf3-cn.feishucdn.com/obj/open-platform-opendoc/05f992f251e9949661370b6c73aa6eda_DseiZlt09t.png?height=278&maxWidth=450&width=1383);;## 前提条件;;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 跟随气泡的效果在飞书客户端 v7.20 及以上版本生效。;- 仅支持在当前机器人与用户单聊的消息上添加跟随气泡，且消息需要符合：;;    - 消息是机器人发送的。;    - 消息是会话内最新的消息。;    - 消息发送后未超过 600 秒。;;## 注意事项;;添加跟随气泡后，会话内的用户点击气泡会自动转换为该用户发送的一条消息，你可以为应用订阅[接收消息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/events/receive)事件，接收用户发送的消息并判断是否为跟随气泡的内容。
+                 * ![image.png](//sf3-cn.feishucdn.com/obj/open-platform-opendoc/05f992f251e9949661370b6c73aa6eda_DseiZlt09t.png?height=278&maxWidth=450&width=1383);;## 前提条件;;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 跟随气泡的效果在飞书客户端 v7.20 及以上版本生效。;- 仅支持在当前机器人与用户单聊的消息上添加跟随气泡，且消息需要符合：;; - 消息是机器人发送的。; - 消息是会话内最新的消息。; - 消息发送后未超过 600 秒。;;## 注意事项;;添加跟随气泡后，会话内的用户点击气泡会自动转换为该用户发送的一条消息，你可以为应用订阅[接收消息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/events/receive)事件，接收用户发送的消息并判断是否为跟随气泡的内容。
                  */
                 pushFollowUp: async (
                     payload?: {
@@ -5682,7 +5811,7 @@ export default abstract class Client extends human_authentication {
                  *
                  * 调用该接口把指定消息加急给目标用户，加急将通过飞书客户端和短信进行通知。了解加急可参见[加急功能](https://www.feishu.cn/hc/zh-CN/articles/360024757913)。
                  *
-                 * **注意**：短信加急将消耗企业的加急额度（可通过[管理后台](https://admin.feishu.cn/) > **费用中心** >  **权益数据** > **短信/电话加急** 查看当前额度），请慎重调用。;;## 前提条件;;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability) 。;- 确保机器人在被加急消息所属会话中。如果是群组，还需要确保群管理中设置了 **所有群成员可以加急**，或者设置了 **仅群主或管理员可以加急** 且机器人是管理员。;;## 使用限制;;- 只能加急当前机器人自己发送的消息。;- 加急用户的未读加急总数不能超过 200 条。;- 不支持加急[批量发送的消息](https://open.feishu.cn/document/ukTMukTMukTM/ucDO1EjL3gTNx4yN4UTM)。;- 加急[折叠会话](https://www.feishu.cn/hc/zh-CN/articles/360025267393)内的消息时，仅会在应用内推送提醒通知。
+                 * **注意**：短信加急将消耗企业的加急额度（可通过[管理后台](https://admin.feishu.cn/) > **费用中心** > **权益数据** > **短信/电话加急** 查看当前额度），请慎重调用。;;## 前提条件;;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability) 。;- 确保机器人在被加急消息所属会话中。如果是群组，还需要确保群管理中设置了 **所有群成员可以加急**，或者设置了 **仅群主或管理员可以加急** 且机器人是管理员。;;## 使用限制;;- 只能加急当前机器人自己发送的消息。;- 加急用户的未读加急总数不能超过 200 条。;- 不支持加急[批量发送的消息](https://open.feishu.cn/document/ukTMukTMukTM/ucDO1EjL3gTNx4yN4UTM)。;- 加急[折叠会话](https://www.feishu.cn/hc/zh-CN/articles/360025267393)内的消息时，仅会在应用内推送提醒通知。
                  */
                 urgentSms: async (
                     payload?: {
@@ -6038,7 +6167,7 @@ export default abstract class Client extends human_authentication {
                  *
                  * 调用该接口回复指定消息。回复的内容支持文本、富文本、卡片、群名片、个人名片、图片、视频、文件等多种类型。
                  *
-                 * ## 前提条件;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。  ;- 回复用户消息（即单聊消息）时，用户需要在机器人的[可用范围](https://open.feishu.cn/document/home/introduction-to-scope-and-authorization/availability)内。;- 回复群消息时，机器人需要在群中，且拥有发言权限。;;## 使用限制;为避免消息发送频繁对用户造成打扰，向同一用户发送消息的限频为 ==5 QPS==、向同一群组发送消息的限频为群内机器人共享 ==5 QPS==。
+                 * ## 前提条件;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。 ;- 回复用户消息（即单聊消息）时，用户需要在机器人的[可用范围](https://open.feishu.cn/document/home/introduction-to-scope-and-authorization/availability)内。;- 回复群消息时，机器人需要在群中，且拥有发言权限。;;## 使用限制;为避免消息发送频繁对用户造成打扰，向同一用户发送消息的限频为 ==5 QPS==、向同一群组发送消息的限频为群内机器人共享 ==5 QPS==。
                  */
                 reply: async (
                     payload?: {
@@ -6047,6 +6176,7 @@ export default abstract class Client extends human_authentication {
                             msg_type: string;
                             reply_in_thread?: boolean;
                             uuid?: string;
+                            send_mode?: string;
                         };
                         path: { message_id: string };
                     },
@@ -6084,6 +6214,7 @@ export default abstract class Client extends human_authentication {
                                             en_us?: string;
                                             ja_jp?: string;
                                         };
+                                        is_agent?: boolean;
                                     };
                                     body?: { content: string };
                                     mentions?: Array<{
@@ -6097,6 +6228,13 @@ export default abstract class Client extends human_authentication {
                                     message_app_link?: string;
                                     message_position?: string;
                                     thread_message_position?: string;
+                                    sync_to_chat_info?: {
+                                        type: number;
+                                        thread_id?: string;
+                                        related_message_id: string;
+                                    };
+                                    chat_type?: string;
+                                    chat_default_name?: string;
                                 };
                             }
                         >({
@@ -6217,6 +6355,7 @@ export default abstract class Client extends human_authentication {
                                                                 en_us?: string;
                                                                 ja_jp?: string;
                                                             };
+                                                            is_agent?: boolean;
                                                         };
                                                         body?: {
                                                             content: string;
@@ -6232,6 +6371,13 @@ export default abstract class Client extends human_authentication {
                                                         message_app_link?: string;
                                                         message_position?: string;
                                                         thread_message_position?: string;
+                                                        sync_to_chat_info?: {
+                                                            type: number;
+                                                            thread_id?: string;
+                                                            related_message_id: string;
+                                                        };
+                                                        chat_type?: string;
+                                                        chat_default_name?: string;
                                                     }>;
                                                 };
                                             }
@@ -6312,6 +6458,7 @@ export default abstract class Client extends human_authentication {
                                                 en_us?: string;
                                                 ja_jp?: string;
                                             };
+                                            is_agent?: boolean;
                                         };
                                         body?: { content: string };
                                         mentions?: Array<{
@@ -6325,6 +6472,13 @@ export default abstract class Client extends human_authentication {
                                         message_app_link?: string;
                                         message_position?: string;
                                         thread_message_position?: string;
+                                        sync_to_chat_info?: {
+                                            type: number;
+                                            thread_id?: string;
+                                            related_message_id: string;
+                                        };
+                                        chat_type?: string;
+                                        chat_default_name?: string;
                                     }>;
                                 };
                             }
@@ -6359,6 +6513,7 @@ export default abstract class Client extends human_authentication {
                         data: {
                             receive_id: string;
                             message_id_list: Array<string>;
+                            send_mode?: string;
                         };
                         params: {
                             receive_id_type:
@@ -6406,6 +6561,7 @@ export default abstract class Client extends human_authentication {
                                                 en_us?: string;
                                                 ja_jp?: string;
                                             };
+                                            is_agent?: boolean;
                                         };
                                         body?: { content: string };
                                         mentions?: Array<{
@@ -6419,6 +6575,13 @@ export default abstract class Client extends human_authentication {
                                         message_app_link?: string;
                                         message_position?: string;
                                         thread_message_position?: string;
+                                        sync_to_chat_info?: {
+                                            type: number;
+                                            thread_id?: string;
+                                            related_message_id: string;
+                                        };
+                                        chat_type?: string;
+                                        chat_default_name?: string;
                                     };
                                     invalid_message_id_list?: Array<string>;
                                 };
@@ -6495,6 +6658,7 @@ export default abstract class Client extends human_authentication {
                                                 en_us?: string;
                                                 ja_jp?: string;
                                             };
+                                            is_agent?: boolean;
                                         };
                                         body?: { content: string };
                                         mentions?: Array<{
@@ -6508,6 +6672,13 @@ export default abstract class Client extends human_authentication {
                                         message_app_link?: string;
                                         message_position?: string;
                                         thread_message_position?: string;
+                                        sync_to_chat_info?: {
+                                            type: number;
+                                            thread_id?: string;
+                                            related_message_id: string;
+                                        };
+                                        chat_type?: string;
+                                        chat_default_name?: string;
                                     }>;
                                 };
                             }
@@ -6544,6 +6715,7 @@ export default abstract class Client extends human_authentication {
                             msg_type: string;
                             content: string;
                             uuid?: string;
+                            send_mode?: string;
                         };
                         params: {
                             receive_id_type:
@@ -6588,6 +6760,7 @@ export default abstract class Client extends human_authentication {
                                             en_us?: string;
                                             ja_jp?: string;
                                         };
+                                        is_agent?: boolean;
                                     };
                                     body?: { content: string };
                                     mentions?: Array<{
@@ -6601,6 +6774,13 @@ export default abstract class Client extends human_authentication {
                                     message_app_link?: string;
                                     message_position?: string;
                                     thread_message_position?: string;
+                                    sync_to_chat_info?: {
+                                        type: number;
+                                        thread_id?: string;
+                                        related_message_id: string;
+                                    };
+                                    chat_type?: string;
+                                    chat_default_name?: string;
                                 };
                             }
                         >({
@@ -6631,7 +6811,7 @@ export default abstract class Client extends human_authentication {
                  */
                 forward: async (
                     payload?: {
-                        data: { receive_id: string };
+                        data: { receive_id: string; send_mode?: string };
                         params: {
                             receive_id_type:
                                 | "open_id"
@@ -6678,6 +6858,7 @@ export default abstract class Client extends human_authentication {
                                             en_us?: string;
                                             ja_jp?: string;
                                         };
+                                        is_agent?: boolean;
                                     };
                                     body?: { content: string };
                                     mentions?: Array<{
@@ -6691,6 +6872,13 @@ export default abstract class Client extends human_authentication {
                                     message_app_link?: string;
                                     message_position?: string;
                                     thread_message_position?: string;
+                                    sync_to_chat_info?: {
+                                        type: number;
+                                        thread_id?: string;
+                                        related_message_id: string;
+                                    };
+                                    chat_type?: string;
+                                    chat_default_name?: string;
                                 };
                             }
                         >({
@@ -6758,6 +6946,7 @@ export default abstract class Client extends human_authentication {
                                             en_us?: string;
                                             ja_jp?: string;
                                         };
+                                        is_agent?: boolean;
                                     };
                                     body?: { content: string };
                                     mentions?: Array<{
@@ -6771,6 +6960,13 @@ export default abstract class Client extends human_authentication {
                                     message_app_link?: string;
                                     message_position?: string;
                                     thread_message_position?: string;
+                                    sync_to_chat_info?: {
+                                        type: number;
+                                        thread_id?: string;
+                                        related_message_id: string;
+                                    };
+                                    chat_type?: string;
+                                    chat_default_name?: string;
                                 };
                             }
                         >({
@@ -6799,7 +6995,7 @@ export default abstract class Client extends human_authentication {
                  *
                  * 作为消息发送者，查询指定消息是否已读。接口只返回已读用户的信息，不返回未读用户的信息。
                  *
-                 * ## 前提条件;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)  。;- 查询消息已读信息时，机器人需要在待查询消息所在的会话内。;;## 使用限制;- 只能查询由当前机器人自己发送的、发送时间不超过 7 天的消息已读信息。;- 一次请求只能查询一条消息，不支持批量查询。
+                 * ## 前提条件;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability) 。;- 查询消息已读信息时，机器人需要在待查询消息所在的会话内。;;## 使用限制;- 只能查询由当前机器人自己发送的、发送时间不超过 7 天的消息已读信息。;- 一次请求只能查询一条消息，不支持批量查询。
                  */
                 readUsers: async (
                     payload?: {
@@ -6856,13 +7052,14 @@ export default abstract class Client extends human_authentication {
                  *
                  * 通过模版消息卡片回复消息
                  *
-                 * ## 前提条件;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。  ;- 回复用户消息（即单聊消息）时，用户需要在机器人的[可用范围](https://open.feishu.cn/document/home/introduction-to-scope-and-authorization/availability)内。;- 回复群消息时，机器人需要在群中，且拥有发言权限。;;## 使用限制;为避免消息发送频繁对用户造成打扰，向同一用户发送消息的限频为 ==5 QPS==、向同一群组发送消息的限频为群内机器人共享 ==5 QPS==。
+                 * ## 前提条件;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。 ;- 回复用户消息（即单聊消息）时，用户需要在机器人的[可用范围](https://open.feishu.cn/document/home/introduction-to-scope-and-authorization/availability)内。;- 回复群消息时，机器人需要在群中，且拥有发言权限。;;## 使用限制;为避免消息发送频繁对用户造成打扰，向同一用户发送消息的限频为 ==5 QPS==、向同一群组发送消息的限频为群内机器人共享 ==5 QPS==。
                  */
                 replyByCard: async (
                     payload?: {
                         data: {
                             reply_in_thread?: boolean;
                             uuid?: string;
+                            send_mode?: string;
                             template_id: string;
                             template_variable?: Record<string, any>;
                         };
@@ -6915,6 +7112,7 @@ export default abstract class Client extends human_authentication {
                                             en_us?: string;
                                             ja_jp?: string;
                                         };
+                                        is_agent?: boolean;
                                     };
                                     body?: { content: string };
                                     mentions?: Array<{
@@ -6928,6 +7126,13 @@ export default abstract class Client extends human_authentication {
                                     message_app_link?: string;
                                     message_position?: string;
                                     thread_message_position?: string;
+                                    sync_to_chat_info?: {
+                                        type: number;
+                                        thread_id?: string;
+                                        related_message_id: string;
+                                    };
+                                    chat_type?: string;
+                                    chat_default_name?: string;
                                 };
                             }
                         >({
@@ -6959,6 +7164,7 @@ export default abstract class Client extends human_authentication {
                         data: {
                             receive_id: string;
                             uuid?: string;
+                            send_mode?: string;
                             template_id: string;
                             template_variable?: Record<string, any>;
                         };
@@ -7018,6 +7224,7 @@ export default abstract class Client extends human_authentication {
                                             en_us?: string;
                                             ja_jp?: string;
                                         };
+                                        is_agent?: boolean;
                                     };
                                     body?: { content: string };
                                     mentions?: Array<{
@@ -7031,6 +7238,13 @@ export default abstract class Client extends human_authentication {
                                     message_app_link?: string;
                                     message_position?: string;
                                     thread_message_position?: string;
+                                    sync_to_chat_info?: {
+                                        type: number;
+                                        thread_id?: string;
+                                        related_message_id: string;
+                                    };
+                                    chat_type?: string;
+                                    chat_default_name?: string;
                                 };
                             }
                         >({
@@ -7112,6 +7326,7 @@ export default abstract class Client extends human_authentication {
                                             en_us?: string;
                                             ja_jp?: string;
                                         };
+                                        is_agent?: boolean;
                                     };
                                     body?: { content: string };
                                     mentions?: Array<{
@@ -7125,6 +7340,13 @@ export default abstract class Client extends human_authentication {
                                     message_app_link?: string;
                                     message_position?: string;
                                     thread_message_position?: string;
+                                    sync_to_chat_info?: {
+                                        type: number;
+                                        thread_id?: string;
+                                        related_message_id: string;
+                                    };
+                                    chat_type?: string;
+                                    chat_default_name?: string;
                                 };
                             }
                         >({
@@ -7463,7 +7685,7 @@ export default abstract class Client extends human_authentication {
                  *
                  * 将当前调用接口的操作者（用户或机器人）加入指定群聊。
                  *
-                 * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 使用限制;;- 调用该接口仅支持加入公开群。;;    公开群是指的群类型，你可以调用[获取群信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat/get)接口，在返回结果中查看 `chat_type ` 参数取值是否为 `public`。;;- 操作内部群时，操作者必须与相应的群组在同一租户内。;;    内部群是指的群标签，你可以调用[获取群信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat/get)接口，在返回结果中查看 `chat_tag ` 参数取值是否为 `inner `。
+                 * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 使用限制;;- 调用该接口仅支持加入公开群。;; 公开群是指的群类型，你可以调用[获取群信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat/get)接口，在返回结果中查看 `chat_type ` 参数取值是否为 `public`。;;- 操作内部群时，操作者必须与相应的群组在同一租户内。;; 内部群是指的群标签，你可以调用[获取群信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat/get)接口，在返回结果中查看 `chat_tag ` 参数取值是否为 `inner `。
                  */
                 meJoin: async (
                     payload?: {
@@ -7571,6 +7793,7 @@ export default abstract class Client extends human_authentication {
                                                         member_id?: string;
                                                         name?: string;
                                                         tenant_key?: string;
+                                                        is_agent?: boolean;
                                                     }>;
                                                     page_token?: string;
                                                     has_more?: boolean;
@@ -7633,6 +7856,7 @@ export default abstract class Client extends human_authentication {
                                         member_id?: string;
                                         name?: string;
                                         tenant_key?: string;
+                                        is_agent?: boolean;
                                     }>;
                                     page_token?: string;
                                     has_more?: boolean;
@@ -7924,7 +8148,7 @@ export default abstract class Client extends human_authentication {
                  *
                  * 通过 chat_id 解散指定群组。通过 API 解散群组后，群聊天记录将不会保存。
                  *
-                 * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 使用限制;;- 如果以应用身份（tenant_access_token）解散群，则应用机器人需要符合以下任一情况。;;    - 应用机器人是群主。;    - 应用机器人是群的创建者，且应用已开通 **更新应用所创建群的群信息**（im:chat:operate_as_owner）权限。;;- 如果以用户身份（user_access_token）解散群，需要该用户是群主。;;
+                 * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 使用限制;;- 如果以应用身份（tenant_access_token）解散群，则应用机器人需要符合以下任一情况。;; - 应用机器人是群主。; - 应用机器人是群的创建者，且应用已开通 **更新应用所创建群的群信息**（im:chat:operate_as_owner）权限。;;- 如果以用户身份（user_access_token）解散群，需要该用户是群主。;;
                  */
                 delete: async (
                     payload?: {
@@ -8049,6 +8273,16 @@ export default abstract class Client extends human_authentication {
                                 message_has_permission_setting?:
                                     | "all_members"
                                     | "not_anyone";
+                                white_list_setting?: {
+                                    level?:
+                                        | "no_member"
+                                        | "only_admin_and_owner"
+                                        | "member_list";
+                                    add_user_ids?: Array<string>;
+                                    del_user_ids?: Array<string>;
+                                    add_bot_ids?: Array<string>;
+                                    del_bot_ids?: Array<string>;
+                                };
                             };
                             chat_type?: string;
                             group_message_type?: "chat" | "thread";
@@ -8295,6 +8529,7 @@ export default abstract class Client extends human_authentication {
                                     tenant_key?: string;
                                     user_count?: string;
                                     bot_count?: string;
+                                    agent_count?: string;
                                     labels?: Array<string>;
                                     toolkit_ids?: Array<string>;
                                     restricted_mode_setting?: {
@@ -8308,6 +8543,21 @@ export default abstract class Client extends human_authentication {
                                         message_has_permission_setting?:
                                             | "all_members"
                                             | "not_anyone";
+                                        white_list_setting?: {
+                                            level?:
+                                                | "no_member"
+                                                | "only_admin_and_owner"
+                                                | "member_list";
+                                            users?: Array<{
+                                                user_id_type?: string;
+                                                user_id?: string;
+                                            }>;
+                                            bots?: Array<{
+                                                bot_id_type?: "app_id";
+                                                bot_id?: string;
+                                            }>;
+                                            hit_whitelist?: boolean;
+                                        };
                                     };
                                     urgent_setting?:
                                         | "only_owner"
@@ -8651,7 +8901,7 @@ export default abstract class Client extends human_authentication {
                  *
                  * 获取 [access_token](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-choose-which-type-of-token-to-use) 所代表的用户或者机器人所在的群列表。
                  *
-                 * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 注意事项;;- 请注意区分本接口和[获取群信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat/get)的请求 URL。;- 获取到的群列表中，不包含单聊（群模式为 `p2p`）。;- 查询参数  **user_id_type** 用于控制响应体中 owner_id 的类型，如果是获取机器人所在群列表该值可以不填。;
+                 * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 注意事项;;- 请注意区分本接口和[获取群信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat/get)的请求 URL。;- 获取到的群列表中，不包含单聊（群模式为 `p2p`）。;- 查询参数 **user_id_type** 用于控制响应体中 owner_id 的类型，如果是获取机器人所在群列表该值可以不填。;
                  */
                 list: async (
                     payload?: {
@@ -8883,7 +9133,7 @@ export default abstract class Client extends human_authentication {
                  *
                  * 更新指定群组的发言权限，可设置为所有群成员可发言、仅群主或管理员可发言、指定群成员可发言。
                  *
-                 * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 使用限制;;- 如果以用户身份（user_access_token）调用本接口，则该用户必须是群组的群主，才可以更新群发言权限。;- 如果以应用身份（tenant_access_token）调用本接口，则该应用机器人需要符合以下任一情况才可以更新群发言权限。;    - 机器人是群组的群主。;    - 机器人是群组的创建者、具备==更新应用所创建群的群信息（im:chat:operate_as_owner）== 权限，且仍在群组内。
+                 * ## 前提条件;;应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;;## 使用限制;;- 如果以用户身份（user_access_token）调用本接口，则该用户必须是群组的群主，才可以更新群发言权限。;- 如果以应用身份（tenant_access_token）调用本接口，则该应用机器人需要符合以下任一情况才可以更新群发言权限。; - 机器人是群组的群主。; - 机器人是群组的创建者、具备==更新应用所创建群的群信息（im:chat:operate_as_owner）== 权限，且仍在群组内。
                  */
                 update: async (
                     payload?: {
@@ -10804,7 +11054,7 @@ export default abstract class Client extends human_authentication {
                  *
                  * 获取指定消息内包含的资源文件，包括音频、视频、图片和文件。成功调用后，返回二进制文件流下载文件。
                  *
-                 * ## 前提条件; ;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 机器人和待操作的消息需要在同一会话内。;;## 使用限制;- 仅支持下载 100 MB 以内的资源文件。;- 暂不支持获取表情包资源。;- 暂不支持获取合并转发消息中的子消息、卡片消息中的资源文件。如果请求时传入了合并转发消息或子消息的 ID、卡片消息 ID，则会返回错误码 234043。;- 不支持在当前接口内调整文件格式，你可以获取资源文件后，在本地自行调整。
+                 * ## 前提条件; ;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 机器人和待操作的消息需要在同一会话内。;;## 使用限制;- 当 `type=file` 时，未使用 Range 分片下载仅支持下载小于 100 MB 的资源文件。对于 100 MB 及以上的文件，请在请求头中设置 `Range: bytes=<start>-<end>` 分片下载，并在本地合并；单次请求的分片大小不得超过 32 MB。;- 当 `type=image` 时，不支持 Range 分片下载，仅支持完整下载小于 100 MB 的图片资源。;- 暂不支持获取表情包资源。;- 不支持在当前接口内调整文件格式，你可以获取资源文件后，在本地自行调整。
                  */
                 get: async (
                     payload?: {
@@ -10883,7 +11133,7 @@ export default abstract class Client extends human_authentication {
                  */
                 forward: async (
                     payload?: {
-                        data: { receive_id: string };
+                        data: { receive_id: string; send_mode?: string };
                         params: {
                             receive_id_type:
                                 | "open_id"
@@ -10930,6 +11180,7 @@ export default abstract class Client extends human_authentication {
                                             en_us?: string;
                                             ja_jp?: string;
                                         };
+                                        is_agent?: boolean;
                                     };
                                     body?: { content: string };
                                     mentions?: Array<{
@@ -10943,6 +11194,13 @@ export default abstract class Client extends human_authentication {
                                     message_app_link?: string;
                                     message_position?: string;
                                     thread_message_position?: string;
+                                    sync_to_chat_info?: {
+                                        type: number;
+                                        thread_id?: string;
+                                        related_message_id: string;
+                                    };
+                                    chat_type?: string;
+                                    chat_default_name?: string;
                                 };
                             }
                         >({
@@ -11494,12 +11752,7 @@ export default abstract class Client extends human_authentication {
                             {
                                 code?: number;
                                 msg?: string;
-                                data?: {
-                                    id?: string;
-                                    create_tag_fail_reason?: {
-                                        duplicate_id?: string;
-                                    };
-                                };
+                                data?: { id?: string };
                             }
                         >({
                             url: fillApiPath(
