@@ -7,6 +7,7 @@ import { IRequestOptions } from "@node-sdk/code-gen/types";
 import { IPayload } from "@node-sdk/client/types";
 import { HttpInstance } from "@node-sdk/typings/http";
 import { stringify } from "qs";
+import type { Readable } from "stream";
 import corehr from "./corehr";
 
 // auto gen
@@ -633,6 +634,7 @@ export default abstract class Client extends corehr {
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=stream&project=coworker&resource=session.message&version=v1 document }
                  *
                  * 获取回复流
+                 * 返回 Node.js 原始可读流，调用方需按 SSE 协议解析事件。
                  *
                  * 通过服务器发送事件（SSE）长连接实时接收一条 AI 回复的执行步骤、文本增量和最终状态。可直接订阅，也可从[获取回复事件](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/doubao/doubao-openapi/coworker-v1/session-message/events)切换到 SSE，两者共用同一条回复的事件游标。
                  */
@@ -642,41 +644,19 @@ export default abstract class Client extends corehr {
                     },
                     options?: IRequestOptions
                 ) => {
-                    const { headers, params, data, path } =
+                    const { headers, params, path } =
                         await this.formatPayload(payload, options);
 
                     return this.httpInstance
-                        .request<
-                            any,
-                            {
-                                code: number;
-                                msg: string;
-                                data?: {
-                                    message_id: string;
-                                    role: string;
-                                    status: string;
-                                    content_blocks: Array<{
-                                        type: string;
-                                        id?: string;
-                                        status?: string;
-                                        title?: string;
-                                        detail?: string;
-                                        delta?: string;
-                                    }>;
-                                    create_time: number;
-                                    error?: { code: number; message: string };
-                                    event_id: string;
-                                };
-                            }
-                        >({
+                        .request<any, Readable>({
                             url: fillApiPath(
                                 `${this.domain}/open-apis/coworker/v1/sessions/:session_id/messages/:message_id/stream`,
                                 path
                             ),
                             method: "GET",
-                            data,
+                            responseType: "stream",
                             params,
-                            headers,
+                            headers: { Accept: "text/event-stream", ...headers },
                             paramsSerializer: (params) =>
                                 stringify(params, { arrayFormat: "repeat" }),
                         })
