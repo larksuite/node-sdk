@@ -1376,6 +1376,9 @@ export default abstract class Client extends search_in_app {
                                 | "CATALOG"
                                 | "SLIDES"
                                 | "SHORTCUT"
+                                | "MIAODA"
+                                | "MIAODA_APP_DEVELOPMENT"
+                                | "HTML"
                             >;
                             folder_tokens?: Array<string>;
                             only_title?: boolean;
@@ -1396,6 +1399,7 @@ export default abstract class Client extends search_in_app {
                             my_edit_time?: { start?: number; end?: number };
                             my_comment_time?: { start?: number; end?: number };
                             original_creator_ids?: Array<string>;
+                            secure_label_ids?: Array<string>;
                         };
                         wiki_filter?: {
                             creator_ids?: Array<string>;
@@ -1411,6 +1415,9 @@ export default abstract class Client extends search_in_app {
                                 | "CATALOG"
                                 | "SLIDES"
                                 | "SHORTCUT"
+                                | "MIAODA"
+                                | "MIAODA_APP_DEVELOPMENT"
+                                | "HTML"
                             >;
                             space_ids?: Array<string>;
                             only_title?: boolean;
@@ -1431,6 +1438,7 @@ export default abstract class Client extends search_in_app {
                             my_edit_time?: { start?: number; end?: number };
                             my_comment_time?: { start?: number; end?: number };
                             original_creator_ids?: Array<string>;
+                            secure_label_ids?: Array<string>;
                         };
                         page_token?: string;
                         page_size?: number;
@@ -1577,6 +1585,9 @@ export default abstract class Client extends search_in_app {
                                 | "CATALOG"
                                 | "SLIDES"
                                 | "SHORTCUT"
+                                | "MIAODA"
+                                | "MIAODA_APP_DEVELOPMENT"
+                                | "HTML"
                             >;
                             folder_tokens?: Array<string>;
                             only_title?: boolean;
@@ -1597,6 +1608,7 @@ export default abstract class Client extends search_in_app {
                             my_edit_time?: { start?: number; end?: number };
                             my_comment_time?: { start?: number; end?: number };
                             original_creator_ids?: Array<string>;
+                            secure_label_ids?: Array<string>;
                         };
                         wiki_filter?: {
                             creator_ids?: Array<string>;
@@ -1612,6 +1624,9 @@ export default abstract class Client extends search_in_app {
                                 | "CATALOG"
                                 | "SLIDES"
                                 | "SHORTCUT"
+                                | "MIAODA"
+                                | "MIAODA_APP_DEVELOPMENT"
+                                | "HTML"
                             >;
                             space_ids?: Array<string>;
                             only_title?: boolean;
@@ -1632,6 +1647,7 @@ export default abstract class Client extends search_in_app {
                             my_edit_time?: { start?: number; end?: number };
                             my_comment_time?: { start?: number; end?: number };
                             original_creator_ids?: Array<string>;
+                            secure_label_ids?: Array<string>;
                         };
                         page_token?: string;
                         page_size?: number;
@@ -3072,6 +3088,9 @@ export default abstract class Client extends search_in_app {
                                     | "CATALOG"
                                     | "SLIDES"
                                     | "SHORTCUT"
+                                    | "MIAODA"
+                                    | "MIAODA_APP_DEVELOPMENT"
+                                    | "HTML"
                                 >;
                                 folder_tokens?: Array<string>;
                                 only_title?: boolean;
@@ -3095,6 +3114,7 @@ export default abstract class Client extends search_in_app {
                                     end?: number;
                                 };
                                 original_creator_ids?: Array<string>;
+                                secure_label_ids?: Array<string>;
                             };
                             wiki_filter?: {
                                 creator_ids?: Array<string>;
@@ -3110,6 +3130,9 @@ export default abstract class Client extends search_in_app {
                                     | "CATALOG"
                                     | "SLIDES"
                                     | "SHORTCUT"
+                                    | "MIAODA"
+                                    | "MIAODA_APP_DEVELOPMENT"
+                                    | "HTML"
                                 >;
                                 space_ids?: Array<string>;
                                 only_title?: boolean;
@@ -3133,6 +3156,7 @@ export default abstract class Client extends search_in_app {
                                     end?: number;
                                 };
                                 original_creator_ids?: Array<string>;
+                                secure_label_ids?: Array<string>;
                             };
                             page_token?: string;
                             page_size?: number;
@@ -3281,6 +3305,9 @@ export default abstract class Client extends search_in_app {
                                     | "CATALOG"
                                     | "SLIDES"
                                     | "SHORTCUT"
+                                    | "MIAODA"
+                                    | "MIAODA_APP_DEVELOPMENT"
+                                    | "HTML"
                                 >;
                                 folder_tokens?: Array<string>;
                                 only_title?: boolean;
@@ -3304,6 +3331,7 @@ export default abstract class Client extends search_in_app {
                                     end?: number;
                                 };
                                 original_creator_ids?: Array<string>;
+                                secure_label_ids?: Array<string>;
                             };
                             wiki_filter?: {
                                 creator_ids?: Array<string>;
@@ -3319,6 +3347,9 @@ export default abstract class Client extends search_in_app {
                                     | "CATALOG"
                                     | "SLIDES"
                                     | "SHORTCUT"
+                                    | "MIAODA"
+                                    | "MIAODA_APP_DEVELOPMENT"
+                                    | "HTML"
                                 >;
                                 space_ids?: Array<string>;
                                 only_title?: boolean;
@@ -3342,6 +3373,7 @@ export default abstract class Client extends search_in_app {
                                     end?: number;
                                 };
                                 original_creator_ids?: Array<string>;
+                                secure_label_ids?: Array<string>;
                             };
                             page_token?: string;
                             page_size?: number;

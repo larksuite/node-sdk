@@ -450,7 +450,12 @@ export default abstract class Client extends gtm_ai {
              *
              * 获取全部客服技能。
              */
-            list: async (payload?: {}, options?: IRequestOptions) => {
+            list: async (
+                payload?: {
+                    params?: { helpdesk_id?: string };
+                },
+                options?: IRequestOptions
+            ) => {
                 const { headers, params, data, path } =
                     await this.formatPayload(payload, options);
 
@@ -548,7 +553,9 @@ export default abstract class Client extends gtm_ai {
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=category&version=v1 document }
              *
-             * list all categories
+             * 获取全部知识库分类 - meta
+             *
+             * 该接口用于获取服务台知识库所有分类
              */
             list: async (
                 payload?: {
@@ -1158,6 +1165,7 @@ export default abstract class Client extends gtm_ai {
             searchWithIterator: async (
                 payload?: {
                     params: {
+                        helpdesk_id?: string;
                         query: string;
                         base64?: string;
                         page_token?: string;
@@ -1294,6 +1302,7 @@ export default abstract class Client extends gtm_ai {
             search: async (
                 payload?: {
                     params: {
+                        helpdesk_id?: string;
                         query: string;
                         base64?: string;
                         page_token?: string;
@@ -1476,6 +1485,7 @@ export default abstract class Client extends gtm_ai {
              */
             get: async (
                 payload?: {
+                    params?: { helpdesk_id?: string };
                     path?: { id?: string };
                 },
                 options?: IRequestOptions
@@ -1973,6 +1983,7 @@ export default abstract class Client extends gtm_ai {
              */
             get: async (
                 payload?: {
+                    params?: { helpdesk_id?: string };
                     path: { ticket_id: string };
                 },
                 options?: IRequestOptions
@@ -2109,6 +2120,8 @@ export default abstract class Client extends gtm_ai {
             list: async (
                 payload?: {
                     params?: {
+                        chat_id?: string;
+                        helpdesk_id?: string;
                         ticket_id?: string;
                         agent_id?: string;
                         closed_by_id?: string;
@@ -2325,6 +2338,7 @@ export default abstract class Client extends gtm_ai {
                         solved?: number;
                         channel?: number;
                     };
+                    params?: { helpdesk_id?: string };
                     path: { ticket_id: string };
                 },
                 options?: IRequestOptions
@@ -2438,7 +2452,9 @@ export default abstract class Client extends gtm_ai {
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=helpdesk&resource=ticket_customized_field&version=v1 document }
              *
-             * get ticket customized field
+             * 获取工单自定义字段
+             *
+             * 该接口用于获取工单自定义字段详情。
              */
             get: async (
                 payload?: {
@@ -2628,7 +2644,9 @@ export default abstract class Client extends gtm_ai {
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=ticket_customized_field&version=v1 document }
              *
-             * list the ticket customized fields
+             * 获取全部工单自定义字段
+             *
+             * 该接口用于获取全部工单自定义字段。
              */
             list: async (
                 payload?: {
@@ -2706,7 +2724,9 @@ export default abstract class Client extends gtm_ai {
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=patch&project=helpdesk&resource=ticket_customized_field&version=v1 document }
              *
-             * update the ticket customized field
+             * 更新工单自定义字段
+             *
+             * 该接口用于更新自定义字段。
              */
             patch: async (
                 payload?: {
@@ -2747,7 +2767,9 @@ export default abstract class Client extends gtm_ai {
              *
              * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=helpdesk&resource=ticket_customized_field&version=v1 document }
              *
-             * create ticket customized field
+             * 创建工单自定义字段
+             *
+             * 该接口用于创建自定义字段
              */
             create: async (
                 payload?: {
@@ -3242,7 +3264,7 @@ export default abstract class Client extends gtm_ai {
             },
         },
         /**
-         * ticket_message
+         * ticket.message
          */
         ticketMessage: {
             /**
@@ -3840,7 +3862,12 @@ export default abstract class Client extends gtm_ai {
                  *
                  * 获取全部客服技能。
                  */
-                list: async (payload?: {}, options?: IRequestOptions) => {
+                list: async (
+                    payload?: {
+                        params?: { helpdesk_id?: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
                     const { headers, params, data, path } =
                         await this.formatPayload(payload, options);
 
@@ -3938,7 +3965,9 @@ export default abstract class Client extends gtm_ai {
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=category&version=v1 document }
                  *
-                 * list all categories
+                 * 获取全部知识库分类 - meta
+                 *
+                 * 该接口用于获取服务台知识库所有分类
                  */
                 list: async (
                     payload?: {
@@ -4566,6 +4595,7 @@ export default abstract class Client extends gtm_ai {
                 searchWithIterator: async (
                     payload?: {
                         params: {
+                            helpdesk_id?: string;
                             query: string;
                             base64?: string;
                             page_token?: string;
@@ -4704,6 +4734,7 @@ export default abstract class Client extends gtm_ai {
                 search: async (
                     payload?: {
                         params: {
+                            helpdesk_id?: string;
                             query: string;
                             base64?: string;
                             page_token?: string;
@@ -4886,6 +4917,7 @@ export default abstract class Client extends gtm_ai {
                  */
                 get: async (
                     payload?: {
+                        params?: { helpdesk_id?: string };
                         path?: { id?: string };
                     },
                     options?: IRequestOptions
@@ -5395,6 +5427,7 @@ export default abstract class Client extends gtm_ai {
                  */
                 get: async (
                     payload?: {
+                        params?: { helpdesk_id?: string };
                         path: { ticket_id: string };
                     },
                     options?: IRequestOptions
@@ -5531,6 +5564,8 @@ export default abstract class Client extends gtm_ai {
                 list: async (
                     payload?: {
                         params?: {
+                            chat_id?: string;
+                            helpdesk_id?: string;
                             ticket_id?: string;
                             agent_id?: string;
                             closed_by_id?: string;
@@ -5747,6 +5782,7 @@ export default abstract class Client extends gtm_ai {
                             solved?: number;
                             channel?: number;
                         };
+                        params?: { helpdesk_id?: string };
                         path: { ticket_id: string };
                     },
                     options?: IRequestOptions
@@ -5869,7 +5905,9 @@ export default abstract class Client extends gtm_ai {
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=helpdesk&resource=ticket_customized_field&version=v1 document }
                  *
-                 * get ticket customized field
+                 * 获取工单自定义字段
+                 *
+                 * 该接口用于获取工单自定义字段详情。
                  */
                 get: async (
                     payload?: {
@@ -6061,7 +6099,9 @@ export default abstract class Client extends gtm_ai {
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=ticket_customized_field&version=v1 document }
                  *
-                 * list the ticket customized fields
+                 * 获取全部工单自定义字段
+                 *
+                 * 该接口用于获取全部工单自定义字段。
                  */
                 list: async (
                     payload?: {
@@ -6139,7 +6179,9 @@ export default abstract class Client extends gtm_ai {
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=patch&project=helpdesk&resource=ticket_customized_field&version=v1 document }
                  *
-                 * update the ticket customized field
+                 * 更新工单自定义字段
+                 *
+                 * 该接口用于更新自定义字段。
                  */
                 patch: async (
                     payload?: {
@@ -6183,7 +6225,9 @@ export default abstract class Client extends gtm_ai {
                  *
                  * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=helpdesk&resource=ticket_customized_field&version=v1 document }
                  *
-                 * create ticket customized field
+                 * 创建工单自定义字段
+                 *
+                 * 该接口用于创建自定义字段
                  */
                 create: async (
                     payload?: {
@@ -6702,7 +6746,7 @@ export default abstract class Client extends gtm_ai {
                 },
             },
             /**
-             * ticket_message
+             * ticket.message
              */
             ticketMessage: {
                 /**

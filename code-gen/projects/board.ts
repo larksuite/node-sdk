@@ -63,7 +63,10 @@ export default abstract class Client extends block {
                             {
                                 code?: number;
                                 msg?: string;
-                                data?: { client_token: string };
+                                data?: {
+                                    client_token: string;
+                                    previous_revision?: string;
+                                };
                             }
                         >({
                             url: fillApiPath(
@@ -118,6 +121,7 @@ export default abstract class Client extends block {
                                 data?: {
                                     node_id?: string;
                                     extra?: Record<string, Array<string>>;
+                                    previous_revision?: string;
                                 };
                             }
                         >({
@@ -402,7 +406,6 @@ export default abstract class Client extends block {
                                                 | "control"
                                                 | "entity"
                                                 | "data_base"
-                                                | "boundary"
                                                 | "queue"
                                                 | "collection"
                                                 | "actor_lifeline"
@@ -1262,7 +1265,6 @@ export default abstract class Client extends block {
                                         | "control"
                                         | "entity"
                                         | "data_base"
-                                        | "boundary"
                                         | "queue"
                                         | "collection"
                                         | "actor_lifeline"
@@ -1823,6 +1825,7 @@ export default abstract class Client extends block {
                                 data?: {
                                     ids: Array<string>;
                                     client_token?: string;
+                                    previous_revision?: string;
                                 };
                             }
                         >({
@@ -1989,7 +1992,11 @@ export default abstract class Client extends block {
                     return this.httpInstance
                         .request<
                             any,
-                            { code?: number; msg?: string; data?: {} }
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: { previous_revision?: string };
+                            }
                         >({
                             url: fillApiPath(
                                 `${this.domain}/open-apis/board/v1/whiteboards/:whiteboard_id/update_theme`,

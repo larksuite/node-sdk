@@ -339,6 +339,11 @@ export default abstract class Client extends mindnote {
                                         duration?: string;
                                         url?: string;
                                         note_id?: string;
+                                        generated_source?: {
+                                            source_type?: string;
+                                            source_entity_id?: string;
+                                        };
+                                        status?: number;
                                     };
                                 };
                             }
@@ -551,10 +556,11 @@ export default abstract class Client extends mindnote {
                  *
                  * 获取妙记AI产物
                  *
-                 * 通过妙记唯一标识minute_token获取AI产物
+                 * 通过妙记唯一标识minute_token获取妙记总结、章节、待办、关键词、逐字稿等AI产物
                  */
                 artifacts: async (
                     payload?: {
+                        params?: { need_artifact_status?: boolean };
                         path: { minute_token: string };
                     },
                     options?: IRequestOptions
@@ -585,6 +591,38 @@ export default abstract class Client extends mindnote {
                                     }>;
                                     keywords?: Array<string>;
                                     transcript?: string;
+                                    artifact_status?: {
+                                        summary?: {
+                                            status?:
+                                                | "completed"
+                                                | "generating"
+                                                | "skipped";
+                                        };
+                                        minute_chapters?: {
+                                            status?:
+                                                | "completed"
+                                                | "generating"
+                                                | "skipped";
+                                        };
+                                        minute_todos?: {
+                                            status?:
+                                                | "completed"
+                                                | "generating"
+                                                | "skipped";
+                                        };
+                                        keywords?: {
+                                            status?:
+                                                | "completed"
+                                                | "generating"
+                                                | "skipped";
+                                        };
+                                        transcript?: {
+                                            status?:
+                                                | "completed"
+                                                | "generating"
+                                                | "skipped";
+                                        };
+                                    };
                                 };
                             }
                         >({
@@ -593,6 +631,103 @@ export default abstract class Client extends mindnote {
                                 path
                             ),
                             method: "GET",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=minutes&resource=minute&apiName=clip&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=clip&project=minutes&resource=minute&version=v1 document }
+                 *
+                 * 创建妙记片段
+                 *
+                 * 基于一篇已完成的妙记及指定的时间范围，创建一篇新的妙记片段。接口成功响应表示妙记片段已提交创建，不代表文字记录和媒体文件已生成完成，文字记录和媒体文件将在后台异步生成。
+                 *
+                 * - 妙记必须存在、已生成完成、不在回收站中且不能处于审核失败状态。;- 妙记片段不能继续创建子片段。;- 调用用户必须拥有创建该妙记片段的权限，并通过数据访问控制检查。;- 妙记所有者必须有足够的存储空间。;- 每个时间范围必须大于 1000 毫秒；重叠或相邻范围会被合并。
+                 */
+                clip: async (
+                    payload?: {
+                        data: {
+                            time_ranges: Array<{
+                                start_time?: string;
+                                end_time?: string;
+                            }>;
+                            title?: string;
+                        };
+                        path: { minute_token: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: { minute_url?: string };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/minutes/v1/minutes/:minute_token/clip`,
+                                path
+                            ),
+                            method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=minutes&resource=minute&apiName=upload&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=upload&project=minutes&resource=minute&version=v1 document }
+                 *
+                 * 云空间文件生成妙记
+                 *
+                 * 先获取云空间文件的token，再根据给定的云空间文件token生成妙记。云空间文件token的获取方式请参考[云空间文件概述](https://open.feishu.cn/document/docs/drive-v1/file/file-overview)
+                 *
+                 * - 以user_access_token（用户身份访问令牌）发起请求时，用户需要对云空间文件具有下载权限。你可以使用[获取云文档权限设置](https://open.feishu.cn/document/server-docs/docs/permission/permission-public/get-2)或在云文档页面->分享->权限设置中检查“谁可以创建副本、打印和下载”。
+                 */
+                upload: async (
+                    payload?: {
+                        data: { file_token: string };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: { minute_url?: string };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/minutes/v1/minutes/upload`,
+                                path
+                            ),
+                            method: "POST",
                             data,
                             params,
                             headers,

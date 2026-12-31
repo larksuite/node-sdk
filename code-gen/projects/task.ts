@@ -6129,6 +6129,7 @@ export default abstract class Client extends subscriptions {
                                 text_deliveries?: Array<string>;
                             };
                             update_fields: Array<string>;
+                            execution_id?: string;
                         };
                         params?: { user_id_type?: string };
                         path: { task_guid: string };
@@ -7464,6 +7465,7 @@ export default abstract class Client extends subscriptions {
                             reply_to_comment_id?: string;
                             resource_type?: string;
                             resource_id?: string;
+                            execution_id?: string;
                         };
                         params?: { user_id_type?: string };
                     },
@@ -9115,7 +9117,7 @@ export default abstract class Client extends subscriptions {
                  *
                  * 创建自定义字段
                  *
-                 * 创建一个自定义字段，并将其加入一个资源上（目前资源只支持清单）。创建自定义字段必须提供字段名称，类型和相应类型的设置。;;目前任务自定义字段支持数字(number)，成员(member)，日期(datetime)，单选(single_select),多选(multi_select), 文本(text)几种类型。分别使用"number_setting", "member_setting", "datetime_setting", "single_select_setting", "multi_select_setting","text_setting"来设置。;;例如创建一个数字类型的自定义字段，并添加到guid为"ec5ed63d-a4a9-44de-a935-7ba243471c0a"的清单，可以这样发请求。;;```;POST /task/v2/custom_fields;{;    "name": "价格",;    "type": "number",;    "resource_type": "tasklist",;    "resource_id": "ec5ed63d-a4a9-44de-a935-7ba243471c0a",;    "number_setting": {;         "format": "cny",;         "decimal_count": 2,;         "separator": "thousand";    };};```;表示创建一个叫做“价格”的自定义字段，保留两位小数。在界面上显示时采用人民币的格式，并显示千分位分隔符。;;类似的，创建一个单选字段，可以这样调用接口：;```;POST /task/v2/custom_fields;{;  "name": "优先级",;  "type": "single_select",;  "resource_type": "tasklist",;  "resource_id":  "ec5ed63d-a4a9-44de-a935-7ba243471c0a",;  "single_select_setting": {;    "options": [;       {;          "name": "高",;          "color_index": 1;       },;       {;          "name": "中",;          "color_index": 11;       },;       {;          "name": "低",;          "color_index": 16;       };   ];  };};```;表示创建一个叫“优先级”的单选，包含“高”，“中”，“低”三个选项，每个选项设置一个颜色值。
+                 * 创建一个自定义字段，并将其加入一个资源上（目前资源只支持清单）。创建自定义字段必须提供字段名称，类型和相应类型的设置。;;目前任务自定义字段支持数字(number)，成员(member)，日期(datetime)，单选(single_select),多选(multi_select), 文本(text)几种类型。分别使用"number_setting", "member_setting", "datetime_setting", "single_select_setting", "multi_select_setting","text_setting"来设置。;;例如创建一个数字类型的自定义字段，并添加到guid为"ec5ed63d-a4a9-44de-a935-7ba243471c0a"的清单，可以这样发请求。;;```;POST /task/v2/custom_fields;{; "name": "价格",; "type": "number",; "resource_type": "tasklist",; "resource_id": "ec5ed63d-a4a9-44de-a935-7ba243471c0a",; "number_setting": {; "format": "cny",; "decimal_count": 2,; "separator": "thousand"; };};```;表示创建一个叫做“价格”的自定义字段，保留两位小数。在界面上显示时采用人民币的格式，并显示千分位分隔符。;;类似的，创建一个单选字段，可以这样调用接口：;```;POST /task/v2/custom_fields;{; "name": "优先级",; "type": "single_select",; "resource_type": "tasklist",; "resource_id": "ec5ed63d-a4a9-44de-a935-7ba243471c0a",; "single_select_setting": {; "options": [; {; "name": "高",; "color_index": 1; },; {; "name": "中",; "color_index": 11; },; {; "name": "低",; "color_index": 16; }; ]; };};```;表示创建一个叫“优先级”的单选，包含“高”，“中”，“低”三个选项，每个选项设置一个颜色值。
                  *
                  * 在一个资源上创建自定义字段需要该资源的可编辑权限。
                  */
@@ -9292,7 +9294,7 @@ export default abstract class Client extends subscriptions {
                  *
                  * 更新自定义字段
                  *
-                 * 更新一个自定义字段的名称和设定。更新时，将`update_fields`字段中填写所有要修改的任务字段名，同时在`custom_field`字段中填写要修改的字段的新值即可。自定义字段不允许修改类型，只能根据类型修改其设置。;;`update_fields`支持更新的字段包括：;;* `name`：自定义字段名称;* `number_setting` ：数字类型设置（当且仅当要更新的自定义字段类型是数字时);* `member_setting` ：人员类型设置（当且仅当要更新的自定义字段类型是人员时);* `datetime_setting` ：日期类型设置 (当且仅当要更新的自定义字段类型是日期时);* `single_select_setting`：单选类型设置 (当且仅当要更新的自定义字段类型是单选时);* `multi_select_setting`：多选类型设置 (当且仅当要更新的自定义字段类型是多选时);* `text_setting`: 文本类型设置（目前文本类型没有可设置项）;;当更改某个设置时，如果不填写一个字段，表示不覆盖原有的设定。比如，对于一个数字，原有的setting是:;```json;"number_setting": {;     "format": "normal",;     "decimal_count": 2,;     "separator": "none",;     "custom_symbol": "L",;     "custom_symbol_position": "right";};```;;使用如下参数调用接口：;```;PATCH /task/v2/custom_fields/:custom_field_guid;{;  "custom_field": {;    "number_setting": {;      "decimal_count": 4;    };  },;  "update_fields": ["number_setting"];};```;;表示仅仅将小数位数从2改为4，其余的设置`format`, `separator`, `custom_field`等都不变。;;对于单选/多选类型的自定义字段，其设定是一个选项列表。更新时，使用方式接近使用App的界面。使用者不必传入字段的所有选项，而是只需要提供最终希望界面可见（is_hidden=false) 的选项。原有字段中的选项如果没有出现在输入中，则被置为`is_hidden=true`并放到所有可见选项之后。;;对于某一个更新的选项，如果提供了option_guid，将视作更新该选项（此时option_guid必须存在于当前字段，否则会返回错误）；如果不提供，将视作新建一个选项（新的选项的option_guid会在response中被返回)。;;例如，一个单选字段原来有3个选项A，B，C，D。其中C是隐藏的。用户可以这样更新选项：;;```;PATCH /task/v2/custom_fields/:custom_field_guid;{;   "custom_field": {;      "single_select_setting": {;         "options": [;            {;               "name": "E",;               "color_index": 25;            },;            {;               "guid": "<option_guid of A>";               "name": "A2";            },;            {;               "guid": "<option_guid of C>",;            },;         ];      };   },;   "update_fields": ["single_select_setting"];};```;;调用后最终得到了新的选项列表E, A, C, B, D。其中：;;* 选项E被新建出来，其`color_index`被设为了25。;* 选项A被更新，其名称被改为了"A2"。但其color_index因为没有设置而保持不变；;* 选项整体顺序遵循用户的输入顺序，即E，A，C。同时E，A，C作为直接的输入，其is_hidden均被设为了false，其中，C原本是is_hidden=true，也会被设置为is_hidden=false。;* 选项B和D因为用户没有输入，其`is_hidden`被置为了true，并且被放到了所有用户输入的选项之后。;;如果只是单纯的希望修改用户可见的选项的顺序，比如从原本的选项A,B,C修改为C,B,A，可以这样调用接口：;```;PATCH /task/v2/custom_fields/:custom_field_guid;{;   "custom_field": {;      "single_select_setting": {;         "optoins": [;            {;               "guid": "<option_guid_of_C>";            },;            {;               "guid": "<option_guid of B>";            },;            {;               "guid": "<option_guid of A>",;            },;         ];      };   },;  "update_fields": ["single_select_setting"];};```;;如果希望直接将字段里的所有选项都标记为不可见，可以这样调用接口：;```;PATCH /task/v2/custom_fields/:custom_field_guid;{;  "custom_field": {;      "single_select_setting": {;         "optoins": [];      };   },;  "update_fields": ["single_select_setting"];};```;;更新单选/多选字段的选项必须满足“可见选项名字不能重复”的约束。否则会返回错误。开发者需要自行保证输入的选项名不可以重复。;;如希望只更新单个选项，或者希望单独设置某个选项的is_hidden，本接口无法支持，但可以使用[更新自定义字段选项](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/task-v2/custom_field-option/patch)接口实现。
+                 * 更新一个自定义字段的名称和设定。更新时，将`update_fields`字段中填写所有要修改的任务字段名，同时在`custom_field`字段中填写要修改的字段的新值即可。自定义字段不允许修改类型，只能根据类型修改其设置。;;`update_fields`支持更新的字段包括：;;* `name`：自定义字段名称;* `number_setting` ：数字类型设置（当且仅当要更新的自定义字段类型是数字时);* `member_setting` ：人员类型设置（当且仅当要更新的自定义字段类型是人员时);* `datetime_setting` ：日期类型设置 (当且仅当要更新的自定义字段类型是日期时);* `single_select_setting`：单选类型设置 (当且仅当要更新的自定义字段类型是单选时);* `multi_select_setting`：多选类型设置 (当且仅当要更新的自定义字段类型是多选时);* `text_setting`: 文本类型设置（目前文本类型没有可设置项）;;当更改某个设置时，如果不填写一个字段，表示不覆盖原有的设定。比如，对于一个数字，原有的setting是:;```json;"number_setting": {; "format": "normal",; "decimal_count": 2,; "separator": "none",; "custom_symbol": "L",; "custom_symbol_position": "right";};```;;使用如下参数调用接口：;```;PATCH /task/v2/custom_fields/:custom_field_guid;{; "custom_field": {; "number_setting": {; "decimal_count": 4; }; },; "update_fields": ["number_setting"];};```;;表示仅仅将小数位数从2改为4，其余的设置`format`, `separator`, `custom_field`等都不变。;;对于单选/多选类型的自定义字段，其设定是一个选项列表。更新时，使用方式接近使用App的界面。使用者不必传入字段的所有选项，而是只需要提供最终希望界面可见（is_hidden=false) 的选项。原有字段中的选项如果没有出现在输入中，则被置为`is_hidden=true`并放到所有可见选项之后。;;对于某一个更新的选项，如果提供了option_guid，将视作更新该选项（此时option_guid必须存在于当前字段，否则会返回错误）；如果不提供，将视作新建一个选项（新的选项的option_guid会在response中被返回)。;;例如，一个单选字段原来有3个选项A，B，C，D。其中C是隐藏的。用户可以这样更新选项：;;```;PATCH /task/v2/custom_fields/:custom_field_guid;{; "custom_field": {; "single_select_setting": {; "options": [; {; "name": "E",; "color_index": 25; },; {; "guid": "<option_guid of A>"; "name": "A2"; },; {; "guid": "<option_guid of C>",; },; ]; }; },; "update_fields": ["single_select_setting"];};```;;调用后最终得到了新的选项列表E, A, C, B, D。其中：;;* 选项E被新建出来，其`color_index`被设为了25。;* 选项A被更新，其名称被改为了"A2"。但其color_index因为没有设置而保持不变；;* 选项整体顺序遵循用户的输入顺序，即E，A，C。同时E，A，C作为直接的输入，其is_hidden均被设为了false，其中，C原本是is_hidden=true，也会被设置为is_hidden=false。;* 选项B和D因为用户没有输入，其`is_hidden`被置为了true，并且被放到了所有用户输入的选项之后。;;如果只是单纯的希望修改用户可见的选项的顺序，比如从原本的选项A,B,C修改为C,B,A，可以这样调用接口：;```;PATCH /task/v2/custom_fields/:custom_field_guid;{; "custom_field": {; "single_select_setting": {; "optoins": [; {; "guid": "<option_guid_of_C>"; },; {; "guid": "<option_guid of B>"; },; {; "guid": "<option_guid of A>",; },; ]; }; },; "update_fields": ["single_select_setting"];};```;;如果希望直接将字段里的所有选项都标记为不可见，可以这样调用接口：;```;PATCH /task/v2/custom_fields/:custom_field_guid;{; "custom_field": {; "single_select_setting": {; "optoins": []; }; },; "update_fields": ["single_select_setting"];};```;;更新单选/多选字段的选项必须满足“可见选项名字不能重复”的约束。否则会返回错误。开发者需要自行保证输入的选项名不可以重复。;;如希望只更新单个选项，或者希望单独设置某个选项的is_hidden，本接口无法支持，但可以使用[更新自定义字段选项](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/task-v2/custom_field-option/patch)接口实现。
                  *
                  * 更新自定义字段需要拥有自定义字段的编辑权限。
                  */
@@ -10157,6 +10159,7 @@ export default abstract class Client extends subscriptions {
                             resource_type?: string;
                             resource_id: string;
                             file: Buffer | fs.ReadStream;
+                            execution_id?: string;
                         };
                         params?: {
                             user_id_type?: "open_id" | "union_id" | "user_id";
@@ -10412,7 +10415,7 @@ export default abstract class Client extends subscriptions {
                  *
                  * 更新自定义字段选项
                  *
-                 * 根据一个自定义字段的GUID和其选项的GUID，更新该选项的数据。要更新的字段必须是单选或者多选类型，且要更新的字段必须归属于该字段。;;更新时，将`update_fields`字段中填写所有要修改的任务字段名，同时在`option`字段中填写要修改的字段的新值即可。`update_fields`支持的字段包括：;;* `name`:  选项名称;* `color_index`: 选项的颜色索引值;* `is_hidden`: 是否从界面上隐藏;* `insert_before`: 将当前option放到同字段某个option之前的那个option_guid。;* `insert_after`: 将当前option放到同字段某个option之后的那个option_guid。
+                 * 根据一个自定义字段的GUID和其选项的GUID，更新该选项的数据。要更新的字段必须是单选或者多选类型，且要更新的字段必须归属于该字段。;;更新时，将`update_fields`字段中填写所有要修改的任务字段名，同时在`option`字段中填写要修改的字段的新值即可。`update_fields`支持的字段包括：;;* `name`: 选项名称;* `color_index`: 选项的颜色索引值;* `is_hidden`: 是否从界面上隐藏;* `insert_before`: 将当前option放到同字段某个option之前的那个option_guid。;* `insert_after`: 将当前option放到同字段某个option之后的那个option_guid。
                  *
                  * 更新选项需要自定义字段的编辑权限
                  */
@@ -10541,7 +10544,7 @@ export default abstract class Client extends subscriptions {
                  *
                  * 订阅任务更新事件
                  *
-                 * - 订阅范围;  - 使用应用身份，订阅当前应用所负责的任务的变更事件;  - 使用用户身份，订阅当前用户所创建、负责、关注的任务的变更事件;
+                 * - 订阅范围; - 使用应用身份，订阅当前应用所负责的任务的变更事件; - 使用用户身份，订阅当前用户所创建、负责、关注的任务的变更事件;
                  */
                 taskSubscription: async (
                     payload?: {

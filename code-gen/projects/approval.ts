@@ -1369,6 +1369,7 @@ export default abstract class Client extends application {
                         definition_code?: string;
                         start_timestamp?: string;
                         end_timestamp?: string;
+                        keyword?: string;
                         user_id_type?: "user_id" | "union_id" | "open_id";
                     };
                 },
@@ -1492,6 +1493,7 @@ export default abstract class Client extends application {
                         definition_code?: string;
                         start_timestamp?: string;
                         end_timestamp?: string;
+                        keyword?: string;
                         user_id_type?: "user_id" | "union_id" | "open_id";
                     };
                 },
@@ -2407,11 +2409,12 @@ export default abstract class Client extends application {
                     params: {
                         page_size?: number;
                         page_token?: string;
-                        topic: "1" | "2" | "3" | "17" | "18";
+                        topic: "1" | "2" | "17" | "18";
                         locale?: "zh-CN" | "en-US" | "ja-JP";
                         definition_code?: string;
                         start_timestamp?: string;
                         end_timestamp?: string;
+                        keyword?: string;
                         user_id_type?: "user_id" | "union_id" | "open_id";
                     };
                 },
@@ -2549,11 +2552,12 @@ export default abstract class Client extends application {
                     params: {
                         page_size?: number;
                         page_token?: string;
-                        topic: "1" | "2" | "3" | "17" | "18";
+                        topic: "1" | "2" | "17" | "18";
                         locale?: "zh-CN" | "en-US" | "ja-JP";
                         definition_code?: string;
                         start_timestamp?: string;
                         end_timestamp?: string;
+                        keyword?: string;
                         user_id_type?: "user_id" | "union_id" | "open_id";
                     };
                 },
@@ -2853,6 +2857,11 @@ export default abstract class Client extends application {
                                 | "AUTO_PASS"
                                 | "SUPERVISOR"
                                 | "DEPARTMENT_MANAGER";
+                            empty_auto_pass?: boolean;
+                            empty_assignee_list?: Array<{
+                                type: number;
+                                user_id: string;
+                            }>;
                         }>;
                         settings?: {
                             revert_interval?: number;
@@ -3007,6 +3016,11 @@ export default abstract class Client extends application {
                                         approver_range_ids?: Array<string>;
                                     }>;
                                     require_signature?: boolean;
+                                    empty_auto_pass?: boolean;
+                                    empty_assignee_list?: Array<{
+                                        type: number;
+                                        user_id: string;
+                                    }>;
                                 }>;
                                 viewers: Array<{
                                     type:
@@ -3029,6 +3043,64 @@ export default abstract class Client extends application {
                             path
                         ),
                         method: "GET",
+                        data,
+                        params,
+                        headers,
+                        paramsSerializer: (params) =>
+                            stringify(params, { arrayFormat: "repeat" }),
+                    })
+                    .catch((e) => {
+                        this.logger.error(formatErrors(e));
+                        throw e;
+                    });
+            },
+            /**
+             * {@link https://open.feishu.cn/api-explorer?project=approval&resource=approval&apiName=search_launchable&version=v4 click to debug }
+             *
+             * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=search_launchable&project=approval&resource=approval&version=v4 document }
+             *
+             * 搜索可发起的审批定义
+             *
+             * 搜索当前用户身份可发起的审批定义。该接口适合在用户只提供审批关键词、还没有 approval_code 时调用，用于定位可发起的原生审批定义或三方审批发起链接。
+             */
+            searchLaunchable: async (
+                payload?: {
+                    data?: {
+                        keyword?: string;
+                        locale?: string;
+                        page_size?: number;
+                        page_token?: string;
+                    };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                return this.httpInstance
+                    .request<
+                        any,
+                        {
+                            code?: number;
+                            msg?: string;
+                            data?: {
+                                approvals?: Array<{
+                                    approval_code?: string;
+                                    approval_name?: string;
+                                    description?: string;
+                                    is_external?: boolean;
+                                    create_link?: string;
+                                }>;
+                                page_token?: string;
+                                has_more?: boolean;
+                            };
+                        }
+                    >({
+                        url: fillApiPath(
+                            `${this.domain}/open-apis/approval/v4/approvals/search_launchable`,
+                            path
+                        ),
+                        method: "POST",
                         data,
                         params,
                         headers,
@@ -3298,6 +3370,8 @@ export default abstract class Client extends application {
                                                     commentator: string;
                                                     extra?: string;
                                                 }>;
+                                                has_more?: boolean;
+                                                page_token?: string;
                                             };
                                         }
                                     )?.data || {};
@@ -3375,6 +3449,8 @@ export default abstract class Client extends application {
                                     commentator: string;
                                     extra?: string;
                                 }>;
+                                has_more?: boolean;
+                                page_token?: string;
                             };
                         }
                     >({
@@ -3525,7 +3601,7 @@ export default abstract class Client extends application {
              *
              * 该接口用于获取三方审批的状态。支持传入三方审批定义 Code、三方审批实例 ID、审批人 ID 或 审批任务状态查询条件，获取满足条件的三方审批任务状态。
              *
-             * ## 使用示例;;该接口支持多种参数的组合，具体请参考请求体示例：;;- 通过 instance_ids 获取指定实例的任务状态时，instance_ids为必须字段;;    ```json;    {;        "instance_ids": ["oa_159160304"];    };    ```;;- 通过 user_ids 获取指定用户的任务状态时，approval_codes、user_ids、status为必须字段;;    ```json;    {;        "approval_codes": ["B7B65FFE-C2GC-452F-9F0F-9AA8352363D6"],;        "user_ids": ["112321"],;        "status": "PENDING";    };    ```;;- 通过 status 获取指定状态的所有任务时，approval_codes、status为必须字段;;    ``` json;    {;        "approval_codes": [;            "E78F1022-A166-447C-8320-E151DA90D70F";        ],;        "status": "PENDING";    };    ```;;- 通过 page_token获取下一批数据时，page_token为必须字段
+             * ## 使用示例;;该接口支持多种参数的组合，具体请参考请求体示例：;;- 通过 instance_ids 获取指定实例的任务状态时，instance_ids为必须字段;; ```json; {; "instance_ids": ["oa_159160304"]; }; ```;;- 通过 user_ids 获取指定用户的任务状态时，approval_codes、user_ids、status为必须字段;; ```json; {; "approval_codes": ["B7B65FFE-C2GC-452F-9F0F-9AA8352363D6"],; "user_ids": ["112321"],; "status": "PENDING"; }; ```;;- 通过 status 获取指定状态的所有任务时，approval_codes、status为必须字段;; ``` json; {; "approval_codes": [; "E78F1022-A166-447C-8320-E151DA90D70F"; ],; "status": "PENDING"; }; ```;;- 通过 page_token获取下一批数据时，page_token为必须字段
              */
             list: async (
                 payload?: {
@@ -3673,7 +3749,7 @@ export default abstract class Client extends application {
              *
              * 审批中心不负责审批的流转，审批的流转在三方系统。本接口用于把三方系统在审批流转后生成的审批实例、审批任务、审批抄送数据同步到审批中心。
              *
-             * 需确保审批实例内各类实体（实例、任务、抄送） ID 在审批实例内的唯一性，不属于同一实体之间的 ID 也要确保唯一性。如果实例 ID、任务 ID、抄送 ID 重复，则会导致在审批中心任务看不到对应的审批数据。;;## 实现效果;;调用本接口同步三方审批实例后，企业员工可以在审批中心浏览同步过来的审批实例、任务、抄送信息，并可以跳转回三方系统查看和操作审批，其中，实例信息在审批中心的 **已发起** 列表、任务信息在 **待办** 和 **已办** 列表、抄送信息在 **抄送我** 列表。;;:::html;<img src="//sf3-cn.feishucdn.com/obj/open-platform-opendoc/1ae6658510d5bf5370cf9d92675d052e_ICznPXHJRl.png" alt="" style="zoom:40%;" />;:::;;[创建三方审批定义](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/approval-v4/external_approval/create)时如果设置了三方审批回调 URL，对于审批任务，可以配置[三方快捷审批回调](https://open.feishu.cn/document/ukTMukTMukTM/ukjNyYjL5YjM24SO2IjN/quick-approval-callback)，这样审批人可以在审批中心直接进行审批操作，审批中心会将审批结果回调至三方系统，三方系统收到回调后更新任务信息，并将新的任务信息同步回审批中心，形成闭环。;;:::html;<img src="//sf3-cn.feishucdn.com/obj/open-platform-opendoc/80ed32b0bbb5d18cf1159e4534fc80eb_Dm49iUKXUp.png" alt=""  style="zoom:17%;" />;:::;
+             * 需确保审批实例内各类实体（实例、任务、抄送） ID 在审批实例内的唯一性，不属于同一实体之间的 ID 也要确保唯一性。如果实例 ID、任务 ID、抄送 ID 重复，则会导致在审批中心任务看不到对应的审批数据。;;## 实现效果;;调用本接口同步三方审批实例后，企业员工可以在审批中心浏览同步过来的审批实例、任务、抄送信息，并可以跳转回三方系统查看和操作审批，其中，实例信息在审批中心的 **已发起** 列表、任务信息在 **待办** 和 **已办** 列表、抄送信息在 **抄送我** 列表。;;:::html;<img src="//sf3-cn.feishucdn.com/obj/open-platform-opendoc/1ae6658510d5bf5370cf9d92675d052e_ICznPXHJRl.png" alt="" style="zoom:40%;" />;:::;;[创建三方审批定义](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/approval-v4/external_approval/create)时如果设置了三方审批回调 URL，对于审批任务，可以配置[三方快捷审批回调](https://open.feishu.cn/document/ukTMukTMukTM/ukjNyYjL5YjM24SO2IjN/quick-approval-callback)，这样审批人可以在审批中心直接进行审批操作，审批中心会将审批结果回调至三方系统，三方系统收到回调后更新任务信息，并将新的任务信息同步回审批中心，形成闭环。;;:::html;<img src="//sf3-cn.feishucdn.com/obj/open-platform-opendoc/80ed32b0bbb5d18cf1159e4534fc80eb_Dm49iUKXUp.png" alt="" style="zoom:17%;" />;:::;
              */
             create: async (
                 payload?: {
@@ -5893,6 +5969,7 @@ export default abstract class Client extends application {
                             definition_code?: string;
                             start_timestamp?: string;
                             end_timestamp?: string;
+                            keyword?: string;
                             user_id_type?: "user_id" | "union_id" | "open_id";
                         };
                     },
@@ -6018,6 +6095,7 @@ export default abstract class Client extends application {
                             definition_code?: string;
                             start_timestamp?: string;
                             end_timestamp?: string;
+                            keyword?: string;
                             user_id_type?: "user_id" | "union_id" | "open_id";
                         };
                     },
@@ -6973,11 +7051,12 @@ export default abstract class Client extends application {
                         params: {
                             page_size?: number;
                             page_token?: string;
-                            topic: "1" | "2" | "3" | "17" | "18";
+                            topic: "1" | "2" | "17" | "18";
                             locale?: "zh-CN" | "en-US" | "ja-JP";
                             definition_code?: string;
                             start_timestamp?: string;
                             end_timestamp?: string;
+                            keyword?: string;
                             user_id_type?: "user_id" | "union_id" | "open_id";
                         };
                     },
@@ -7117,11 +7196,12 @@ export default abstract class Client extends application {
                         params: {
                             page_size?: number;
                             page_token?: string;
-                            topic: "1" | "2" | "3" | "17" | "18";
+                            topic: "1" | "2" | "17" | "18";
                             locale?: "zh-CN" | "en-US" | "ja-JP";
                             definition_code?: string;
                             start_timestamp?: string;
                             end_timestamp?: string;
+                            keyword?: string;
                             user_id_type?: "user_id" | "union_id" | "open_id";
                         };
                     },
@@ -7433,6 +7513,11 @@ export default abstract class Client extends application {
                                     | "AUTO_PASS"
                                     | "SUPERVISOR"
                                     | "DEPARTMENT_MANAGER";
+                                empty_auto_pass?: boolean;
+                                empty_assignee_list?: Array<{
+                                    type: number;
+                                    user_id: string;
+                                }>;
                             }>;
                             settings?: {
                                 revert_interval?: number;
@@ -7587,6 +7672,11 @@ export default abstract class Client extends application {
                                             approver_range_ids?: Array<string>;
                                         }>;
                                         require_signature?: boolean;
+                                        empty_auto_pass?: boolean;
+                                        empty_assignee_list?: Array<{
+                                            type: number;
+                                            user_id: string;
+                                        }>;
                                     }>;
                                     viewers: Array<{
                                         type:
@@ -7609,6 +7699,64 @@ export default abstract class Client extends application {
                                 path
                             ),
                             method: "GET",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=approval&resource=approval&apiName=search_launchable&version=v4 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=search_launchable&project=approval&resource=approval&version=v4 document }
+                 *
+                 * 搜索可发起的审批定义
+                 *
+                 * 搜索当前用户身份可发起的审批定义。该接口适合在用户只提供审批关键词、还没有 approval_code 时调用，用于定位可发起的原生审批定义或三方审批发起链接。
+                 */
+                searchLaunchable: async (
+                    payload?: {
+                        data?: {
+                            keyword?: string;
+                            locale?: string;
+                            page_size?: number;
+                            page_token?: string;
+                        };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    approvals?: Array<{
+                                        approval_code?: string;
+                                        approval_name?: string;
+                                        description?: string;
+                                        is_external?: boolean;
+                                        create_link?: string;
+                                    }>;
+                                    page_token?: string;
+                                    has_more?: boolean;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/approval/v4/approvals/search_launchable`,
+                                path
+                            ),
+                            method: "POST",
                             data,
                             params,
                             headers,
@@ -7880,6 +8028,8 @@ export default abstract class Client extends application {
                                                         commentator: string;
                                                         extra?: string;
                                                     }>;
+                                                    has_more?: boolean;
+                                                    page_token?: string;
                                                 };
                                             }
                                         )?.data || {};
@@ -7957,6 +8107,8 @@ export default abstract class Client extends application {
                                         commentator: string;
                                         extra?: string;
                                     }>;
+                                    has_more?: boolean;
+                                    page_token?: string;
                                 };
                             }
                         >({
@@ -8109,7 +8261,7 @@ export default abstract class Client extends application {
                  *
                  * 该接口用于获取三方审批的状态。支持传入三方审批定义 Code、三方审批实例 ID、审批人 ID 或 审批任务状态查询条件，获取满足条件的三方审批任务状态。
                  *
-                 * ## 使用示例;;该接口支持多种参数的组合，具体请参考请求体示例：;;- 通过 instance_ids 获取指定实例的任务状态时，instance_ids为必须字段;;    ```json;    {;        "instance_ids": ["oa_159160304"];    };    ```;;- 通过 user_ids 获取指定用户的任务状态时，approval_codes、user_ids、status为必须字段;;    ```json;    {;        "approval_codes": ["B7B65FFE-C2GC-452F-9F0F-9AA8352363D6"],;        "user_ids": ["112321"],;        "status": "PENDING";    };    ```;;- 通过 status 获取指定状态的所有任务时，approval_codes、status为必须字段;;    ``` json;    {;        "approval_codes": [;            "E78F1022-A166-447C-8320-E151DA90D70F";        ],;        "status": "PENDING";    };    ```;;- 通过 page_token获取下一批数据时，page_token为必须字段
+                 * ## 使用示例;;该接口支持多种参数的组合，具体请参考请求体示例：;;- 通过 instance_ids 获取指定实例的任务状态时，instance_ids为必须字段;; ```json; {; "instance_ids": ["oa_159160304"]; }; ```;;- 通过 user_ids 获取指定用户的任务状态时，approval_codes、user_ids、status为必须字段;; ```json; {; "approval_codes": ["B7B65FFE-C2GC-452F-9F0F-9AA8352363D6"],; "user_ids": ["112321"],; "status": "PENDING"; }; ```;;- 通过 status 获取指定状态的所有任务时，approval_codes、status为必须字段;; ``` json; {; "approval_codes": [; "E78F1022-A166-447C-8320-E151DA90D70F"; ],; "status": "PENDING"; }; ```;;- 通过 page_token获取下一批数据时，page_token为必须字段
                  */
                 list: async (
                     payload?: {
@@ -8257,7 +8409,7 @@ export default abstract class Client extends application {
                  *
                  * 审批中心不负责审批的流转，审批的流转在三方系统。本接口用于把三方系统在审批流转后生成的审批实例、审批任务、审批抄送数据同步到审批中心。
                  *
-                 * 需确保审批实例内各类实体（实例、任务、抄送） ID 在审批实例内的唯一性，不属于同一实体之间的 ID 也要确保唯一性。如果实例 ID、任务 ID、抄送 ID 重复，则会导致在审批中心任务看不到对应的审批数据。;;## 实现效果;;调用本接口同步三方审批实例后，企业员工可以在审批中心浏览同步过来的审批实例、任务、抄送信息，并可以跳转回三方系统查看和操作审批，其中，实例信息在审批中心的 **已发起** 列表、任务信息在 **待办** 和 **已办** 列表、抄送信息在 **抄送我** 列表。;;:::html;<img src="//sf3-cn.feishucdn.com/obj/open-platform-opendoc/1ae6658510d5bf5370cf9d92675d052e_ICznPXHJRl.png" alt="" style="zoom:40%;" />;:::;;[创建三方审批定义](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/approval-v4/external_approval/create)时如果设置了三方审批回调 URL，对于审批任务，可以配置[三方快捷审批回调](https://open.feishu.cn/document/ukTMukTMukTM/ukjNyYjL5YjM24SO2IjN/quick-approval-callback)，这样审批人可以在审批中心直接进行审批操作，审批中心会将审批结果回调至三方系统，三方系统收到回调后更新任务信息，并将新的任务信息同步回审批中心，形成闭环。;;:::html;<img src="//sf3-cn.feishucdn.com/obj/open-platform-opendoc/80ed32b0bbb5d18cf1159e4534fc80eb_Dm49iUKXUp.png" alt=""  style="zoom:17%;" />;:::;
+                 * 需确保审批实例内各类实体（实例、任务、抄送） ID 在审批实例内的唯一性，不属于同一实体之间的 ID 也要确保唯一性。如果实例 ID、任务 ID、抄送 ID 重复，则会导致在审批中心任务看不到对应的审批数据。;;## 实现效果;;调用本接口同步三方审批实例后，企业员工可以在审批中心浏览同步过来的审批实例、任务、抄送信息，并可以跳转回三方系统查看和操作审批，其中，实例信息在审批中心的 **已发起** 列表、任务信息在 **待办** 和 **已办** 列表、抄送信息在 **抄送我** 列表。;;:::html;<img src="//sf3-cn.feishucdn.com/obj/open-platform-opendoc/1ae6658510d5bf5370cf9d92675d052e_ICznPXHJRl.png" alt="" style="zoom:40%;" />;:::;;[创建三方审批定义](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/approval-v4/external_approval/create)时如果设置了三方审批回调 URL，对于审批任务，可以配置[三方快捷审批回调](https://open.feishu.cn/document/ukTMukTMukTM/ukjNyYjL5YjM24SO2IjN/quick-approval-callback)，这样审批人可以在审批中心直接进行审批操作，审批中心会将审批结果回调至三方系统，三方系统收到回调后更新任务信息，并将新的任务信息同步回审批中心，形成闭环。;;:::html;<img src="//sf3-cn.feishucdn.com/obj/open-platform-opendoc/80ed32b0bbb5d18cf1159e4534fc80eb_Dm49iUKXUp.png" alt="" style="zoom:17%;" />;:::;
                  */
                 create: async (
                     payload?: {

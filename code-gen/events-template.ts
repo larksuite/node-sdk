@@ -529,7 +529,7 @@ export interface IHandles extends IOtherEventHandles {
     /**
      * 审批任务状态变更事件
      *
-     * 审批任务状态发生变更时会触发该事件。状态变更包括：;;- 用户创建审批实例后，推送第一个审批节点的审批任务 `PENDING` 状态。;- 如果当前审批节点是会签（AND）节点：;   - 	任一审批任务被同意，推送该任务的 `APPROVED`（已通过）状态，并推送当前节点剩余任务的 `PENDING` 状态。;   - 	任一审批任务被拒绝，推送该任务的 `REJECTED`（已拒绝）状态，并推送当前节点剩余任务的 `DONE` 状态。;- 如果当前节点是或签（OR）节点：;   -    任一审批任务被同意，推送该任务的 `APPROVED`（已通过）状态，并推送当前节点剩余任务的 `DONE`（已完成）状态、下一个节点所有任务的 `PENDING`（进行中）状态。;   -    任一审批任务被拒绝，推送该任务的 `REJECTED`（已拒绝）状态，并推送当前节点剩余任务的 `DONE`（已完成）状态。;- 如果用户对审批任务进行转交，推送该任务的 `TRANSFERRED`（已转交）状态，和被转交人任务的 `PENDING`（进行中）状态。;- 发起人撤回审批后，推送剩余所有任务的 `DONE`（已完成）状态。;- 审批定义被管理员删除后，推送剩余所有任务的 `DONE`（已完成）状态。;- 如果用户对审批任务进行退回，推送该任务的 `ROLLBACK`（已退回）状态，和被退回人任务的 `PENDING`（进行中）状态。;- 如果进行中的审批任务超时未处理被关闭，推送该任务的 `OVERTIME_CLOSE`（超时未处理被关闭）状态。;- 如果超时已关闭的审批任务被手动恢复，推送该任务的 `OVERTIME_RECOVER`（超时已关闭的任务被手动恢复）状态。
+     * 审批任务状态发生变更时会触发该事件。状态变更包括：;;- 用户创建审批实例后，推送第一个审批节点的审批任务 `PENDING` 状态。;- 如果当前审批节点是会签（AND）节点：; - 任一审批任务被同意，推送该任务的 `APPROVED`（已通过）状态，并推送当前节点剩余任务的 `PENDING` 状态。; - 任一审批任务被拒绝，推送该任务的 `REJECTED`（已拒绝）状态，并推送当前节点剩余任务的 `DONE` 状态。;- 如果当前节点是或签（OR）节点：; - 任一审批任务被同意，推送该任务的 `APPROVED`（已通过）状态，并推送当前节点剩余任务的 `DONE`（已完成）状态、下一个节点所有任务的 `PENDING`（进行中）状态。; - 任一审批任务被拒绝，推送该任务的 `REJECTED`（已拒绝）状态，并推送当前节点剩余任务的 `DONE`（已完成）状态。;- 如果用户对审批任务进行转交，推送该任务的 `TRANSFERRED`（已转交）状态，和被转交人任务的 `PENDING`（进行中）状态。;- 发起人撤回审批后，推送剩余所有任务的 `DONE`（已完成）状态。;- 审批定义被管理员删除后，推送剩余所有任务的 `DONE`（已完成）状态。;- 如果用户对审批任务进行退回，推送该任务的 `ROLLBACK`（已退回）状态，和被退回人任务的 `PENDING`（进行中）状态。;- 如果进行中的审批任务超时未处理被关闭，推送该任务的 `OVERTIME_CLOSE`（超时未处理被关闭）状态。;- 如果超时已关闭的审批任务被手动恢复，推送该任务的 `OVERTIME_RECOVER`（超时已关闭的任务被手动恢复）状态。
      */
     "approval.task.status_changed_v4"?: (data: {
         event_id?: string;
@@ -552,6 +552,11 @@ export interface IHandles extends IOtherEventHandles {
         };
         status?: string;
         operate_time?: string;
+        subscriber_id_list?: Array<{
+            union_id?: string;
+            user_id?: string;
+            open_id?: string;
+        }>;
     }) => Promise<any> | any;
     /**
      * 审批实例状态变更事件
@@ -574,6 +579,11 @@ export interface IHandles extends IOtherEventHandles {
         status?: string;
         operate_time?: string;
         start_user?: { union_id?: string; user_id?: string; open_id?: string };
+        subscriber_id_list?: Array<{
+            union_id?: string;
+            user_id?: string;
+            open_id?: string;
+        }>;
     }) => Promise<any> | any;
     /**
      * 撤销用户授权事件
@@ -1409,6 +1419,7 @@ export interface IHandles extends IOtherEventHandles {
                     };
                 }>;
                 dotted_line_leader_user_ids?: Array<string>;
+                is_agent?: boolean;
             }>;
             user_groups?: Array<{
                 user_group_id: string;
@@ -1535,6 +1546,7 @@ export interface IHandles extends IOtherEventHandles {
                     };
                 }>;
                 dotted_line_leader_user_ids?: Array<string>;
+                is_agent?: boolean;
             }>;
             user_groups?: Array<{
                 user_group_id: string;
@@ -3489,7 +3501,9 @@ export interface IHandles extends IOtherEventHandles {
                 | "sheet"
                 | "bitable"
                 | "slides"
-                | "file";
+                | "file"
+                | "html"
+                | "whiteboard";
             file_token?: string;
             from_user_id?: {
                 union_id?: string;
@@ -3501,11 +3515,15 @@ export interface IHandles extends IOtherEventHandles {
                 user_id?: string;
                 open_id?: string;
             };
+            from_user_type?: "user" | "bot";
             notice_type?: "add_comment" | "add_reply";
+            is_from_agent?: boolean;
+            from_user_tenant_key?: string;
         };
         comment_id?: string;
         reply_id?: string;
         is_mentioned?: boolean;
+        visibility?: "public" | "partial" | "self";
     }) => Promise<any> | any;
     /**
      * 课程学习进度更新事件
@@ -3903,6 +3921,9 @@ export interface IHandles extends IOtherEventHandles {
             email?: string;
         };
         custom_field_list?: Array<{ key?: string; value?: string }>;
+        expected_entry_time?: number;
+        attachment_resume_id?: string;
+        office_location_code?: string;
     }) => Promise<any> | any;
     /**
      * 导入 e-HR（实习 Offer）
@@ -4062,6 +4083,32 @@ export interface IHandles extends IOtherEventHandles {
         };
         talent_id?: string;
         application_id?: string;
+        job_info?: {
+            department?: {
+                id?: string;
+                name?: { zh_cn?: string; en_us?: string };
+            };
+            addresses?: Array<{
+                id?: string;
+                name?: { zh_cn?: string; en_us?: string };
+                district?: {
+                    code?: string;
+                    name?: { zh_cn?: string; en_us?: string };
+                };
+                city?: {
+                    code?: string;
+                    name?: { zh_cn?: string; en_us?: string };
+                };
+                state?: {
+                    code?: string;
+                    name?: { zh_cn?: string; en_us?: string };
+                };
+                country?: {
+                    code?: string;
+                    name?: { zh_cn?: string; en_us?: string };
+                };
+            }>;
+        };
     }) => Promise<any> | any;
     /**
      * 消息已读
@@ -4136,6 +4183,7 @@ export interface IHandles extends IOtherEventHandles {
         operator_type?: string;
         user_id?: { union_id?: string; user_id?: string; open_id?: string };
         action_time?: string;
+        is_agent?: boolean;
     }) => Promise<any> | any;
     /**
      * 群配置修改
@@ -4300,6 +4348,7 @@ export interface IHandles extends IOtherEventHandles {
         operator_type?: string;
         user_id?: { union_id?: string; user_id?: string; open_id?: string };
         action_time?: string;
+        is_agent?: boolean;
     }) => Promise<any> | any;
     /**
      * 撤回消息
@@ -4421,7 +4470,7 @@ export interface IHandles extends IOtherEventHandles {
     /**
      * 接收消息
      *
-     * 机器人接收到用户/机器人发送的消息后触发此事件。
+     * 机器人接收到用户/机器人发送的消息后触发此事件
      */
     "im.message.receive_v1"?: (data: {
         event_id?: string;
@@ -4441,6 +4490,7 @@ export interface IHandles extends IOtherEventHandles {
             };
             sender_type: string;
             tenant_key?: string;
+            is_agent?: boolean;
         };
         message: {
             message_id: string;
@@ -4459,9 +4509,15 @@ export interface IHandles extends IOtherEventHandles {
                 mentioned_type?: string;
                 name: string;
                 tenant_key?: string;
+                is_agent?: boolean;
             }>;
             user_agent?: string;
             lark_agent_context?: { active_chat_id?: string };
+            sync_to_chat_info?: {
+                type: number;
+                thread_id?: string;
+                related_message_id: string;
+            };
         };
     }) => Promise<any> | any;
     /**
@@ -4727,7 +4783,7 @@ export interface IHandles extends IOtherEventHandles {
     /**
      * 发薪活动封存
      *
-     * 当发薪活动封存后，订阅这个事件的应用会收到事件。;;;一个发薪活动封存后，可能会向事件监听方发送多条 `activity_id` 相同的事件通知，事件监听方需要针对  `activity_id` 做好幂等处理。;
+     * 当发薪活动封存后，订阅这个事件的应用会收到事件。;;;一个发薪活动封存后，可能会向事件监听方发送多条 `activity_id` 相同的事件通知，事件监听方需要针对 `activity_id` 做好幂等处理。;
      */
     "payroll.payment_activity.approved_v1"?: (data: {
         event_id?: string;
@@ -4994,7 +5050,7 @@ export interface IHandles extends IOtherEventHandles {
     /**
      * 任务信息变更
      *
-     * 当 APP 订阅此事件后可以接收到由该 APP 创建的任务发生的变更，包括任务标题、描述、截止时间、协作者、关注者、提醒时间、状态（完成或取消完成）。;;;;**特别注意**: 订阅该事件只能接收到该 APP 创建的任务发生的变更，如果订阅后未收到事件，可以检查是否是下面几种不会推送的情况:;  - 任务是user_access_token方式创建或者其他应用创建的。;  - 任务是通过客户端或者文档创建的。;
+     * 当 APP 订阅此事件后可以接收到由该 APP 创建的任务发生的变更，包括任务标题、描述、截止时间、协作者、关注者、提醒时间、状态（完成或取消完成）。;;;;**特别注意**: 订阅该事件只能接收到该 APP 创建的任务发生的变更，如果订阅后未收到事件，可以检查是否是下面几种不会推送的情况:; - 任务是user_access_token方式创建或者其他应用创建的。; - 任务是通过客户端或者文档创建的。;
      */
     "task.task.updated_v1"?: (data: {
         event_id?: string;
@@ -5026,6 +5082,8 @@ export interface IHandles extends IOtherEventHandles {
         app_id?: string;
         event_types?: Array<string>;
         task_guid?: string;
+        execution_id?: string;
+        action?: string;
     }) => Promise<any> | any;
     /**
      * 企业会议开始
@@ -6024,8 +6082,10 @@ export interface IHandles extends IOtherEventHandles {
         }>;
     }) => Promise<any> | any;
     /**
-         
-         */
+     * 邀请机器人入会
+     *
+     * 当用户邀请机器人加入会议时，系统会向订阅方推送此事件。
+     */
     "vc.bot.meeting_invited_v1"?: (data: {
         event_id?: string;
         token?: string;
@@ -6043,20 +6103,20 @@ export interface IHandles extends IOtherEventHandles {
             start_time?: string;
             end_time?: string;
             host_user?: {
-                id?: string;
+                id?: { union_id?: string; user_id?: string; open_id?: string };
                 user_type?: number;
                 user_role?: number;
                 user_name?: string;
             };
         };
         bot?: {
-            id?: string;
+            id?: { union_id?: string; user_id?: string; open_id?: string };
             user_type?: number;
             user_role?: number;
             user_name?: string;
         };
         inviter?: {
-            id?: string;
+            id?: { union_id?: string; user_id?: string; open_id?: string };
             user_type?: number;
             user_role?: number;
             user_name?: string;
@@ -6177,8 +6237,10 @@ export interface IHandles extends IOtherEventHandles {
         }>;
     }) => Promise<any> | any;
     /**
-         
-         */
+     * 会议结束
+     *
+     * 当会议结束时，系统会向订阅方推送此事件。
+     */
     "vc.bot.meeting_ended_v1"?: (data: {
         event_id?: string;
         token?: string;
@@ -6196,7 +6258,7 @@ export interface IHandles extends IOtherEventHandles {
             start_time?: string;
             end_time?: string;
             host_user?: {
-                id?: string;
+                id?: { union_id?: string; user_id?: string; open_id?: string };
                 user_type?: number;
                 user_role?: number;
                 user_name?: string;
@@ -6204,8 +6266,10 @@ export interface IHandles extends IOtherEventHandles {
         };
     }) => Promise<any> | any;
     /**
-         
-         */
+     * 会议开始
+     *
+     * 当会议开始时，系统会向订阅方推送此事件。
+     */
     "vc.bot.meeting_started_v1"?: (data: {
         event_id?: string;
         token?: string;
@@ -6223,7 +6287,7 @@ export interface IHandles extends IOtherEventHandles {
             start_time?: string;
             end_time?: string;
             host_user?: {
-                id?: string;
+                id?: { union_id?: string; user_id?: string; open_id?: string };
                 user_type?: number;
                 user_role?: number;
                 user_name?: string;
@@ -6231,8 +6295,10 @@ export interface IHandles extends IOtherEventHandles {
         };
     }) => Promise<any> | any;
     /**
-         
-         */
+     * 会中事件
+     *
+     * 当会议中发生参会人入会、离会等活动时，系统会向订阅方推送此事件。
+     */
     "vc.bot.meeting_activity_v1"?: (data: {
         event_id?: string;
         token?: string;
@@ -6251,7 +6317,11 @@ export interface IHandles extends IOtherEventHandles {
                 start_time?: string;
                 end_time?: string;
                 host_user?: {
-                    id?: string;
+                    id?: {
+                        union_id?: string;
+                        user_id?: string;
+                        open_id?: string;
+                    };
                     user_type?: number;
                     user_role?: number;
                     user_name?: string;
@@ -6260,7 +6330,11 @@ export interface IHandles extends IOtherEventHandles {
             activity_event_type?: string;
             participant_joined_items?: Array<{
                 participant?: {
-                    id?: string;
+                    id?: {
+                        union_id?: string;
+                        user_id?: string;
+                        open_id?: string;
+                    };
                     user_type?: number;
                     user_role?: number;
                     user_name?: string;
@@ -6269,7 +6343,11 @@ export interface IHandles extends IOtherEventHandles {
             }>;
             participant_left_items?: Array<{
                 participant?: {
-                    id?: string;
+                    id?: {
+                        union_id?: string;
+                        user_id?: string;
+                        open_id?: string;
+                    };
                     user_type?: number;
                     user_role?: number;
                     user_name?: string;
@@ -6279,7 +6357,11 @@ export interface IHandles extends IOtherEventHandles {
             }>;
             transcript_received_items?: Array<{
                 speaker?: {
-                    id?: string;
+                    id?: {
+                        union_id?: string;
+                        user_id?: string;
+                        open_id?: string;
+                    };
                     user_type?: number;
                     user_role?: number;
                     user_name?: string;
@@ -6292,7 +6374,11 @@ export interface IHandles extends IOtherEventHandles {
             }>;
             chat_received_items?: Array<{
                 operator?: {
-                    id?: string;
+                    id?: {
+                        union_id?: string;
+                        user_id?: string;
+                        open_id?: string;
+                    };
                     user_type?: number;
                     user_role?: number;
                     user_name?: string;
@@ -6301,10 +6387,16 @@ export interface IHandles extends IOtherEventHandles {
                 message_type?: number;
                 content?: string;
                 send_time?: string;
+                count?: number;
+                emoji_summary?: string;
             }>;
             magic_share_started_items?: Array<{
                 operator?: {
-                    id?: string;
+                    id?: {
+                        union_id?: string;
+                        user_id?: string;
+                        open_id?: string;
+                    };
                     user_type?: number;
                     user_role?: number;
                     user_name?: string;
@@ -6312,10 +6404,15 @@ export interface IHandles extends IOtherEventHandles {
                 share_id?: string;
                 share_doc?: { url?: string; title?: string };
                 time?: string;
+                start_reason?: string;
             }>;
             magic_share_ended_items?: Array<{
                 operator?: {
-                    id?: string;
+                    id?: {
+                        union_id?: string;
+                        user_id?: string;
+                        open_id?: string;
+                    };
                     user_type?: number;
                     user_role?: number;
                     user_name?: string;
@@ -6325,7 +6422,11 @@ export interface IHandles extends IOtherEventHandles {
             }>;
             document_context_changed_items?: Array<{
                 operator?: {
-                    id?: string;
+                    id?: {
+                        union_id?: string;
+                        user_id?: string;
+                        open_id?: string;
+                    };
                     user_type?: number;
                     user_role?: number;
                     user_name?: string;
@@ -6345,7 +6446,119 @@ export interface IHandles extends IOtherEventHandles {
                     element_token?: string;
                     block_id?: string;
                 };
+                position?: { block_id?: string; block_y_ratio?: number };
+                bitable_context?: {
+                    table_id: string;
+                    view_id?: string;
+                    open_status?: "open" | "close";
+                    record_id?: string;
+                    scroll_x?: number;
+                    scroll_y?: number;
+                    scroll_x_ratio?: number;
+                    change_type?: "switch_view" | "record_panel" | "scroll";
+                };
+                sheet_context?: {
+                    change_type:
+                        | "switch_sheet"
+                        | "select_cell"
+                        | "scroll"
+                        | "zoom";
+                    sheet_id: string;
+                    row?: number;
+                    col?: number;
+                    scroll_x?: number;
+                    scroll_y?: number;
+                    zoom?: number;
+                    target_range?: {
+                        start_row: number;
+                        start_col: number;
+                        end_row?: number;
+                        end_col?: number;
+                    };
+                };
+            }>;
+            countdown_items?: Array<{
+                action?: string;
+                operator?: {
+                    id?: {
+                        union_id?: string;
+                        user_id?: string;
+                        open_id?: string;
+                    };
+                    user_type?: number;
+                    user_role?: number;
+                    user_name?: string;
+                };
+                end_time?: string;
+                event_time?: string;
+                need_play_audio_at_end?: boolean;
+                reminders_before_end_in_second?: Array<number>;
+                seq_id?: string;
+                countdown_set_time?: string;
+                remain_minutes?: number;
             }>;
         }>;
+    }) => Promise<any> | any;
+    /**
+     * 入职信息变更
+     *
+     * 待入职信息更新后，触发此事件，包括：;- 在飞书人事-入职系统更新待入职;- 通过开放平台接口[更新待入职](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/pre_hire/patch)
+     */
+    "corehr.pre_hire.updated_v2"?: (data: {
+        event_id?: string;
+        token?: string;
+        create_time?: string;
+        event_type?: string;
+        tenant_key?: string;
+        ts?: string;
+        uuid?: string;
+        type?: string;
+        app_id?: string;
+        prehire_id?: string;
+        field_changes?: Array<string>;
+    }) => Promise<any> | any;
+    /**
+     * 被动离职补偿金计算状态变更
+     *
+     * 当被动离职补偿金测算状态发生变化时推送该事件。
+     */
+    "corehr.severance_pay.calculate_status_update_v2"?: (data: {
+        event_id?: string;
+        token?: string;
+        create_time?: string;
+        event_type?: string;
+        tenant_key?: string;
+        ts?: string;
+        uuid?: string;
+        type?: string;
+        app_id?: string;
+        tenant_id?: string;
+        severance_pay_id?: string;
+        process_id?: string;
+        employment_id?: string;
+        target_user_id?: string;
+        calculate_status?: number;
+    }) => Promise<any> | any;
+    /**
+     * 被动离职补偿金信息状态变更
+     *
+     * 当被动离职补偿金记录状态发生变化时推送该事件。
+     */
+    "corehr.severance_pay.status_update_v2"?: (data: {
+        event_id?: string;
+        token?: string;
+        create_time?: string;
+        event_type?: string;
+        tenant_key?: string;
+        ts?: string;
+        uuid?: string;
+        type?: string;
+        app_id?: string;
+        tenant_id?: string;
+        severance_pay_id?: string;
+        process_id?: string;
+        employment_id?: string;
+        target_user_id?: string;
+        status?: number;
     }) => Promise<any> | any;
 }

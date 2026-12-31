@@ -136,7 +136,7 @@ export default abstract class Client extends compensation {
              *
              * 调用该接口通过用户组 ID 查询指定用户组的基本信息，包括用户组名称、成员数量和类型等。
              *
-             * ## 注意事项;;- 应用的通讯录权限范围需要符合以下任一设置，才可以成功调用本接口。了解应用通讯录权限范围，可参见[权限范围资源介绍](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。;;     - 通讯录权限范围设置为 **全部员工**。;     - 由企业管理员在管理后台设置应用可见范围内包含当前待查询的用户组，然后应用的通讯录权限范围设置为 **与应用的可用范围一致**。;- 支持查询普通用户组和动态用户组。
+             * ## 注意事项;;- 应用的通讯录权限范围需要符合以下任一设置，才可以成功调用本接口。了解应用通讯录权限范围，可参见[权限范围资源介绍](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。;; - 通讯录权限范围设置为 **全部员工**。; - 由企业管理员在管理后台设置应用可见范围内包含当前待查询的用户组，然后应用的通讯录权限范围设置为 **与应用的可用范围一致**。;- 支持查询普通用户组和动态用户组。
              */
             get: async (
                 payload?: {
@@ -1673,6 +1673,7 @@ export default abstract class Client extends compensation {
                             | "department_id"
                             | "open_department_id";
                         fetch_child?: boolean;
+                        with_agent_department?: boolean;
                         page_size?: number;
                         page_token?: string;
                     };
@@ -1800,6 +1801,7 @@ export default abstract class Client extends compensation {
                             | "department_id"
                             | "open_department_id";
                         fetch_child?: boolean;
+                        with_agent_department?: boolean;
                         page_size?: number;
                         page_token?: string;
                     };
@@ -3571,6 +3573,7 @@ export default abstract class Client extends compensation {
                                                         };
                                                     }>;
                                                     dotted_line_leader_user_ids?: Array<string>;
+                                                    is_agent?: boolean;
                                                 }>;
                                             };
                                         }
@@ -3599,7 +3602,7 @@ export default abstract class Client extends compensation {
              *
              * 基于部门ID获取部门下直属用户列表。;[常见问题答疑](https://open.feishu.cn/document/ugTN1YjL4UTN24CO1UjN/uQzN1YjL0cTN24CN3UjN)。
              *
-             * 本接口已为历史版本，不再维护更新，不推荐使用。推荐你使用[获取部门直属用户列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/find_by_department)接口。;;- 使用 user_access_token 情况下根据个人组织架构的通讯录可见范围进行权限过滤，返回个人组织架构通讯录范围（[登陆企业管理后台进行权限配置](https://www.feishu.cn/admin/security/permission/visibility)）内可见的用户数据。;-  tenant_access_token  基于应用通讯录范围进行权限鉴定。由于 department_id 是非必填参数，填与不填存在<b>两种数据权限校验与返回</b>情况：<br>1、请求设置了 department_id ;（根部门为0），会检验所带部门ID是否具有通讯录权限（如果带上 ; department_id=0 会校验是否有全员权限），有则返回部门下直属的成员列表, 否则提示无部门权限的错误码返回。<br>2、请求未带 ;  department_id 参数，则会返回权限范围内的独立用户（权限范围直接包含了某用户，则该用户视为权限范围内的独立用户）。
+             * 本接口已为历史版本，不再维护更新，不推荐使用。推荐你使用[获取部门直属用户列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/find_by_department)接口。;;- 使用 user_access_token 情况下根据个人组织架构的通讯录可见范围进行权限过滤，返回个人组织架构通讯录范围（[登陆企业管理后台进行权限配置](https://www.feishu.cn/admin/security/permission/visibility)）内可见的用户数据。;- tenant_access_token 基于应用通讯录范围进行权限鉴定。由于 department_id 是非必填参数，填与不填存在<b>两种数据权限校验与返回</b>情况：<br>1、请求设置了 department_id ;（根部门为0），会检验所带部门ID是否具有通讯录权限（如果带上 ; department_id=0 会校验是否有全员权限），有则返回部门下直属的成员列表, 否则提示无部门权限的错误码返回。<br>2、请求未带 ; department_id 参数，则会返回权限范围内的独立用户（权限范围直接包含了某用户，则该用户视为权限范围内的独立用户）。
              */
             list: async (
                 payload?: {
@@ -3732,6 +3735,7 @@ export default abstract class Client extends compensation {
                                         };
                                     }>;
                                     dotted_line_leader_user_ids?: Array<string>;
+                                    is_agent?: boolean;
                                 }>;
                             };
                         }
@@ -3759,7 +3763,9 @@ export default abstract class Client extends compensation {
              *
              * 获取单个用户信息
              *
-             * 调用该接口获取通讯录中某一用户的信息，包括用户 ID、名称、邮箱、手机号、状态以及所属部门等信息。
+             * 调用该接口获取通讯录中某一用户的信息，包括用户 ID、名称、邮箱、手机号、状态以及所属部门等信息
+             *
+             * **说明**：;1. 不推荐使用本接口：因为应用使用 user_access_token 调用本接口时，系统只校验应用已申请的接口字段权限，不会按照当前用户的成员字段可见范围过滤返回结果，返回字段主要由应用已申请的权限决定;2. 推荐使用组织架构接口： 请按照具体业务场景，从 [员工管理概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/overview);中选择对应的替代接口；新接口会区分管理员或普通员工身份，并按照该身份对应的成员权限鉴权，详见替代接口文档中的 user_auth_type 说明;3. 建议切换前核对新旧接口的返回字段、ID 类型、分页方式和错误码差异;;## 注意事项;;使用应用身份（tenant_access_token）调用本接口时，响应结果中不会返回部门路径字段（department_path）。因此，如需获取部门路径字段值，请为应用申请 **获取成员所在部门路径** API 权限，并使用用户身份（user_access_token）调用接口。
              */
             get: async (
                 payload?: {
@@ -3888,6 +3894,7 @@ export default abstract class Client extends compensation {
                                         };
                                     }>;
                                     dotted_line_leader_user_ids?: Array<string>;
+                                    is_agent?: boolean;
                                 };
                             };
                         }
@@ -3997,6 +4004,7 @@ export default abstract class Client extends compensation {
                             acceptor_user_id?: string;
                         };
                         anycross_acceptor_user_id?: string;
+                        agent_employee_acceptor_user_id?: string;
                     };
                     params?: {
                         user_id_type?: "user_id" | "union_id" | "open_id";
@@ -4034,6 +4042,7 @@ export default abstract class Client extends compensation {
                             | "department_id"
                             | "open_department_id";
                         department_id: string;
+                        with_agent?: boolean;
                         page_size?: number;
                         page_token?: string;
                     };
@@ -4203,6 +4212,7 @@ export default abstract class Client extends compensation {
                                                         };
                                                     }>;
                                                     dotted_line_leader_user_ids?: Array<string>;
+                                                    is_agent?: boolean;
                                                 }>;
                                             };
                                         }
@@ -4230,6 +4240,8 @@ export default abstract class Client extends compensation {
              * 获取部门直属用户列表
              *
              * 调用该接口获取指定部门直属的用户信息列表。用户信息包括用户 ID、名称、邮箱、手机号以及状态等信息。
+             *
+             * **说明：**;1. 不推荐使用本接口：因为应用使用 user_access_token 调用本接口时，系统只校验应用已申请的接口字段权限，不会按照当前用户的成员字段可见范围过滤返回结果，返回字段主要由应用已申请的权限决定;2. 推荐使用组织架构接口： 请按照具体业务场景，从 [组织架构概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/overview);中选择对应的替代接口；新接口会区分管理员或普通员工身份，并按照该身份对应的成员权限鉴权，详见替代接口文档中的 user_auth_type 说明;3. 建议切换前核对新旧接口的返回字段、ID 类型、分页方式和错误码差异;;## 注意事项;;- 使用用户身份（user_access_token）调用该接口时，接口将根据该用户的组织架构可见范围进行过滤，仅返回组织架构可见范围内的用户数据。;- 使用应用身份（tenant_access_token）调用该接口时，接口将根据应用的通讯录权限范围进行过滤。 如果请求的部门 ID 为 0（即根部门），则接口会校验应用是否具有全员的通讯录权限；如果请求的是非 0 的部门 ID，则会校验应用是否具有该部门的通讯录权限。无权限时，接口会返回无权限的报错信息；有权限则返回对应部门下的直属用户列表。;- 使用应用身份（tenant_access_token）调用本接口时，响应结果中不会返回部门路径字段（department_path）。如需获取部门路径字段值，请为应用申请 **获取成员所在部门路径（contact:user.department_path:readonly）** API 权限，并使用用户身份（user_access_token）调用接口。;;关于用户组织架构可见范围和通讯录权限范围的更多信息，可参见[权限范围资源介绍](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
              */
             findByDepartment: async (
                 payload?: {
@@ -4239,6 +4251,7 @@ export default abstract class Client extends compensation {
                             | "department_id"
                             | "open_department_id";
                         department_id: string;
+                        with_agent?: boolean;
                         page_size?: number;
                         page_token?: string;
                     };
@@ -4358,6 +4371,7 @@ export default abstract class Client extends compensation {
                                         };
                                     }>;
                                     dotted_line_leader_user_ids?: Array<string>;
+                                    is_agent?: boolean;
                                 }>;
                             };
                         }
@@ -4387,7 +4401,7 @@ export default abstract class Client extends compensation {
              *
              * 该接口用于更新通讯录中用户的字段。
              *
-             * 应用需要拥有待更新用户的通讯录授权，如果涉及到用户部门变更，还需要同时拥有变更前、后所有新部门的通讯录授权。;;本接口已为历史版本，不再维护更新，不推荐使用。推荐你使用[修改用户部分信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/patch)接口。
+             * 本接口已为历史版本，不再维护更新，不推荐使用。推荐你使用[修改用户部分信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/patch)接口。;;应用需要拥有待更新用户的通讯录授权，如果涉及到用户部门变更，还需要同时拥有变更前、后所有新部门的通讯录授权。
              */
             update: async (
                 payload?: {
@@ -4462,6 +4476,7 @@ export default abstract class Client extends compensation {
                             };
                         }>;
                         dotted_line_leader_user_ids?: Array<string>;
+                        is_agent?: boolean;
                     };
                     params?: {
                         user_id_type?: "user_id" | "union_id" | "open_id";
@@ -4582,6 +4597,7 @@ export default abstract class Client extends compensation {
                                         };
                                     }>;
                                     dotted_line_leader_user_ids?: Array<string>;
+                                    is_agent?: boolean;
                                 };
                             };
                         }
@@ -4687,6 +4703,7 @@ export default abstract class Client extends compensation {
                             };
                         }>;
                         dotted_line_leader_user_ids?: Array<string>;
+                        is_agent?: boolean;
                     };
                     params?: {
                         user_id_type?: "user_id" | "union_id" | "open_id";
@@ -4809,6 +4826,7 @@ export default abstract class Client extends compensation {
                                         };
                                     }>;
                                     dotted_line_leader_user_ids?: Array<string>;
+                                    is_agent?: boolean;
                                 };
                             };
                         }
@@ -4919,6 +4937,7 @@ export default abstract class Client extends compensation {
                             };
                         }>;
                         dotted_line_leader_user_ids?: Array<string>;
+                        is_agent?: boolean;
                     };
                     params?: {
                         user_id_type?: "user_id" | "union_id" | "open_id";
@@ -5041,6 +5060,7 @@ export default abstract class Client extends compensation {
                                         };
                                     }>;
                                     dotted_line_leader_user_ids?: Array<string>;
+                                    is_agent?: boolean;
                                 };
                             };
                         }
@@ -5127,6 +5147,8 @@ export default abstract class Client extends compensation {
              * 批量获取用户信息
              *
              * 调用该接口获取通讯录内一个或多个用户的信息，包括用户 ID、名称、邮箱、手机号、状态以及所属部门等信息。
+             *
+             * **说明**：;1. 不推荐使用本接口：因为应用使用 user_access_token 调用本接口时，系统只校验应用已申请的接口字段权限，不会按照当前用户的成员字段可见范围过滤返回结果，返回字段主要由应用已申请的权限决定;2. 推荐使用组织架构接口： 请按照具体业务场景，从 [组织架构概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/overview);中选择对应的替代接口；新接口会区分管理员或普通员工身份，并按照该身份对应的成员权限鉴权，详见替代接口文档中的 user_auth_type 说明;3. 建议切换前核对新旧接口的返回字段、ID 类型、分页方式和错误码差异;;## 注意事项;;该查询接口目前不返回用户的席位（assign_info）和部门路径信息（department_path）。
              */
             batch: async (
                 payload?: {
@@ -5264,6 +5286,7 @@ export default abstract class Client extends compensation {
                                         };
                                     }>;
                                     dotted_line_leader_user_ids?: Array<string>;
+                                    is_agent?: boolean;
                                 }>;
                             };
                         }
@@ -6959,7 +6982,7 @@ export default abstract class Client extends compensation {
                  *
                  * 调用该接口通过用户组 ID 查询指定用户组的基本信息，包括用户组名称、成员数量和类型等。
                  *
-                 * ## 注意事项;;- 应用的通讯录权限范围需要符合以下任一设置，才可以成功调用本接口。了解应用通讯录权限范围，可参见[权限范围资源介绍](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。;;     - 通讯录权限范围设置为 **全部员工**。;     - 由企业管理员在管理后台设置应用可见范围内包含当前待查询的用户组，然后应用的通讯录权限范围设置为 **与应用的可用范围一致**。;- 支持查询普通用户组和动态用户组。
+                 * ## 注意事项;;- 应用的通讯录权限范围需要符合以下任一设置，才可以成功调用本接口。了解应用通讯录权限范围，可参见[权限范围资源介绍](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。;; - 通讯录权限范围设置为 **全部员工**。; - 由企业管理员在管理后台设置应用可见范围内包含当前待查询的用户组，然后应用的通讯录权限范围设置为 **与应用的可用范围一致**。;- 支持查询普通用户组和动态用户组。
                  */
                 get: async (
                     payload?: {
@@ -8543,6 +8566,7 @@ export default abstract class Client extends compensation {
                                 | "department_id"
                                 | "open_department_id";
                             fetch_child?: boolean;
+                            with_agent_department?: boolean;
                             page_size?: number;
                             page_token?: string;
                         };
@@ -8672,6 +8696,7 @@ export default abstract class Client extends compensation {
                                 | "department_id"
                                 | "open_department_id";
                             fetch_child?: boolean;
+                            with_agent_department?: boolean;
                             page_size?: number;
                             page_token?: string;
                         };
@@ -10475,6 +10500,7 @@ export default abstract class Client extends compensation {
                                                             };
                                                         }>;
                                                         dotted_line_leader_user_ids?: Array<string>;
+                                                        is_agent?: boolean;
                                                     }>;
                                                 };
                                             }
@@ -10503,7 +10529,7 @@ export default abstract class Client extends compensation {
                  *
                  * 基于部门ID获取部门下直属用户列表。;[常见问题答疑](https://open.feishu.cn/document/ugTN1YjL4UTN24CO1UjN/uQzN1YjL0cTN24CN3UjN)。
                  *
-                 * 本接口已为历史版本，不再维护更新，不推荐使用。推荐你使用[获取部门直属用户列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/find_by_department)接口。;;- 使用 user_access_token 情况下根据个人组织架构的通讯录可见范围进行权限过滤，返回个人组织架构通讯录范围（[登陆企业管理后台进行权限配置](https://www.feishu.cn/admin/security/permission/visibility)）内可见的用户数据。;-  tenant_access_token  基于应用通讯录范围进行权限鉴定。由于 department_id 是非必填参数，填与不填存在<b>两种数据权限校验与返回</b>情况：<br>1、请求设置了 department_id ;（根部门为0），会检验所带部门ID是否具有通讯录权限（如果带上 ; department_id=0 会校验是否有全员权限），有则返回部门下直属的成员列表, 否则提示无部门权限的错误码返回。<br>2、请求未带 ;  department_id 参数，则会返回权限范围内的独立用户（权限范围直接包含了某用户，则该用户视为权限范围内的独立用户）。
+                 * 本接口已为历史版本，不再维护更新，不推荐使用。推荐你使用[获取部门直属用户列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/find_by_department)接口。;;- 使用 user_access_token 情况下根据个人组织架构的通讯录可见范围进行权限过滤，返回个人组织架构通讯录范围（[登陆企业管理后台进行权限配置](https://www.feishu.cn/admin/security/permission/visibility)）内可见的用户数据。;- tenant_access_token 基于应用通讯录范围进行权限鉴定。由于 department_id 是非必填参数，填与不填存在<b>两种数据权限校验与返回</b>情况：<br>1、请求设置了 department_id ;（根部门为0），会检验所带部门ID是否具有通讯录权限（如果带上 ; department_id=0 会校验是否有全员权限），有则返回部门下直属的成员列表, 否则提示无部门权限的错误码返回。<br>2、请求未带 ; department_id 参数，则会返回权限范围内的独立用户（权限范围直接包含了某用户，则该用户视为权限范围内的独立用户）。
                  */
                 list: async (
                     payload?: {
@@ -10636,6 +10662,7 @@ export default abstract class Client extends compensation {
                                             };
                                         }>;
                                         dotted_line_leader_user_ids?: Array<string>;
+                                        is_agent?: boolean;
                                     }>;
                                 };
                             }
@@ -10663,7 +10690,9 @@ export default abstract class Client extends compensation {
                  *
                  * 获取单个用户信息
                  *
-                 * 调用该接口获取通讯录中某一用户的信息，包括用户 ID、名称、邮箱、手机号、状态以及所属部门等信息。
+                 * 调用该接口获取通讯录中某一用户的信息，包括用户 ID、名称、邮箱、手机号、状态以及所属部门等信息
+                 *
+                 * **说明**：;1. 不推荐使用本接口：因为应用使用 user_access_token 调用本接口时，系统只校验应用已申请的接口字段权限，不会按照当前用户的成员字段可见范围过滤返回结果，返回字段主要由应用已申请的权限决定;2. 推荐使用组织架构接口： 请按照具体业务场景，从 [员工管理概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/overview);中选择对应的替代接口；新接口会区分管理员或普通员工身份，并按照该身份对应的成员权限鉴权，详见替代接口文档中的 user_auth_type 说明;3. 建议切换前核对新旧接口的返回字段、ID 类型、分页方式和错误码差异;;## 注意事项;;使用应用身份（tenant_access_token）调用本接口时，响应结果中不会返回部门路径字段（department_path）。因此，如需获取部门路径字段值，请为应用申请 **获取成员所在部门路径** API 权限，并使用用户身份（user_access_token）调用接口。
                  */
                 get: async (
                     payload?: {
@@ -10792,6 +10821,7 @@ export default abstract class Client extends compensation {
                                             };
                                         }>;
                                         dotted_line_leader_user_ids?: Array<string>;
+                                        is_agent?: boolean;
                                     };
                                 };
                             }
@@ -10901,6 +10931,7 @@ export default abstract class Client extends compensation {
                                 acceptor_user_id?: string;
                             };
                             anycross_acceptor_user_id?: string;
+                            agent_employee_acceptor_user_id?: string;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -10941,6 +10972,7 @@ export default abstract class Client extends compensation {
                                 | "department_id"
                                 | "open_department_id";
                             department_id: string;
+                            with_agent?: boolean;
                             page_size?: number;
                             page_token?: string;
                         };
@@ -11112,6 +11144,7 @@ export default abstract class Client extends compensation {
                                                             };
                                                         }>;
                                                         dotted_line_leader_user_ids?: Array<string>;
+                                                        is_agent?: boolean;
                                                     }>;
                                                 };
                                             }
@@ -11139,6 +11172,8 @@ export default abstract class Client extends compensation {
                  * 获取部门直属用户列表
                  *
                  * 调用该接口获取指定部门直属的用户信息列表。用户信息包括用户 ID、名称、邮箱、手机号以及状态等信息。
+                 *
+                 * **说明：**;1. 不推荐使用本接口：因为应用使用 user_access_token 调用本接口时，系统只校验应用已申请的接口字段权限，不会按照当前用户的成员字段可见范围过滤返回结果，返回字段主要由应用已申请的权限决定;2. 推荐使用组织架构接口： 请按照具体业务场景，从 [组织架构概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/overview);中选择对应的替代接口；新接口会区分管理员或普通员工身份，并按照该身份对应的成员权限鉴权，详见替代接口文档中的 user_auth_type 说明;3. 建议切换前核对新旧接口的返回字段、ID 类型、分页方式和错误码差异;;## 注意事项;;- 使用用户身份（user_access_token）调用该接口时，接口将根据该用户的组织架构可见范围进行过滤，仅返回组织架构可见范围内的用户数据。;- 使用应用身份（tenant_access_token）调用该接口时，接口将根据应用的通讯录权限范围进行过滤。 如果请求的部门 ID 为 0（即根部门），则接口会校验应用是否具有全员的通讯录权限；如果请求的是非 0 的部门 ID，则会校验应用是否具有该部门的通讯录权限。无权限时，接口会返回无权限的报错信息；有权限则返回对应部门下的直属用户列表。;- 使用应用身份（tenant_access_token）调用本接口时，响应结果中不会返回部门路径字段（department_path）。如需获取部门路径字段值，请为应用申请 **获取成员所在部门路径（contact:user.department_path:readonly）** API 权限，并使用用户身份（user_access_token）调用接口。;;关于用户组织架构可见范围和通讯录权限范围的更多信息，可参见[权限范围资源介绍](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
                  */
                 findByDepartment: async (
                     payload?: {
@@ -11148,6 +11183,7 @@ export default abstract class Client extends compensation {
                                 | "department_id"
                                 | "open_department_id";
                             department_id: string;
+                            with_agent?: boolean;
                             page_size?: number;
                             page_token?: string;
                         };
@@ -11270,6 +11306,7 @@ export default abstract class Client extends compensation {
                                             };
                                         }>;
                                         dotted_line_leader_user_ids?: Array<string>;
+                                        is_agent?: boolean;
                                     }>;
                                 };
                             }
@@ -11299,7 +11336,7 @@ export default abstract class Client extends compensation {
                  *
                  * 该接口用于更新通讯录中用户的字段。
                  *
-                 * 应用需要拥有待更新用户的通讯录授权，如果涉及到用户部门变更，还需要同时拥有变更前、后所有新部门的通讯录授权。;;本接口已为历史版本，不再维护更新，不推荐使用。推荐你使用[修改用户部分信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/patch)接口。
+                 * 本接口已为历史版本，不再维护更新，不推荐使用。推荐你使用[修改用户部分信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/patch)接口。;;应用需要拥有待更新用户的通讯录授权，如果涉及到用户部门变更，还需要同时拥有变更前、后所有新部门的通讯录授权。
                  */
                 update: async (
                     payload?: {
@@ -11374,6 +11411,7 @@ export default abstract class Client extends compensation {
                                 };
                             }>;
                             dotted_line_leader_user_ids?: Array<string>;
+                            is_agent?: boolean;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -11497,6 +11535,7 @@ export default abstract class Client extends compensation {
                                             };
                                         }>;
                                         dotted_line_leader_user_ids?: Array<string>;
+                                        is_agent?: boolean;
                                     };
                                 };
                             }
@@ -11602,6 +11641,7 @@ export default abstract class Client extends compensation {
                                 };
                             }>;
                             dotted_line_leader_user_ids?: Array<string>;
+                            is_agent?: boolean;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -11727,6 +11767,7 @@ export default abstract class Client extends compensation {
                                             };
                                         }>;
                                         dotted_line_leader_user_ids?: Array<string>;
+                                        is_agent?: boolean;
                                     };
                                 };
                             }
@@ -11837,6 +11878,7 @@ export default abstract class Client extends compensation {
                                 };
                             }>;
                             dotted_line_leader_user_ids?: Array<string>;
+                            is_agent?: boolean;
                         };
                         params?: {
                             user_id_type?: "user_id" | "union_id" | "open_id";
@@ -11962,6 +12004,7 @@ export default abstract class Client extends compensation {
                                             };
                                         }>;
                                         dotted_line_leader_user_ids?: Array<string>;
+                                        is_agent?: boolean;
                                     };
                                 };
                             }
@@ -12048,6 +12091,8 @@ export default abstract class Client extends compensation {
                  * 批量获取用户信息
                  *
                  * 调用该接口获取通讯录内一个或多个用户的信息，包括用户 ID、名称、邮箱、手机号、状态以及所属部门等信息。
+                 *
+                 * **说明**：;1. 不推荐使用本接口：因为应用使用 user_access_token 调用本接口时，系统只校验应用已申请的接口字段权限，不会按照当前用户的成员字段可见范围过滤返回结果，返回字段主要由应用已申请的权限决定;2. 推荐使用组织架构接口： 请按照具体业务场景，从 [组织架构概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/overview);中选择对应的替代接口；新接口会区分管理员或普通员工身份，并按照该身份对应的成员权限鉴权，详见替代接口文档中的 user_auth_type 说明;3. 建议切换前核对新旧接口的返回字段、ID 类型、分页方式和错误码差异;;## 注意事项;;该查询接口目前不返回用户的席位（assign_info）和部门路径信息（department_path）。
                  */
                 batch: async (
                     payload?: {
@@ -12188,6 +12233,7 @@ export default abstract class Client extends compensation {
                                             };
                                         }>;
                                         dotted_line_leader_user_ids?: Array<string>;
+                                        is_agent?: boolean;
                                     }>;
                                 };
                             }

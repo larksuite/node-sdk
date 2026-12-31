@@ -874,7 +874,19 @@ export default abstract class Client extends comment_sdk {
                                                                 left_type?: number;
                                                                 operator?: number;
                                                                 right_value?: Array<string>;
+                                                                left_type_name?: {
+                                                                    zh_cn?: string;
+                                                                    en_us?: string;
+                                                                };
+                                                                right_value_details?: Array<{
+                                                                    id?: string;
+                                                                    name?: {
+                                                                        zh_cn?: string;
+                                                                        en_us?: string;
+                                                                    };
+                                                                }>;
                                                             }>;
+                                                            rule_logic?: string;
                                                         };
                                                         currency_id?: string;
                                                         probation_salary_status: boolean;
@@ -924,6 +936,12 @@ export default abstract class Client extends comment_sdk {
                                                             locale?: string;
                                                             value?: string;
                                                         }>;
+                                                        expiration_date?: string;
+                                                        currency_code?: string;
+                                                        currency_name?: {
+                                                            zh_cn?: string;
+                                                            en_us?: string;
+                                                        };
                                                     }>;
                                                     page_token?: string;
                                                     has_more: boolean;
@@ -982,7 +1000,19 @@ export default abstract class Client extends comment_sdk {
                                                 left_type?: number;
                                                 operator?: number;
                                                 right_value?: Array<string>;
+                                                left_type_name?: {
+                                                    zh_cn?: string;
+                                                    en_us?: string;
+                                                };
+                                                right_value_details?: Array<{
+                                                    id?: string;
+                                                    name?: {
+                                                        zh_cn?: string;
+                                                        en_us?: string;
+                                                    };
+                                                }>;
                                             }>;
+                                            rule_logic?: string;
                                         };
                                         currency_id?: string;
                                         probation_salary_status: boolean;
@@ -1032,6 +1062,12 @@ export default abstract class Client extends comment_sdk {
                                             locale?: string;
                                             value?: string;
                                         }>;
+                                        expiration_date?: string;
+                                        currency_code?: string;
+                                        currency_name?: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
                                     }>;
                                     page_token?: string;
                                     has_more: boolean;
@@ -1565,6 +1601,11 @@ export default abstract class Client extends comment_sdk {
                                             indicator_result: string;
                                             indicator_result_regular?: string;
                                         }>;
+                                        currency_code?: string;
+                                        currency_name?: {
+                                            zh_cn?: string;
+                                            en_us?: string;
+                                        };
                                     }>;
                                     page_token?: string;
                                     has_more: boolean;
@@ -1618,6 +1659,9 @@ export default abstract class Client extends comment_sdk {
                             onboard_date_lte?: string;
                             offboard_date_gte?: string;
                             offboard_date_lte?: string;
+                            actual_suspension_date_gte?: string;
+                            actual_suspension_date_lte?: string;
+                            issuance_country_region_ids?: Array<string>;
                         };
                         params: {
                             page_size: number;
@@ -1718,6 +1762,8 @@ export default abstract class Client extends comment_sdk {
                                                         currency_id?: string;
                                                         remark?: string;
                                                         issuance_country_region_id?: string;
+                                                        actual_suspension_date?: string;
+                                                        modify_time?: string;
                                                     }>;
                                                 };
                                             }
@@ -1772,6 +1818,9 @@ export default abstract class Client extends comment_sdk {
                             onboard_date_lte?: string;
                             offboard_date_gte?: string;
                             offboard_date_lte?: string;
+                            actual_suspension_date_gte?: string;
+                            actual_suspension_date_lte?: string;
+                            issuance_country_region_ids?: Array<string>;
                         };
                         params: {
                             page_size: number;
@@ -1823,6 +1872,8 @@ export default abstract class Client extends comment_sdk {
                                         currency_id?: string;
                                         remark?: string;
                                         issuance_country_region_id?: string;
+                                        actual_suspension_date?: string;
+                                        modify_time?: string;
                                     }>;
                                 };
                             }
@@ -1880,6 +1931,7 @@ export default abstract class Client extends comment_sdk {
                                     | "hour";
                                 remark?: string;
                                 issuance_country_region_id?: string;
+                                actual_suspension_date?: string;
                             }>;
                         };
                         params: {
@@ -1952,6 +2004,7 @@ export default abstract class Client extends comment_sdk {
                                     | "with_year_end_bonus";
                                 remark?: string;
                                 issuance_country_region_id?: string;
+                                actual_suspension_date?: string;
                             }>;
                         };
                         params?: {
@@ -2326,6 +2379,10 @@ export default abstract class Client extends comment_sdk {
                                         unique_id?: string;
                                         code?: number;
                                         message?: string;
+                                        detail_results?: Array<{
+                                            detail_id?: string;
+                                            issuance_index?: number;
+                                        }>;
                                     }>;
                                 };
                             }
@@ -2385,7 +2442,7 @@ export default abstract class Client extends comment_sdk {
                                     issuance_pay_group_id?: string;
                                     detail_reference_period_start_date?: string;
                                     detail_reference_period_end_date?: string;
-                                    is_not_issued_due_to_offboardings?: number;
+                                    is_not_issued_due_to_offboarding?: number;
                                 }>;
                                 binding_period_decimal?: string;
                                 operation_source?: string;
@@ -2409,6 +2466,10 @@ export default abstract class Client extends comment_sdk {
                                         unique_id?: string;
                                         code?: number;
                                         message?: string;
+                                        detail_results?: Array<{
+                                            detail_id?: string;
+                                            issuance_index?: number;
+                                        }>;
                                     }>;
                                 };
                             }
@@ -2571,7 +2632,7 @@ export default abstract class Client extends comment_sdk {
                                                             issuance_pay_group_id?: string;
                                                             detail_reference_period_start_date?: string;
                                                             detail_reference_period_end_date?: string;
-                                                            is_not_issued_due_to_offboardings?: number;
+                                                            is_not_issued_due_to_offboarding?: number;
                                                         }>;
                                                         binding_period_decimal?: string;
                                                     }>;
@@ -2697,7 +2758,7 @@ export default abstract class Client extends comment_sdk {
                                             issuance_pay_group_id?: string;
                                             detail_reference_period_start_date?: string;
                                             detail_reference_period_end_date?: string;
-                                            is_not_issued_due_to_offboardings?: number;
+                                            is_not_issued_due_to_offboarding?: number;
                                         }>;
                                         binding_period_decimal?: string;
                                     }>;
@@ -2757,7 +2818,8 @@ export default abstract class Client extends comment_sdk {
                                     issuance_pay_group_id?: string;
                                     detail_reference_period_start_date?: string;
                                     detail_reference_period_end_date?: string;
-                                    is_not_issued_due_to_offboardings?: number;
+                                    is_not_issued_due_to_offboarding?: number;
+                                    issuance_index?: number;
                                 }>;
                                 remark?: string;
                                 binding_period_decimal?: string;
@@ -2788,6 +2850,10 @@ export default abstract class Client extends comment_sdk {
                                         unique_id?: string;
                                         code?: number;
                                         message?: string;
+                                        detail_results?: Array<{
+                                            detail_id?: string;
+                                            issuance_index?: number;
+                                        }>;
                                     }>;
                                 };
                             }
@@ -2937,7 +3003,7 @@ export default abstract class Client extends comment_sdk {
                                                         issuance_pay_group_id?: string;
                                                         detail_reference_period_start_date?: string;
                                                         detail_reference_period_end_date?: string;
-                                                        is_not_issued_due_to_offboardings?: number;
+                                                        is_not_issued_due_to_offboarding?: number;
                                                     }>;
                                                 };
                                             }
@@ -3048,7 +3114,7 @@ export default abstract class Client extends comment_sdk {
                                         issuance_pay_group_id?: string;
                                         detail_reference_period_start_date?: string;
                                         detail_reference_period_end_date?: string;
-                                        is_not_issued_due_to_offboardings?: number;
+                                        is_not_issued_due_to_offboarding?: number;
                                     }>;
                                 };
                             }

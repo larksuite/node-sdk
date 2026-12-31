@@ -3235,6 +3235,172 @@ export default abstract class Client extends acs {
                         });
                 },
             },
+            /**
+             * ai_usage_log
+             */
+            aiUsageLog: {
+                /**
+                 * {@link https://open.feishu.cn/api-explorer?project=admin&resource=ai_usage_log&apiName=query_list&version=v1 click to debug }
+                 *
+                 * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=query_list&project=admin&resource=ai_usage_log&version=v1 document }
+                 *
+                 * 查询 AI 用量日志
+                 *
+                 * 该接口用于按指定时间范围，分页查询当前租户的 AI 用量日志，帮助你了解 AI 用量的发生时间、使用主体、使用场景、消耗的额度类型及使用量等信息。
+                 */
+                queryList: async (
+                    payload?: {
+                        data: {
+                            date_start: number;
+                            date_end: number;
+                            page_size?: number;
+                            page_token?: string;
+                            locale?: "zh-CN" | "en-US" | "ja-JP";
+                        };
+                    },
+                    options?: IRequestOptions
+                ) => {
+                    const { headers, params, data, path } =
+                        await this.formatPayload(payload, options);
+
+                    return this.httpInstance
+                        .request<
+                            any,
+                            {
+                                code?: number;
+                                msg?: string;
+                                data?: {
+                                    items?: Array<{
+                                        entity_type?: number;
+                                        entity_id?: string;
+                                        department_id?: string;
+                                        time?: number;
+                                        scenario_translate?: string;
+                                        scenarios?: Array<{
+                                            biz_type: string;
+                                            biz1_type?: string;
+                                            biz2_type?: string;
+                                        }>;
+                                        feature_key?: number;
+                                        usage_type?: number;
+                                        used_quota?: number;
+                                        notes?: {
+                                            key_name: string;
+                                            key_type: number;
+                                            value: string;
+                                        };
+                                        descriptions?: Array<{
+                                            key_name: string;
+                                            key_type: number;
+                                            value: string;
+                                        }>;
+                                        id?: string;
+                                    }>;
+                                    has_more?: boolean;
+                                    page_token?: string;
+                                };
+                            }
+                        >({
+                            url: fillApiPath(
+                                `${this.domain}/open-apis/admin/v1/ai_usage_log/query_list`,
+                                path
+                            ),
+                            method: "POST",
+                            data,
+                            params,
+                            headers,
+                            paramsSerializer: (params) =>
+                                stringify(params, { arrayFormat: "repeat" }),
+                        })
+                        .catch((e) => {
+                            this.logger.error(formatErrors(e));
+                            throw e;
+                        });
+                },
+            },
+        },
+        /**
+         * ai_usage_log
+         */
+        aiUsageLog: {
+            /**
+             * {@link https://open.feishu.cn/api-explorer?project=admin&resource=ai_usage_log&apiName=query_list&version=v1 click to debug }
+             *
+             * {@link https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=query_list&project=admin&resource=ai_usage_log&version=v1 document }
+             *
+             * 查询 AI 用量日志
+             *
+             * 该接口用于按指定时间范围，分页查询当前租户的 AI 用量日志，帮助你了解 AI 用量的发生时间、使用主体、使用场景、消耗的额度类型及使用量等信息。
+             */
+            queryList: async (
+                payload?: {
+                    data: {
+                        date_start: number;
+                        date_end: number;
+                        page_size?: number;
+                        page_token?: string;
+                        locale?: "zh-CN" | "en-US" | "ja-JP";
+                    };
+                },
+                options?: IRequestOptions
+            ) => {
+                const { headers, params, data, path } =
+                    await this.formatPayload(payload, options);
+
+                return this.httpInstance
+                    .request<
+                        any,
+                        {
+                            code?: number;
+                            msg?: string;
+                            data?: {
+                                items?: Array<{
+                                    entity_type?: number;
+                                    entity_id?: string;
+                                    department_id?: string;
+                                    time?: number;
+                                    scenario_translate?: string;
+                                    scenarios?: Array<{
+                                        biz_type: string;
+                                        biz1_type?: string;
+                                        biz2_type?: string;
+                                    }>;
+                                    feature_key?: number;
+                                    usage_type?: number;
+                                    used_quota?: number;
+                                    notes?: {
+                                        key_name: string;
+                                        key_type: number;
+                                        value: string;
+                                    };
+                                    descriptions?: Array<{
+                                        key_name: string;
+                                        key_type: number;
+                                        value: string;
+                                    }>;
+                                    id?: string;
+                                }>;
+                                has_more?: boolean;
+                                page_token?: string;
+                            };
+                        }
+                    >({
+                        url: fillApiPath(
+                            `${this.domain}/open-apis/admin/v1/ai_usage_log/query_list`,
+                            path
+                        ),
+                        method: "POST",
+                        data,
+                        params,
+                        headers,
+                        paramsSerializer: (params) =>
+                            stringify(params, { arrayFormat: "repeat" }),
+                    })
+                    .catch((e) => {
+                        this.logger.error(formatErrors(e));
+                        throw e;
+                    });
+            },
         },
     };
 }

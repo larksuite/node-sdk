@@ -678,7 +678,7 @@ export default abstract class Client extends c360 {
              *
              * 调用该接口以当前身份（应用或用户）订阅指定的日历。
              *
-             * - 当前身份由 Header Authorization 的 Token 类型决定。tenant_access_token 指应用身份，user_access_token 指用户身份。;- 如果使用应用身份调用该接口，则需要确保应用开启了[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 仅可订阅以下属性的日历，你可以调用[查询日历信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/calendar-v4/calendar/get)接口，查看指定日历的属性。;    - 日历类型（type）为 shared 或者 primary。;    - 日历公开范围（permissions）为 public 或者 show_only_free_busy。;- 不允许订阅机器人的主日历。;- 当前身份可订阅的日历数量上限为 1000。
+             * - 当前身份由 Header Authorization 的 Token 类型决定。tenant_access_token 指应用身份，user_access_token 指用户身份。;- 如果使用应用身份调用该接口，则需要确保应用开启了[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 仅可订阅以下属性的日历，你可以调用[查询日历信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/calendar-v4/calendar/get)接口，查看指定日历的属性。; - 日历类型（type）为 shared 或者 primary。; - 日历公开范围（permissions）为 public 或者 show_only_free_busy。;- 不允许订阅机器人的主日历。;- 当前身份可订阅的日历数量上限为 1000。
              */
             subscribe: async (
                 payload?: {
@@ -1500,7 +1500,10 @@ export default abstract class Client extends c360 {
              */
             delete: async (
                 payload?: {
-                    params?: { need_notification?: "true" | "false" };
+                    params?: {
+                        need_notification?: "true" | "false";
+                        delete_exception?: boolean;
+                    };
                     path: { calendar_id: string; event_id: string };
                 },
                 options?: IRequestOptions
@@ -1872,6 +1875,7 @@ export default abstract class Client extends c360 {
                                         | "decline"
                                         | "removed";
                                     description_rich?: string;
+                                    is_webinar?: boolean;
                                 }>;
                             };
                         }
@@ -2054,6 +2058,7 @@ export default abstract class Client extends c360 {
                                         room_id?: string;
                                         third_party_email?: string;
                                         operate_id?: string;
+                                        webinar_role?: string;
                                     }>;
                                     has_more_attendee?: boolean;
                                     attachments?: Array<{
@@ -2087,6 +2092,8 @@ export default abstract class Client extends c360 {
                                         | "decline"
                                         | "removed";
                                     description_rich?: string;
+                                    is_external?: boolean;
+                                    is_webinar?: boolean;
                                 };
                             };
                         }
@@ -3254,6 +3261,10 @@ export default abstract class Client extends c360 {
                                     }>;
                                     approval_reason?: string;
                                 }>;
+                                filtered_users?: Array<{
+                                    user_id?: string;
+                                    filter_type?: string;
+                                }>;
                             };
                         }
                     >({
@@ -3385,6 +3396,7 @@ export default abstract class Client extends c360 {
                                                             others_content?: string;
                                                         }>;
                                                     }>;
+                                                    webinar_role?: string;
                                                 }>;
                                                 has_more?: boolean;
                                                 page_token?: string;
@@ -3480,6 +3492,7 @@ export default abstract class Client extends c360 {
                                             others_content?: string;
                                         }>;
                                     }>;
+                                    webinar_role?: string;
                                 }>;
                                 has_more?: boolean;
                                 page_token?: string;
@@ -3851,6 +3864,9 @@ export default abstract class Client extends c360 {
                                             | "tentative"
                                             | "decline"
                                             | "removed";
+                                        is_timeoff?: boolean;
+                                        summary?: string;
+                                        event_id?: string;
                                     }>;
                                     user_id?: string;
                                 }>;
@@ -3920,6 +3936,9 @@ export default abstract class Client extends c360 {
                                         | "tentative"
                                         | "decline"
                                         | "removed";
+                                    is_timeoff?: boolean;
+                                    summary?: string;
+                                    event_id?: string;
                                 }>;
                             };
                         }
@@ -4791,7 +4810,7 @@ export default abstract class Client extends c360 {
                  *
                  * 调用该接口以当前身份（应用或用户）订阅指定的日历。
                  *
-                 * - 当前身份由 Header Authorization 的 Token 类型决定。tenant_access_token 指应用身份，user_access_token 指用户身份。;- 如果使用应用身份调用该接口，则需要确保应用开启了[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 仅可订阅以下属性的日历，你可以调用[查询日历信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/calendar-v4/calendar/get)接口，查看指定日历的属性。;    - 日历类型（type）为 shared 或者 primary。;    - 日历公开范围（permissions）为 public 或者 show_only_free_busy。;- 不允许订阅机器人的主日历。;- 当前身份可订阅的日历数量上限为 1000。
+                 * - 当前身份由 Header Authorization 的 Token 类型决定。tenant_access_token 指应用身份，user_access_token 指用户身份。;- 如果使用应用身份调用该接口，则需要确保应用开启了[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 仅可订阅以下属性的日历，你可以调用[查询日历信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/calendar-v4/calendar/get)接口，查看指定日历的属性。; - 日历类型（type）为 shared 或者 primary。; - 日历公开范围（permissions）为 public 或者 show_only_free_busy。;- 不允许订阅机器人的主日历。;- 当前身份可订阅的日历数量上限为 1000。
                  */
                 subscribe: async (
                     payload?: {
@@ -5627,7 +5646,10 @@ export default abstract class Client extends c360 {
                  */
                 delete: async (
                     payload?: {
-                        params?: { need_notification?: "true" | "false" };
+                        params?: {
+                            need_notification?: "true" | "false";
+                            delete_exception?: boolean;
+                        };
                         path: { calendar_id: string; event_id: string };
                     },
                     options?: IRequestOptions
@@ -6016,6 +6038,7 @@ export default abstract class Client extends c360 {
                                             | "decline"
                                             | "removed";
                                         description_rich?: string;
+                                        is_webinar?: boolean;
                                     }>;
                                 };
                             }
@@ -6201,6 +6224,7 @@ export default abstract class Client extends c360 {
                                             room_id?: string;
                                             third_party_email?: string;
                                             operate_id?: string;
+                                            webinar_role?: string;
                                         }>;
                                         has_more_attendee?: boolean;
                                         attachments?: Array<{
@@ -6234,6 +6258,8 @@ export default abstract class Client extends c360 {
                                             | "decline"
                                             | "removed";
                                         description_rich?: string;
+                                        is_external?: boolean;
+                                        is_webinar?: boolean;
                                     };
                                 };
                             }
@@ -7429,6 +7455,10 @@ export default abstract class Client extends c360 {
                                         }>;
                                         approval_reason?: string;
                                     }>;
+                                    filtered_users?: Array<{
+                                        user_id?: string;
+                                        filter_type?: string;
+                                    }>;
                                 };
                             }
                         >({
@@ -7562,6 +7592,7 @@ export default abstract class Client extends c360 {
                                                                 others_content?: string;
                                                             }>;
                                                         }>;
+                                                        webinar_role?: string;
                                                     }>;
                                                     has_more?: boolean;
                                                     page_token?: string;
@@ -7657,6 +7688,7 @@ export default abstract class Client extends c360 {
                                                 others_content?: string;
                                             }>;
                                         }>;
+                                        webinar_role?: string;
                                     }>;
                                     has_more?: boolean;
                                     page_token?: string;
@@ -8034,6 +8066,9 @@ export default abstract class Client extends c360 {
                                                 | "tentative"
                                                 | "decline"
                                                 | "removed";
+                                            is_timeoff?: boolean;
+                                            summary?: string;
+                                            event_id?: string;
                                         }>;
                                         user_id?: string;
                                     }>;
@@ -8103,6 +8138,9 @@ export default abstract class Client extends c360 {
                                             | "tentative"
                                             | "decline"
                                             | "removed";
+                                        is_timeoff?: boolean;
+                                        summary?: string;
+                                        event_id?: string;
                                     }>;
                                 };
                             }
